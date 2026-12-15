@@ -165,7 +165,17 @@
           "Nutzungsangaben zum Produkt und Belege",
           "Bild- und Vervielfältigungsrechte"
         ]
-      }
+      },
+      "unesco": [
+        {
+          "key": "unesco_cini_2016",
+          "title": "Traditional craftsmanship of Çini-making",
+          "year": 2016,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/traditional-craftsmanship-of-cini-making-01058",
+          "scope": "The inscription concerns traditional Çini-making; it does not certify every ceramic object or maker."
+        }
+      ]
     },
     {
       "id": "AA-C02",
@@ -256,7 +266,8 @@
           "Maße, Gewicht und Brandangaben",
           "Nachweise zur Lebensmittelkontakt-Eignung, falls behauptet"
         ]
-      }
+      },
+      "unesco": []
     },
     {
       "id": "AA-C03",
@@ -349,7 +360,8 @@
           "Hersteller- und Werkstattnachweis",
           "Nachweise bei Lebensmittelkontakt"
         ]
-      }
+      },
+      "unesco": []
     },
     {
       "id": "AA-C04",
@@ -441,7 +453,8 @@
           "Pflegehinweise",
           "Herstellerzuordnung und Bildrechte"
         ]
-      }
+      },
+      "unesco": []
     },
     {
       "id": "AA-C05",
@@ -547,7 +560,8 @@
           "Maße, Färbung und Pflege",
           "Quelle oder Herstellerangabe zur Motivdeutung"
         ]
-      }
+      },
+      "unesco": []
     },
     {
       "id": "AA-C06",
@@ -637,7 +651,17 @@
           "Angaben zu Farbstoffen/Chemikalien",
           "Belege zur Verbindung zwischen Erzeuger und Region"
         ]
-      }
+      },
+      "unesco": [
+        {
+          "key": "unesco_silk_2022",
+          "title": "Sericulture and traditional production of silk for weaving",
+          "year": 2022,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/sericulture-and-traditional-production-of-silk-for-weaving-01890?RL=01890",
+          "scope": "Multinational inscription including Türkiye; relates to sericulture and silk production for weaving."
+        }
+      ]
     },
     {
       "id": "AA-C07",
@@ -728,7 +752,17 @@
           "Foto- und Vervielfältigungsrechte",
           "Klare Kennzeichnung KI-gestützter Bilder"
         ]
-      }
+      },
+      "unesco": [
+        {
+          "key": "unesco_ebru_2014",
+          "title": "Ebru, Turkish art of marbling",
+          "year": 2014,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/traditional-turkish-art-of-ebru-00644",
+          "scope": "Specific inscription for Ebru; an archive record still needs its own artist, date, material and rights evidence."
+        }
+      ]
     },
     {
       "id": "AA-C08",
@@ -825,7 +859,17 @@
           "Angaben zu Finish/Beschichtung",
           "Neuanfertigung oder Restaurierung"
         ]
-      }
+      },
+      "unesco": [
+        {
+          "key": "unesco_mop_inlay_2023",
+          "title": "Craftsmanship of mother of pearl inlay",
+          "year": 2023,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/craftsmanship-of-mother-of-pearl-inlay-01874",
+          "scope": "Multinational inscription including Türkiye; concerns mother-of-pearl inlay, not all wood carving."
+        }
+      ]
     },
     {
       "id": "AA-C09",
@@ -913,7 +957,17 @@
           "Hersteller- und Gebäudedatensatz",
           "Bildrechte"
         ]
-      }
+      },
+      "unesco": [
+        {
+          "key": "unesco_ahlat_stone_2022",
+          "title": "Traditional Ahlat stonework",
+          "year": 2022,
+          "list": "Urgent Safeguarding List",
+          "url": "https://ich.unesco.org/en/USL/traditional-ahlat-stonework-00655",
+          "scope": "Specific to Ahlat stonework in Bitlis; placed on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding."
+        }
+      ]
     },
     {
       "id": "AA-C10",
@@ -1001,7 +1055,8 @@
           "Neuanfertigung oder Restaurierung",
           "Bild- und Technikrechte"
         ]
-      }
+      },
+      "unesco": []
     },
     {
       "id": "AA-C11",
@@ -1097,7 +1152,8 @@
           "Größe und Maße",
           "Hersteller- und Produktfreigaben"
         ]
-      }
+      },
+      "unesco": []
     },
     {
       "id": "AA-C12",
@@ -1195,7 +1251,17 @@
           "Pflege- und Waschanleitung",
           "Herstellerzuordnung und Motivquellen"
         ]
-      }
+      },
+      "unesco": [
+        {
+          "key": "unesco_antep_isi_2025",
+          "title": "Antep İşi, drawn thread embroidery of Gaziantep",
+          "year": 2025,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/antep-isi-drawn-thread-embroidery-of-gaziantep-02294",
+          "scope": "Specific to Antep İşi drawn-thread embroidery of Gaziantep; it does not represent every embroidery technique."
+        }
+      ]
     },
     {
       "id": "AA-C13",
@@ -1291,7 +1357,17 @@
           "Maße und Haltbarkeit",
           "Hersteller- und Werkstattnachweis"
         ]
-      }
+      },
+      "unesco": [
+        {
+          "key": "unesco_felt_2026",
+          "title": "Traditional felt making",
+          "year": 2026,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/traditional-felt-making-02255",
+          "scope": "Multinational inscription including Türkiye; specifically concerns traditional felt making, not all basketry or plant-fibre crafts."
+        }
+      ]
     },
     {
       "id": "AA-C14",
@@ -1391,7 +1467,49 @@
           "Werkdatum und Abgrenzung zur Neuanfertigung",
           "Publikations- und Bildrechte"
         ]
-      }
+      },
+      "unesco": [
+        {
+          "key": "unesco_husni_hat_2021",
+          "title": "Hüsn-i Hat, traditional calligraphy in Islamic art in Turkey",
+          "year": 2021,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/husn-i-hat-traditional-calligraphy-in-islamic-art-in-turkey-01684",
+          "scope": "Specific inscription for Hüsn-i Hat; not an accreditation for every calligraphy work."
+        },
+        {
+          "key": "unesco_miniature_2020",
+          "title": "Art of miniature",
+          "year": 2020,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/art-of-miniature-01598",
+          "scope": "Multinational inscription including Türkiye; relates to miniature art."
+        },
+        {
+          "key": "unesco_tezhip_2023",
+          "title": "Art of illumination: Təzhib/Tazhib/Zarhalkori/Tezhip/Naqqoshlik",
+          "year": 2023,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/art-of-illumination-tzhib-tazhib-zarhalkori-tezhip-naqqoshlik-01981",
+          "scope": "Multinational inscription including Türkiye; relates specifically to illumination/Tezhip."
+        },
+        {
+          "key": "unesco_mey_2023",
+          "title": "Craftsmanship and performing art of balaban/mey",
+          "year": 2023,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/craftsmanship-and-performing-art-of-balaban-mey-01704",
+          "scope": "Multinational inscription including Türkiye; relates specifically to Balaban/Mey craft and performance."
+        },
+        {
+          "key": "unesco_gayda_tulum_2024",
+          "title": "Traditional bagpipe (Gayda/Tulum) making and performing",
+          "year": 2024,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/traditional-bagpipe-gayda-tulum-making-and-performing-02114",
+          "scope": "Joint inscription of North Macedonia and Türkiye; concerns Gayda/Tulum making and performing."
+        }
+      ]
     }
   ]
 }
