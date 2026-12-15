@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1119">
+<meta name="robots" content="index,follow">
+<title>Craft Atlas — 14 Living Craft Families | Anatolian Atlas</title>
+<meta name="description" content="Explore 14 craft families across Anatolia: ceramics, copper, Telkari, textiles, silk, Ebru, wood, stone, glass, leather, embroidery, felt and book arts. Evidence-led cultural research, not an unverified shop.">
+<link rel="canonical" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html">
+<link rel="alternate" hreflang="en" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=en">
+<link rel="alternate" hreflang="de" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=de">
+<link rel="alternate" hreflang="tr" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=tr">
+<link rel="stylesheet" href="./atlas-future.css">
+<style>
+:root{--atlas-copper:#a56f48;--atlas-teal:#537f7b;--atlas-line:#c8c0b3}
+body{background:var(--paper)}
+.catalog-hero{background:var(--night);color:var(--white);padding:88px 0 74px;position:relative;overflow:hidden}
+.catalog-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 18%,#b8956a24,transparent 32%),linear-gradient(120deg,transparent 40%,#415c6428);pointer-events:none}
+.catalog-hero .wrap{position:relative;z-index:1}
+.catalog-eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:750}
+.catalog-title{font:400 clamp(54px,7vw,100px)/.93 Georgia,serif;letter-spacing:-.07em;margin:19px 0 22px;max-width:970px}
+.catalog-title em{color:var(--gold);font-weight:400}
+.catalog-lead{font:400 clamp(18px,1.8vw,23px)/1.6 Georgia,serif;color:#d4d7d0;max-width:760px;margin:0}
+.catalog-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d9d4c733;border:1px solid #d9d4c733;margin-top:45px}
+.catalog-stat{background:#0d1720;padding:19px 21px}
+.catalog-stat b{display:block;color:#ecd6b6;font:400 34px/1 Georgia,serif}
+.catalog-stat span{display:block;margin-top:8px;color:#aab4b1;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.catalog-controls{padding:42px 0 27px;background:var(--paper);border-bottom:1px solid #858a842b}
+.control-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;align-items:end}
+.control-label{display:block;color:#68706a;font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:750;margin:0 0 8px}
+.control-field{width:100%;min-height:48px;border:1px solid #9a9b9280;background:#f8f4eb;color:#172128;padding:0 13px;border-radius:0}
+.clear-button{min-height:48px;border:1px solid #8e928b;background:transparent;color:#25333a;padding:0 18px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
+.clear-button:hover{background:#e2ded3}
+.catalog-body{padding:46px 0 105px}
+.results-line{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px;color:#5a6663;font-size:12px}
+.results-line strong{color:#1d2b31;font-weight:750}
+.craft-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:stretch}
+.craft-card{background:#f4efe5;border:1px solid #b5b4aa72;padding:23px 23px 20px;display:flex;flex-direction:column;min-height:100%;transition:transform .2s,border-color .2s,box-shadow .2s}
+.craft-card:hover{transform:translateY(-3px);border-color:#9c8060;box-shadow:0 14px 34px #22282012}
+.craft-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.craft-id{font:italic 16px Georgia,serif;color:#9c7959}
+.coverage{display:inline-flex;align-items:center;gap:6px;border:1px solid #9b927f80;color:#6b6255;padding:5px 8px;font-size:9px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.coverage:before{content:"";width:6px;height:6px;border-radius:50%;background:#a78a61}
+.coverage[data-state="existing-data"]:before{background:#5b806e}
+.coverage[data-state="existing-archive"]:before{background:#537f9a}
+.craft-card h2{font:400 clamp(25px,2.1vw,33px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:0 0 12px;color:#19262c}
+.craft-intro{font-size:13px;line-height:1.75;color:#59645f;margin:0 0 19px}
+.card-section{border-top:1px solid #aeb0a55c;padding-top:13px;margin-top:auto}
+.card-section+.card-section{margin-top:13px}
+.card-kicker{display:block;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#91704e;margin-bottom:8px}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;background:#e6e1d6;border:1px solid #cbc4b6;color:#48534f;padding:4px 8px;font-size:10px;line-height:1.4}
+.region-tag{display:inline-flex;gap:5px;align-items:center;padding:4px 8px;font-size:10px;border:1px solid #c9c1b4;background:#ece6da;color:#4b5755}
+.region-tag.research{border-style:dashed;background:transparent;color:#6e6355}
+.region-tag:before{content:"";width:5px;height:5px;border-radius:50%;background:#688a78}
+.region-tag.research:before{background:#b18a5f}
+.db-note{margin-top:13px;padding:12px 13px;background:#ebe6db;color:#57615d;font-size:11px;line-height:1.65}
+.craft-card details{margin-top:14px;border-top:1px solid #aeb0a55c;padding-top:12px}
+.craft-card summary{cursor:pointer;list-style:none;color:#243942;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:15px}
+.craft-card summary::-webkit-details-marker{display:none}
+.craft-card summary:after{content:"+";font:18px Georgia;color:#986f49;line-height:10px}
+.craft-card details[open] summary:after{content:"−"}
+.proof-list{padding:10px 0 0 18px;margin:0;color:#58635e;font-size:11px;line-height:1.7}
+.evidence-list{padding:0 0 0 16px;margin:7px 0;color:#66706b;font-size:10px;line-height:1.6}
+.empty-state{border:1px dashed #9a9a8f;padding:48px;text-align:center;color:#5d6762;background:#f4efe5}
+.catalog-truth{margin-top:30px;padding:21px 23px;border-left:3px solid #a98257;background:#e3ded2;color:#56605b;font-size:12px;line-height:1.8}
+.catalog-truth strong{color:#25363b}
+.catalog-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.catalog-links a{border:1px solid #697b7d;padding:12px 16px;text-decoration:none;color:#223239;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
+.catalog-links a:hover{background:#dcd8ce}
+.catalog-footer-note{color:#aab4b0;font-size:11px;line-height:1.7;max-width:800px}
+.lang-switch{display:flex;align-items:center;gap:5px}
+.lang-switch button{background:transparent;color:#c7c9c1;border:1px solid #89867966;padding:6px 9px;font-size:9px;letter-spacing:.1em}
+.lang-switch button[aria-pressed="true"]{background:#e3d3b8;color:#18232a;border-color:#e3d3b8}
+.top-inner{flex-wrap:wrap}
+@media(max-width:980px){.craft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.control-grid{grid-template-columns:1fr 1fr}.catalog-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.wrap{width:min(100% - 34px,1350px)}.catalog-hero{padding:62px 0 52px}.catalog-stats{grid-template-columns:1fr 1fr}.catalog-stat{padding:14px}.catalog-stat b{font-size:29px}.control-grid{grid-template-columns:1fr}.craft-grid{grid-template-columns:1fr}.results-line{align-items:flex-start;flex-direction:column}.catalog-body{padding-bottom:65px}.menu{overflow:auto;max-width:100%;padding-bottom:10px}.top-inner{padding:14px 0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="wordmark" href="./"><span class="mark">A·</span> ANATOLIAN ATLAS</a>
+    <nav class="menu" aria-label="Primary navigation">
+      <a href="./">Museum</a>
+      <a href="./crafts.html" aria-current="page">Craft index</a>
+      <a href="./discovery.html">Atlas Discovery</a>
+      <a href="./cooperative.html">Cooperative</a>
+      <a href="./trade.html">Trade OS</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="catalog-hero">
+    <div class="wrap">
+      <div class="catalog-eyebrow" id="eyebrow">ANATOLIAN ATLAS / CRAFT INDEX · FIELD GUIDE 01</div>
+      <h1 class="catalog-title" id="page-title">Material cultures<br><em>of Anatolia.</em></h1>
+      <p class="catalog-lead" id="page-lead">Explore 14 interconnected craft families through their materials, techniques, places and evidence requirements. This is a living research index — not an unverified product catalogue.</p>
+      <div class="catalog-stats">
+        <div class="catalog-stat"><b>14</b><span id="stat-crafts">Craft families</span></div>
+        <div class="catalog-stat"><b>7</b><span id="stat-techniques">Technique records in database</span></div>
+        <div class="catalog-stat"><b>8</b><span id="stat-materials">Material records in database</span></div>
+        <div class="catalog-stat"><b>4</b><span id="stat-places">Place records in database</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-controls">
+    <div class="wrap">
+      <div class="control-grid">
+        <label><span class="control-label" id="search-label">Search crafts, materials, techniques or places</span><input class="control-field" id="search" type="search" autocomplete="off" placeholder="e.g. Telkari, copper, Avanos..."></label>
+        <label><span class="control-label" id="family-label">Craft family</span><select class="control-field" id="family-filter"><option value="">All families</option></select></label>
+        <label><span class="control-label" id="coverage-label">Atlas data coverage</span><select class="control-field" id="coverage-filter"><option value="">All statuses</option></select></label>
+        <button class="clear-button" type="button" id="clear-filters">Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-body">
+    <div class="wrap">
+      <div class="results-line"><strong id="result-count" aria-live="polite">Loading craft index…</strong><span id="snapshot-note">Database snapshot: 15 December 2026 · not a live availability feed</span></div>
+      <div class="craft-grid" id="craft-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>No craft families match this search. Try another word or clear the filters.</div>
+      <div class="catalog-truth" id="truth-note"><strong>Evidence before commerce.</strong> Existing database fields are not proof that a verified maker, authentic product, available stock, seller permission or delivery route exists. Regions labelled “research focus” are investigation targets, not confirmed supplier locations.</div>
+      <div class="catalog-links">
+        <a href="./discovery.html" id="discovery-link">Atlas Discovery / B2B research</a>
+        <a href="./trade.html" id="trade-link">Trade & aftercare status</a>
+        <a href="./cooperative.html" id="coop-link">Digital cooperative pilot</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a href="./" class="wordmark"><span class="mark">A·</span> ANATOLIAN ATLAS</a>
+    <p class="catalog-footer-note" id="footer-note">Craft descriptions are research summaries. A regional association is not a maker endorsement or a certificate of origin. No product becomes purchasable through this index.</p>
+    <div><a href="./">Museum</a><a href="./discovery.html">Atlas Discovery</a><a href="./trade.html">Trade OS</a></div>
+  </div>
+</footer>
+
+<script>
+const UI = {
+  en:{
+    eyebrow:"ANATOLIAN ATLAS / CRAFT INDEX · FIELD GUIDE 01",
+    title:"Material cultures<br><em>of Anatolia.</em>",
+    lead:"Explore 14 interconnected craft families through their materials, techniques, places and evidence requirements. This is a living research index — not an unverified product catalogue.",
+    searchLabel:"Search crafts, materials, techniques or places",searchPlaceholder:"e.g. Telkari, copper, Avanos...",
+    familyLabel:"Craft family",allFamilies:"All families",coverageLabel:"Atlas data coverage",allStatuses:"All statuses",
+    clear:"Clear filters",resultOne:"craft family",resultMany:"craft families",of:"of",snapshot:"Database snapshot: 15 December 2026 · not a live availability feed",
+    techniques:"Techniques",materials:"Materials",regions:"Regional references",known:"Existing Atlas place record",research:"Research focus · not verified",
+    database:"Current Atlas record",evidence:"Evidence to collect before publication",noResults:"No craft families match this search. Try another word or clear the filters.",
+    truth:"Evidence before commerce. Existing database fields are not proof that a verified maker, authentic product, available stock, seller permission or delivery route exists. Regions labelled “research focus” are investigation targets, not confirmed supplier locations.",
+    discovery:"Atlas Discovery / B2B research",trade:"Trade & aftercare status",coop:"Digital cooperative pilot",
+    footer:"Craft descriptions are research summaries. A regional association is not a maker endorsement or a certificate of origin. No product becomes purchasable through this index."
+  },
+  de:{
+    eyebrow:"ANATOLIAN ATLAS / HANDWERKSVERZEICHNIS · FELDFÜHRER 01",
+    title:"Materielle Kulturen<br><em>Anatoliens.</em>",
+    lead:"Entdecke 14 miteinander verbundene Handwerksfamilien anhand ihrer Materialien, Techniken, Orte und Nachweisanforderungen. Dies ist ein lebendiges Rechercheverzeichnis — kein ungeprüfter Produktkatalog.",
+    searchLabel:"Handwerk, Materialien, Techniken oder Orte suchen",searchPlaceholder:"z. B. Telkari, Kupfer, Avanos...",
+    familyLabel:"Handwerksfamilie",allFamilies:"Alle Familien",coverageLabel:"Datenstand im Atlas",allStatuses:"Alle Status",
+    clear:"Filter zurücksetzen",resultOne:"Handwerksfamilie",resultMany:"Handwerksfamilien",of:"von",snapshot:"Datenbankstand: 15. Dezember 2026 · kein Live-Verfügbarkeitsfeed",
+    techniques:"Techniken",materials:"Materialien",regions:"Regionale Bezüge",known:"Bereits im Atlas erfasster Ort",research:"Recherchegebiet · nicht verifiziert",
+    database:"Aktueller Atlas-Datensatz",evidence:"Vor Veröffentlichung zu sammelnde Nachweise",noResults:"Keine Handwerksfamilie passt zu dieser Suche. Ändere den Suchbegriff oder setze die Filter zurück.",
+    truth:"Nachweise vor Handel. Vorhandene Datenbankfelder belegen weder einen geprüften Hersteller noch ein authentisches Produkt, Lagerbestand, Verkaufsberechtigung oder einen Lieferweg. Als „Recherchegebiet“ gekennzeichnete Regionen sind Untersuchungsziele und keine bestätigten Lieferantenstandorte.",
+    discovery:"Atlas Discovery / B2B-Recherche",trade:"Handel & After-Sales-Status",coop:"Digitaler Genossenschafts-Pilot",
+    footer:"Die Beschreibungen sind Recherche-Zusammenfassungen. Eine regionale Zuordnung ist weder eine Empfehlung eines Herstellers noch ein Herkunftszertifikat. Dieses Verzeichnis macht kein Produkt käuflich."
+  },
+  tr:{
+    eyebrow:"ANATOLIAN ATLAS / ZANAAT KATALOĞU · SAHA REHBERİ 01",
+    title:"Anadolu'nun<br><em>üretim kültürleri.</em>",
+    lead:"14 zanaat ailesini malzemeleri, teknikleri, bölgeleri ve doğrulama gereklilikleri üzerinden keşfet. Bu, yaşayan bir araştırma kataloğudur; doğrulanmamış bir ürün mağazası değildir.",
+    searchLabel:"Zanaat, malzeme, teknik veya bölge ara",searchPlaceholder:"Örn. Telkari, bakır, Avanos...",
+    familyLabel:"Zanaat ailesi",allFamilies:"Bütün aileler",coverageLabel:"Atlas veri kapsamı",allStatuses:"Bütün durumlar",
+    clear:"Filtreleri temizle",resultOne:"zanaat ailesi",resultMany:"zanaat ailesi",of:"/",snapshot:"Veri tabanı görünümü: 15 Aralık 2026 · canlı stok bilgisi değildir",
+    techniques:"Teknikler",materials:"Malzemeler",regions:"Bölgesel bağlantılar",known:"Atlas'ta mevcut yer kaydı",research:"Araştırma odağı · doğrulanmadı",
+    database:"Mevcut Atlas kaydı",evidence:"Yayın öncesi toplanması gereken kanıtlar",noResults:"Aramayla eşleşen zanaat bulunamadı. Başka kelime dene veya filtreleri temizle.",
+    truth:"Ticaretten önce kanıt. Mevcut veri tabanı alanları; doğrulanmış usta, özgün ürün, mevcut stok, satıcı izni veya teslimat yolu bulunduğunu kanıtlamaz. “Araştırma odağı” olarak işaretlenen bölgeler, doğrulanmış tedarikçi konumları değil araştırma hedefleridir.",
+    discovery:"Atlas Discovery / B2B araştırma",trade:"Ticaret ve satış sonrası durum",coop:"Dijital kooperatif pilotu",
+    footer:"Zanaat açıklamaları araştırma özetidir. Bölgesel ilişkilendirme, usta onayı veya menşe sertifikası değildir. Bu katalog hiçbir ürünü satışa açmaz."
+  }
+};
+let data=null;
+let lang=(new URLSearchParams(location.search).get("lang")||"en").toLowerCase();
+if(!["en","de","tr"].includes(lang)) lang="en";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function setText(id,value){$(id).textContent=value}
+function setLanguage(next){
+  lang=next;
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  const u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState({}, "", u);
+  renderLabels();renderFilters();renderCards();
+}
+function renderLabels(){
+  const t=UI[lang];
+  $("eyebrow").textContent=t.eyebrow;
+  $("page-title").innerHTML=t.title;
+  setText("page-lead",t.lead);
+  setText("stat-crafts",lang==="en"?"Craft families":lang==="de"?"Handwerksfamilien":"Zanaat ailesi");
+  setText("stat-techniques",lang==="en"?"Technique records in database":lang==="de"?"Technikdatensätze in der Datenbank":"Veri tabanındaki teknik kayıtları");
+  setText("stat-materials",lang==="en"?"Material records in database":lang==="de"?"Materialdatensätze in der Datenbank":"Veri tabanındaki malzeme kayıtları");
+  setText("stat-places",lang==="en"?"Place records in database":lang==="de"?"Ortsdatensätze in der Datenbank":"Veri tabanındaki yer kayıtları");
+  setText("search-label",t.searchLabel);$("search").placeholder=t.searchPlaceholder;
+  setText("family-label",t.familyLabel);setText("coverage-label",t.coverageLabel);
+  $("clear-filters").textContent=t.clear;
+  setText("snapshot-note",t.snapshot);
+  $("empty-state").textContent=t.noResults;
+  $("truth-note").innerHTML="<strong>"+esc(t.truth.split(". ")[0])+".</strong> "+esc(t.truth.split(". ").slice(1).join(". "));
+  $("discovery-link").textContent=t.discovery;$("trade-link").textContent=t.trade;$("coop-link").textContent=t.coop;
+  setText("footer-note",t.footer);
+}
+function renderFilters(){
+  if(!data)return;
+  const t=UI[lang],family=$("family-filter"),coverage=$("coverage-filter");
+  const oldFamily=family.value,oldCoverage=coverage.value;
+  family.innerHTML='<option value="">'+esc(t.allFamilies)+'</option>';
+  Object.keys(data.families[lang]).forEach(key=>{
+    const o=document.createElement("option");o.value=key;o.textContent=data.families[lang][key];family.append(o);
+  });
+  coverage.innerHTML='<option value="">'+esc(t.allStatuses)+'</option>';
+  const labels=data.coverageLabels[lang];
+  [...new Set(data.crafts.map(c=>c.coverage))].forEach(key=>{
+    const o=document.createElement("option");o.value=key;o.textContent=labels[key];coverage.append(o);
+  });
+  family.value=oldFamily;coverage.value=oldCoverage;
+}
+function makeTag(text){const e=document.createElement("span");e.className="tag";e.textContent=text;return e}
+function makeRegion(text,type,label){const e=document.createElement("span");e.className="region-tag "+(type==="research"?"research":"");e.title=label;e.textContent=text;return e}
+function renderCards(){
+  if(!data)return;
+  const t=UI[lang],q=$("search").value.trim().toLocaleLowerCase(lang==="tr"?"tr":lang);
+  const fam=$("family-filter").value,cov=$("coverage-filter").value;
+  const filtered=data.crafts.filter(c=>{
+    if(fam&&c.family!==fam)return false;if(cov&&c.coverage!==cov)return false;
+    const s=[c.name[lang],c.intro[lang],...(c.techniques[lang]||[]),...(c.materials[lang]||[]),...(c.regions.existing||[]),...(c.regions.research||[]),c.note[lang]].join(" ").toLocaleLowerCase(lang==="tr"?"tr":lang);
+    return !q||s.includes(q);
+  });
+  const grid=$("craft-grid");grid.replaceChildren();
+  filtered.forEach(c=>{
+    const card=document.createElement("article");card.className="craft-card";
+    const top=document.createElement("div");top.className="craft-card-top";
+    const id=document.createElement("span");id.className="craft-id";id.textContent=c.id;
+    const coverage=document.createElement("span");coverage.className="coverage";coverage.dataset.state=c.coverage;coverage.textContent=data.coverageLabels[lang][c.coverage];
+    top.append(id,coverage);card.append(top);
+    const h=document.createElement("h2");h.textContent=c.name[lang];card.append(h);
+    const intro=document.createElement("p");intro.className="craft-intro";intro.textContent=c.intro[lang];card.append(intro);
+    function addSection(title,items){
+      const section=document.createElement("div");section.className="card-section";
+      const kicker=document.createElement("span");kicker.className="card-kicker";kicker.textContent=title;
+      const row=document.createElement("div");row.className="tag-row";items.forEach(x=>row.append(makeTag(x)));
+      section.append(kicker,row);card.append(section);
+    }
+    addSection(t.techniques,c.techniques[lang]);addSection(t.materials,c.materials[lang]);
+    const region=document.createElement("div");region.className="card-section";
+    const rk=document.createElement("span");rk.className="card-kicker";rk.textContent=t.regions;
+    const rr=document.createElement("div");rr.className="tag-row";
+    c.regions.existing.forEach(x=>rr.append(makeRegion(x,"existing",t.known)));
+    c.regions.research.forEach(x=>rr.append(makeRegion(x,"research",t.research)));
+    if(!c.regions.existing.length&&!c.regions.research.length)rr.append(makeTag(lang==="en"?"Not yet assigned":lang==="de"?"Noch nicht zugeordnet":"Henüz atanmadı"));
+    region.append(rk,rr);card.append(region);
+    const note=document.createElement("div");note.className="db-note";
+    const strong=document.createElement("strong");strong.textContent=t.database+": ";
+    note.append(strong,document.createTextNode(c.note[lang]));card.append(note);
+    const details=document.createElement("details");
+    const summary=document.createElement("summary");summary.textContent=t.evidence;details.append(summary);
+    const ul=document.createElement("ul");ul.className="proof-list";
+    c.proof[lang].forEach(item=>{const li=document.createElement("li");li.textContent=item;ul.append(li)});
+    details.append(ul);
+    if(c.databaseEvidence.length){
+      const kicker=document.createElement("span");kicker.className="card-kicker";kicker.style.marginTop="12px";
+      kicker.textContent=lang==="en"?"Database references":lang==="de"?"Datenbankreferenzen":"Veri tabanı referansları";
+      details.append(kicker);
+      const refs=document.createElement("ul");refs.className="evidence-list";
+      c.databaseEvidence.forEach(item=>{const li=document.createElement("li");li.textContent=item;refs.append(li)});
+      details.append(refs);
+    }
+    card.append(details);grid.append(card);
+  });
+  $("empty-state").hidden=filtered.length!==0;
+  const noun=filtered.length===1?t.resultOne:t.resultMany;
+  setText("result-count",filtered.length+" "+noun+" "+t.of+" "+data.crafts.length);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
+["search","family-filter","coverage-filter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderCards));
+$("clear-filters").addEventListener("click",()=>{$("search").value="";$("family-filter").value="";$("coverage-filter").value="";renderCards()});
+fetch("./crafts-data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("Craft data unavailable");return r.json()}).then(json=>{
+  data=json;renderLabels();renderFilters();renderCards();setLanguage(lang);
+}).catch(()=>{
+  setText("result-count","Craft data could not be loaded.");
+  $("empty-state").hidden=false;
+  $("empty-state").textContent="The catalogue data could not be loaded. Please return to the Anatolian Atlas homepage.";
+});
+</script>
+</body>
+</html>
