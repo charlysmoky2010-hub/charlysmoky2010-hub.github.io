@@ -56,6 +56,12 @@ body{background:var(--paper)}
 .region-tag:before{content:"";width:5px;height:5px;border-radius:50%;background:#688a78}
 .region-tag.research:before{background:#b18a5f}
 .db-note{margin-top:13px;padding:12px 13px;background:#ebe6db;color:#57615d;font-size:11px;line-height:1.65}
+.unesco-list{display:grid;gap:8px}
+.unesco-item{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid #c9c1b4;background:#eee9df;text-decoration:none;color:#34443f}
+.unesco-item:hover{background:#e5dfd3;border-color:#967a59}
+.unesco-item strong{font:600 11px/1.5 system-ui,sans-serif}
+.unesco-item small{font-size:9px;line-height:1.5;color:#6b6b61}
+.unesco-scope{font-size:10px;line-height:1.6;color:#67716a;margin-top:3px}
 .craft-card details{margin-top:14px;border-top:1px solid #aeb0a55c;padding-top:12px}
 .craft-card summary{cursor:pointer;list-style:none;color:#243942;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:15px}
 .craft-card summary::-webkit-details-marker{display:none}
@@ -156,7 +162,7 @@ const UI = {
     familyLabel:"Craft family",allFamilies:"All families",coverageLabel:"Atlas data coverage",allStatuses:"All statuses",
     clear:"Clear filters",resultOne:"craft family",resultMany:"craft families",of:"of",snapshot:"Database snapshot: 15 December 2026 · not a live availability feed",
     techniques:"Techniques",materials:"Materials",regions:"Regional references",known:"Existing Atlas place record",research:"Research focus · not verified",
-    database:"Current Atlas record",evidence:"Evidence to collect before publication",noResults:"No craft families match this search. Try another word or clear the filters.",
+    database:"Current Atlas record",unesco:"UNESCO intangible heritage references",unescoRL:"Representative List",unescoUSL:"Urgent Safeguarding List",evidence:"Evidence to collect before publication",noResults:"No craft families match this search. Try another word or clear the filters.",
     truth:"Evidence before commerce. Existing database fields are not proof that a verified maker, authentic product, available stock, seller permission or delivery route exists. Regions labelled “research focus” are investigation targets, not confirmed supplier locations.",
     discovery:"Atlas Discovery / B2B research",trade:"Trade & aftercare status",coop:"Digital cooperative pilot",
     footer:"Craft descriptions are research summaries. A regional association is not a maker endorsement or a certificate of origin. No product becomes purchasable through this index."
@@ -169,7 +175,7 @@ const UI = {
     familyLabel:"Handwerksfamilie",allFamilies:"Alle Familien",coverageLabel:"Datenstand im Atlas",allStatuses:"Alle Status",
     clear:"Filter zurücksetzen",resultOne:"Handwerksfamilie",resultMany:"Handwerksfamilien",of:"von",snapshot:"Datenbankstand: 15. Dezember 2026 · kein Live-Verfügbarkeitsfeed",
     techniques:"Techniken",materials:"Materialien",regions:"Regionale Bezüge",known:"Bereits im Atlas erfasster Ort",research:"Recherchegebiet · nicht verifiziert",
-    database:"Aktueller Atlas-Datensatz",evidence:"Vor Veröffentlichung zu sammelnde Nachweise",noResults:"Keine Handwerksfamilie passt zu dieser Suche. Ändere den Suchbegriff oder setze die Filter zurück.",
+    database:"Aktueller Atlas-Datensatz",unesco:"UNESCO-Referenzen zum immateriellen Kulturerbe",unescoRL:"Repräsentative Liste",unescoUSL:"Liste des dringend erhaltungsbedürftigen immateriellen Kulturerbes",evidence:"Vor Veröffentlichung zu sammelnde Nachweise",noResults:"Keine Handwerksfamilie passt zu dieser Suche. Ändere den Suchbegriff oder setze die Filter zurück.",
     truth:"Nachweise vor Handel. Vorhandene Datenbankfelder belegen weder einen geprüften Hersteller noch ein authentisches Produkt, Lagerbestand, Verkaufsberechtigung oder einen Lieferweg. Als „Recherchegebiet“ gekennzeichnete Regionen sind Untersuchungsziele und keine bestätigten Lieferantenstandorte.",
     discovery:"Atlas Discovery / B2B-Recherche",trade:"Handel & After-Sales-Status",coop:"Digitaler Genossenschafts-Pilot",
     footer:"Die Beschreibungen sind Recherche-Zusammenfassungen. Eine regionale Zuordnung ist weder eine Empfehlung eines Herstellers noch ein Herkunftszertifikat. Dieses Verzeichnis macht kein Produkt käuflich."
@@ -182,7 +188,7 @@ const UI = {
     familyLabel:"Zanaat ailesi",allFamilies:"Bütün aileler",coverageLabel:"Atlas veri kapsamı",allStatuses:"Bütün durumlar",
     clear:"Filtreleri temizle",resultOne:"zanaat ailesi",resultMany:"zanaat ailesi",of:"/",snapshot:"Veri tabanı görünümü: 15 Aralık 2026 · canlı stok bilgisi değildir",
     techniques:"Teknikler",materials:"Malzemeler",regions:"Bölgesel bağlantılar",known:"Atlas'ta mevcut yer kaydı",research:"Araştırma odağı · doğrulanmadı",
-    database:"Mevcut Atlas kaydı",evidence:"Yayın öncesi toplanması gereken kanıtlar",noResults:"Aramayla eşleşen zanaat bulunamadı. Başka kelime dene veya filtreleri temizle.",
+    database:"Mevcut Atlas kaydı",unesco:"UNESCO somut olmayan kültürel miras referansları",unescoRL:"Temsilî Liste",unescoUSL:"Acil Koruma Gerektiren Somut Olmayan Kültürel Miras Listesi",evidence:"Yayın öncesi toplanması gereken kanıtlar",noResults:"Aramayla eşleşen zanaat bulunamadı. Başka kelime dene veya filtreleri temizle.",
     truth:"Ticaretten önce kanıt. Mevcut veri tabanı alanları; doğrulanmış usta, özgün ürün, mevcut stok, satıcı izni veya teslimat yolu bulunduğunu kanıtlamaz. “Araştırma odağı” olarak işaretlenen bölgeler, doğrulanmış tedarikçi konumları değil araştırma hedefleridir.",
     discovery:"Atlas Discovery / B2B araştırma",trade:"Ticaret ve satış sonrası durum",coop:"Dijital kooperatif pilotu",
     footer:"Zanaat açıklamaları araştırma özetidir. Bölgesel ilişkilendirme, usta onayı veya menşe sertifikası değildir. Bu katalog hiçbir ürünü satışa açmaz."
@@ -268,6 +274,19 @@ function renderCards(){
     c.regions.research.forEach(x=>rr.append(makeRegion(x,"research",t.research)));
     if(!c.regions.existing.length&&!c.regions.research.length)rr.append(makeTag(lang==="en"?"Not yet assigned":lang==="de"?"Noch nicht zugeordnet":"Henüz atanmadı"));
     region.append(rk,rr);card.append(region);
+    if(c.unesco&&c.unesco.length){
+      const section=document.createElement("div");section.className="card-section";
+      const kicker=document.createElement("span");kicker.className="card-kicker";kicker.textContent=t.unesco;
+      const list=document.createElement("div");list.className="unesco-list";
+      c.unesco.forEach(source=>{
+        const link=document.createElement("a");link.className="unesco-item";link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";
+        const title=document.createElement("strong");title.textContent=source.title;
+        const meta=document.createElement("small");meta.textContent=source.year+" · "+(source.list==="Representative List"?t.unescoRL:t.unescoUSL);
+        const scope=document.createElement("span");scope.className="unesco-scope";scope.textContent=source.scope;
+        link.append(title,meta,scope);list.append(link);
+      });
+      section.append(kicker,list);card.append(section);
+    }
     const note=document.createElement("div");note.className="db-note";
     const strong=document.createElement("strong");strong.textContent=t.database+": ";
     note.append(strong,document.createTextNode(c.note[lang]));card.append(note);
