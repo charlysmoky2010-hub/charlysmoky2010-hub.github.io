@@ -1,0 +1,1515 @@
+{
+  "schema": "anatolian-atlas-multicraft-catalog-v1",
+  "snapshot": "2026-12-15",
+  "languages": [
+    "en",
+    "de",
+    "tr"
+  ],
+  "statement": {
+    "en": "A research-led cultural index. A craft entry is not a maker endorsement, origin certificate, available product or sales listing.",
+    "de": "Ein quellenorientiertes Kulturverzeichnis. Ein Handwerkseintrag ist weder eine Empfehlung eines Herstellers noch ein Herkunftszertifikat, ein verfügbares Produkt oder ein Verkaufsangebot.",
+    "tr": "Kaynak temelli kültürel katalog. Bir zanaat kaydı; usta onayı, menşe sertifikası, mevcut ürün veya satış ilanı anlamına gelmez."
+  },
+  "families": {
+    "en": {
+      "earth-fire": "Earth & fire",
+      "metal-jewellery": "Metal & jewellery",
+      "fibre-weaving": "Fibre, yarn & weaving",
+      "paper-book": "Paper & book arts",
+      "wood-inlay": "Wood, inlay & furniture",
+      "stone-surface": "Stone, building & surface",
+      "glass-light": "Glass & light",
+      "leather-everyday": "Leather & everyday objects",
+      "embroidery": "Embroidery & surface ornament",
+      "plant-fibre": "Felt, basketry & plant fibres",
+      "book-ornament": "Book arts & musical instruments"
+    },
+    "de": {
+      "earth-fire": "Erde & Feuer",
+      "metal-jewellery": "Metall & Schmuck",
+      "fibre-weaving": "Faser, Garn & Weberei",
+      "paper-book": "Papier- & Buchkunst",
+      "wood-inlay": "Holz, Einlegearbeit & Möbel",
+      "stone-surface": "Stein, Bau & Oberfläche",
+      "glass-light": "Glas & Licht",
+      "leather-everyday": "Leder & Alltagsobjekte",
+      "embroidery": "Stickerei & Oberflächenornament",
+      "plant-fibre": "Filz, Korbflechterei & Pflanzenfasern",
+      "book-ornament": "Buchkunst & Musikinstrumente"
+    },
+    "tr": {
+      "earth-fire": "Toprak ve ateş",
+      "metal-jewellery": "Metal ve kuyum",
+      "fibre-weaving": "Lif, iplik ve dokuma",
+      "paper-book": "Kâğıt ve kitap sanatları",
+      "wood-inlay": "Ahşap, kakma ve mobilya",
+      "stone-surface": "Taş, yapı ve yüzey",
+      "glass-light": "Cam ve ışık",
+      "leather-everyday": "Deri ve gündelik nesneler",
+      "embroidery": "Nakış ve yüzey bezeme",
+      "plant-fibre": "Keçe, sepet ve bitkisel lifler",
+      "book-ornament": "Kitap sanatları ve müzik aletleri"
+    }
+  },
+  "coverageLabels": {
+    "en": {
+      "existing-data": "Existing database fields",
+      "existing-archive": "Existing archive records",
+      "partial": "Partly represented",
+      "new-research": "Research expansion"
+    },
+    "de": {
+      "existing-data": "Vorhandene Datenbankfelder",
+      "existing-archive": "Vorhandene Archivdatensätze",
+      "partial": "Teilweise erfasst",
+      "new-research": "Erweiterte Recherche"
+    },
+    "tr": {
+      "existing-data": "Mevcut veri tabanı alanları",
+      "existing-archive": "Mevcut arşiv kayıtları",
+      "partial": "Kısmen temsil ediliyor",
+      "new-research": "Yeni araştırma alanı"
+    }
+  },
+  "crafts": [
+    {
+      "id": "AA-C01",
+      "family": "earth-fire",
+      "coverage": "existing-data",
+      "name": {
+        "tr": "Çini ve seramik",
+        "en": "Çini painting & ceramics",
+        "de": "Çini-Malerei & Keramik"
+      },
+      "intro": {
+        "tr": "Kil, şekillendirme, desen, sır ve fırınlama bilgisini bir araya getiren yüzey ve nesne üretimi. Çiniyi genel seramik üretiminden ayıran adımlar ayrıca belgelenmeli.",
+        "en": "Surface and object making that brings together clay, forming, pattern, glaze and firing. The specific çini process should be documented separately from general ceramics.",
+        "de": "Oberflächen- und Objektgestaltung mit Ton, Formgebung, Muster, Glasur und Brand. Der spezifische Çini-Prozess ist getrennt von allgemeiner Keramik zu dokumentieren."
+      },
+      "techniques": {
+        "tr": [
+          "Çini boyama",
+          "Şekillendirme",
+          "Sırlama",
+          "Fırınlama"
+        ],
+        "en": [
+          "Çini painting",
+          "Forming",
+          "Glazing",
+          "Firing"
+        ],
+        "de": [
+          "Çini-Malerei",
+          "Formgebung",
+          "Glasieren",
+          "Brennen"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Seramik kili",
+          "Sır",
+          "Mineral pigmentler"
+        ],
+        "en": [
+          "Ceramic clay",
+          "Glaze",
+          "Mineral pigments"
+        ],
+        "de": [
+          "Keramikton",
+          "Glasur",
+          "Mineralpigmente"
+        ]
+      },
+      "regions": {
+        "existing": [
+          "Kütahya"
+        ],
+        "research": [
+          "İznik"
+        ]
+      },
+      "databaseEvidence": [
+        "Çini Painting",
+        "Pottery",
+        "Ceramic",
+        "Kütahya place record"
+      ],
+      "note": {
+        "tr": "Çini boyama ve seramik malzeme kayıtları var; Kütahya mevcut yer kaydı. Usta ve ürün doğrulaması ayrı aşama.",
+        "en": "Çini painting and ceramic material fields exist; Kütahya is a recorded place. Maker and product verification remain separate steps.",
+        "de": "Çini-Malerei und Keramikmaterial sind erfasst; Kütahya ist als Ort hinterlegt. Hersteller- und Produktprüfung bleiben separate Schritte."
+      },
+      "proof": {
+        "tr": [
+          "Usta/atölye kimliği ve onayı",
+          "Teknik: çini mi, genel seramik mi?",
+          "Kil, sır ve pigment bilgisi",
+          "Ürün kullanım iddiaları ve ilgili belgeler",
+          "Fotoğraf ve çoğaltma izni"
+        ],
+        "en": [
+          "Maker/workshop identity and consent",
+          "Technique: çini or general ceramics?",
+          "Clay, glaze and pigment details",
+          "Product-use claims and supporting documents",
+          "Image and reproduction permission"
+        ],
+        "de": [
+          "Identität und Zustimmung von Hersteller/Werkstatt",
+          "Technik: Çini oder allgemeine Keramik?",
+          "Angaben zu Ton, Glasur und Pigmenten",
+          "Nutzungsangaben zum Produkt und Belege",
+          "Bild- und Vervielfältigungsrechte"
+        ]
+      },
+      "unesco": [
+        {
+          "key": "unesco_cini_2016",
+          "title": "Traditional craftsmanship of Çini-making",
+          "year": 2016,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/traditional-craftsmanship-of-cini-making-01058",
+          "scope": "The inscription concerns traditional Çini-making; it does not certify every ceramic object or maker."
+        }
+      ]
+    },
+    {
+      "id": "AA-C02",
+      "family": "earth-fire",
+      "coverage": "existing-data",
+      "name": {
+        "tr": "Çömlekçilik ve çark üretimi",
+        "en": "Pottery & wheel throwing",
+        "de": "Töpferei & Drehscheibenarbeit"
+      },
+      "intro": {
+        "tr": "Kil hazırlama, çarkta şekillendirme, kurutma ve pişirim aşamalarını kapsar. Avanos, Atlas'ın mevcut bölgesel kayıtlarından biridir.",
+        "en": "Covers clay preparation, wheel forming, drying and firing. Avanos is one of the Atlas's existing regional records.",
+        "de": "Umfasst Tonaufbereitung, Formgebung auf der Drehscheibe, Trocknung und Brand. Avanos gehört zu den bereits erfassten Regionen des Atlas."
+      },
+      "techniques": {
+        "tr": [
+          "Kil hazırlama",
+          "Çarkta şekillendirme",
+          "Kurutma",
+          "Pişirme"
+        ],
+        "en": [
+          "Clay preparation",
+          "Wheel throwing",
+          "Drying",
+          "Firing"
+        ],
+        "de": [
+          "Tonaufbereitung",
+          "Drehen",
+          "Trocknung",
+          "Brennen"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Kil",
+          "Su",
+          "Pişirim enerjisi"
+        ],
+        "en": [
+          "Clay",
+          "Water",
+          "Firing energy"
+        ],
+        "de": [
+          "Ton",
+          "Wasser",
+          "Brennenergie"
+        ]
+      },
+      "regions": {
+        "existing": [
+          "Avanos / Nevşehir"
+        ],
+        "research": []
+      },
+      "databaseEvidence": [
+        "Pottery",
+        "Ceramic",
+        "Avanos place record"
+      ],
+      "note": {
+        "tr": "Çömlekçilik tekniği, seramik malzeme ve Avanos yer kaydı mevcut. Ürün, üretici ve gıda teması beyanları ayrıca doğrulanmalı.",
+        "en": "Pottery, ceramic material and Avanos are recorded. Product, maker and food-contact claims still need independent evidence.",
+        "de": "Töpferei, Keramikmaterial und Avanos sind erfasst. Angaben zu Produkt, Hersteller und Lebensmittelkontakt benötigen separate Nachweise."
+      },
+      "proof": {
+        "tr": [
+          "Üretim yeri ve üretici",
+          "Elde/çarkta üretim ayrımı",
+          "Kil kaynağı ve karışımı",
+          "Ölçü, ağırlık ve pişirim bilgisi",
+          "Gıda teması iddiası varsa uygunluk belgeleri"
+        ],
+        "en": [
+          "Production place and maker",
+          "Hand-built vs wheel-thrown method",
+          "Clay source and composition",
+          "Dimensions, weight and firing details",
+          "Food-contact compliance if claimed"
+        ],
+        "de": [
+          "Herstellungsort und Hersteller",
+          "Aufbau von Hand oder Drehscheibe",
+          "Tonherkunft und Zusammensetzung",
+          "Maße, Gewicht und Brandangaben",
+          "Nachweise zur Lebensmittelkontakt-Eignung, falls behauptet"
+        ]
+      },
+      "unesco": []
+    },
+    {
+      "id": "AA-C03",
+      "family": "metal-jewellery",
+      "coverage": "existing-data",
+      "name": {
+        "tr": "Bakırcılık ve el dövme",
+        "en": "Copperwork & hand hammering",
+        "de": "Kupferschmiedekunst & Treibarbeit"
+      },
+      "intro": {
+        "tr": "Bakırın dövülmesi, biçimlendirilmesi, kabartılması ve yüzeyinin işlenmesi. Gaziantep, Atlas veri tabanında kayıtlı bir bölgesel odaktır.",
+        "en": "Copper is hammered, shaped, embossed and surface-finished. Gaziantep is an existing regional record in the Atlas database.",
+        "de": "Kupfer wird gehämmert, geformt, getrieben und oberflächenbearbeitet. Gaziantep ist als Region im Atlas erfasst."
+      },
+      "techniques": {
+        "tr": [
+          "El dövme",
+          "Kabartma",
+          "Kalem işi",
+          "Kalaylama"
+        ],
+        "en": [
+          "Hand hammering",
+          "Repoussé",
+          "Engraving",
+          "Tinning"
+        ],
+        "de": [
+          "Handtreiben",
+          "Treiben",
+          "Gravur",
+          "Verzinnen"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Bakır",
+          "Kalay",
+          "Yardımcı alaşımlar"
+        ],
+        "en": [
+          "Copper",
+          "Tin",
+          "Supporting alloys"
+        ],
+        "de": [
+          "Kupfer",
+          "Zinn",
+          "Weitere Legierungen"
+        ]
+      },
+      "regions": {
+        "existing": [
+          "Gaziantep"
+        ],
+        "research": [
+          "Mardin"
+        ]
+      },
+      "databaseEvidence": [
+        "Hand Hammering",
+        "Copper",
+        "Gaziantep place record"
+      ],
+      "note": {
+        "tr": "Hand Hammering tekniği, bakır malzemesi ve Gaziantep kaydı mevcut. El işçiliği ile pres üretim ayrımı özellikle önemli.",
+        "en": "Hand Hammering, copper and Gaziantep are recorded. Distinguishing handwork from pressed production is important.",
+        "de": "Handtreiben, Kupfer und Gaziantep sind erfasst. Handarbeit und Pressfertigung müssen klar unterschieden werden."
+      },
+      "proof": {
+        "tr": [
+          "Bakır türü ve kalınlığı",
+          "El dövme/pres üretim ayrımı",
+          "Kalaylama veya kaplama bilgisi",
+          "Üretici ve atölye kaydı",
+          "Gıda teması varsa uygunluk belgeleri"
+        ],
+        "en": [
+          "Copper type and thickness",
+          "Hand-hammered vs pressed production",
+          "Tinning or coating details",
+          "Maker and workshop record",
+          "Food-contact evidence if relevant"
+        ],
+        "de": [
+          "Kupferart und Materialstärke",
+          "Handgetrieben oder gepresst",
+          "Angaben zu Verzinnung/Beschichtung",
+          "Hersteller- und Werkstattnachweis",
+          "Nachweise bei Lebensmittelkontakt"
+        ]
+      },
+      "unesco": []
+    },
+    {
+      "id": "AA-C04",
+      "family": "metal-jewellery",
+      "coverage": "partial",
+      "name": {
+        "tr": "Telkari ve gümüş işçiliği",
+        "en": "Telkari filigree & silversmithing",
+        "de": "Telkari-Filigran & Silberschmiedekunst"
+      },
+      "intro": {
+        "tr": "İnce metal tellerin çekilmesi, bükülmesi, motif hâline getirilmesi ve birleştirilmesiyle oluşan kuyumculuk dalı. Telkari, genel gümüş işçiliğinin içinde kaybolmamalı; ayrı teknik olarak kataloglanmalı.",
+        "en": "A jewellery practice in which fine metal wires are drawn, twisted, arranged into motifs and joined. Telkari should remain a distinct technique rather than disappearing inside the broader silversmithing category.",
+        "de": "Ein Goldschmiedehandwerk, bei dem feine Metalldrähte gezogen, gedreht, zu Mustern gelegt und verbunden werden. Telkari sollte als eigene Technik und nicht nur unter Silberschmiedekunst geführt werden."
+      },
+      "techniques": {
+        "tr": [
+          "Tel çekme",
+          "Tel bükme",
+          "Motif oluşturma",
+          "Lehimleme",
+          "Parlatma"
+        ],
+        "en": [
+          "Wire drawing",
+          "Wire twisting",
+          "Motif construction",
+          "Soldering",
+          "Polishing"
+        ],
+        "de": [
+          "Drahtziehen",
+          "Drahtdrehen",
+          "Motivaufbau",
+          "Löten",
+          "Polieren"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Gümüş",
+          "Gerektiğinde altın"
+        ],
+        "en": [
+          "Silver",
+          "Gold where applicable"
+        ],
+        "de": [
+          "Silber",
+          "Bei Bedarf Gold"
+        ]
+      },
+      "regions": {
+        "existing": [],
+        "research": [
+          "Midyat / Mardin",
+          "Beypazarı",
+          "Kütahya"
+        ]
+      },
+      "databaseEvidence": [
+        "Silversmithing",
+        "Silver"
+      ],
+      "note": {
+        "tr": "Silversmithing tekniği ve gümüş malzemesi var; Telkari'ye özgü teknik ve Midyat yer bağlantısı henüz ayrı kayıt değil.",
+        "en": "Silversmithing and silver exist in the database; a distinct Telkari technique and Midyat place link are not yet separate records.",
+        "de": "Silberschmiedekunst und Silber sind erfasst; eine eigene Telkari-Technik und die Ortsverbindung Midyat fehlen noch."
+      },
+      "proof": {
+        "tr": [
+          "Gümüş ayarı ve damga",
+          "Telkari tekniğinin gerçekten uygulanması",
+          "Ağırlık ve alaşım/kaplama bilgisi",
+          "Bakım talimatı",
+          "Usta atfı ve görsel izni"
+        ],
+        "en": [
+          "Silver fineness and hallmark",
+          "Evidence that the item is actually made using Telkari",
+          "Weight and alloy/coating details",
+          "Care instructions",
+          "Maker attribution and image permission"
+        ],
+        "de": [
+          "Silberfeingehalt und Punze",
+          "Nachweis der tatsächlichen Telkari-Technik",
+          "Gewicht und Legierungs-/Beschichtungsangaben",
+          "Pflegehinweise",
+          "Herstellerzuordnung und Bildrechte"
+        ]
+      },
+      "unesco": []
+    },
+    {
+      "id": "AA-C05",
+      "family": "fibre-weaving",
+      "coverage": "existing-data",
+      "name": {
+        "tr": "Halı, kilim ve düz dokuma",
+        "en": "Carpets, kilims & flatweaves",
+        "de": "Teppiche, Kilims & Flachgewebe"
+      },
+      "intro": {
+        "tr": "Atkı-çözgü, düğüm ve cicim, zili, sumak gibi farklı dokuma yapılarıyla gelişen tekstil üretimi. Atlas'ta el dokumacılığı, yün ve pamuk kayıtları ile Denizli ve Kütahya yerleri bulunuyor.",
+        "en": "Textile making through warp and weft, knotting and structures such as cicim, zili and sumak. The Atlas already records hand weaving, wool, cotton, Denizli and Kütahya.",
+        "de": "Textile Herstellung mit Kette und Schuss, Knüpfung und Strukturen wie Cicim, Zili und Sumak. Im Atlas sind Handweberei, Wolle, Baumwolle sowie Denizli und Kütahya erfasst."
+      },
+      "techniques": {
+        "tr": [
+          "Düğüm",
+          "Atkı-çözgü",
+          "Cicim",
+          "Zili",
+          "Sumak"
+        ],
+        "en": [
+          "Knotting",
+          "Warp and weft",
+          "Cicim",
+          "Zili",
+          "Sumak"
+        ],
+        "de": [
+          "Knüpfung",
+          "Kette und Schuss",
+          "Cicim",
+          "Zili",
+          "Sumak"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Yün",
+          "Pamuk",
+          "İpek",
+          "Bitkisel lifler",
+          "Doğal/sentetik boyalar"
+        ],
+        "en": [
+          "Wool",
+          "Cotton",
+          "Silk",
+          "Plant fibres",
+          "Natural/synthetic dyes"
+        ],
+        "de": [
+          "Wolle",
+          "Baumwolle",
+          "Seide",
+          "Pflanzenfasern",
+          "Natürliche/synthetische Farbstoffe"
+        ]
+      },
+      "regions": {
+        "existing": [
+          "Denizli",
+          "Kütahya"
+        ],
+        "research": [
+          "Gaziantep",
+          "Mardin"
+        ]
+      },
+      "databaseEvidence": [
+        "Hand Weaving",
+        "Wool",
+        "Cotton",
+        "Denizli place record",
+        "Kütahya place record"
+      ],
+      "note": {
+        "tr": "El dokumacılığı, yün, pamuk, Denizli ve Kütahya kayıtları var. Halı, kilim, düz dokuma ve yöresel teknikler ayrı tanımlanmalı.",
+        "en": "Hand weaving, wool, cotton, Denizli and Kütahya are recorded. Carpets, kilims, flatweaves and local structures need distinct descriptions.",
+        "de": "Handweberei, Wolle, Baumwolle, Denizli und Kütahya sind erfasst. Teppiche, Kilims, Flachgewebe und lokale Techniken brauchen getrennte Beschreibungen."
+      },
+      "proof": {
+        "tr": [
+          "Lif kompozisyonu ve oranlar",
+          "El tezgâhı/makine ayrımı",
+          "Düğüm veya dokuma yapısı",
+          "Ölçü, boya ve bakım bilgisi",
+          "Motif anlatısı için kaynak veya üretici beyanı"
+        ],
+        "en": [
+          "Fibre composition and percentages",
+          "Handloom vs machine production",
+          "Knotting or weave structure",
+          "Dimensions, dyes and care",
+          "Source or maker statement for motif interpretation"
+        ],
+        "de": [
+          "Faserzusammensetzung und Anteile",
+          "Handwebstuhl oder Maschine",
+          "Knüpf- oder Gewebestruktur",
+          "Maße, Färbung und Pflege",
+          "Quelle oder Herstellerangabe zur Motivdeutung"
+        ]
+      },
+      "unesco": []
+    },
+    {
+      "id": "AA-C06",
+      "family": "fibre-weaving",
+      "coverage": "new-research",
+      "name": {
+        "tr": "İpek ve koza üretim zinciri",
+        "en": "Silk & cocoon production chain",
+        "de": "Seide & Kokonherstellung"
+      },
+      "intro": {
+        "tr": "İpekböcekçiliği, koza işleme, iplik çekimi, boyama ve dokumayı birbirine bağlayan üretim zinciri. Yalnızca kumaşa değil, hammadde ve süreç bilgisine de odaklanır.",
+        "en": "A production chain connecting sericulture, cocoon processing, reeling, dyeing and weaving. It covers raw materials and process knowledge, not only finished textiles.",
+        "de": "Eine Produktionskette aus Seidenraupenzucht, Kokonverarbeitung, Abhaspeln, Färben und Weben. Sie umfasst Rohstoffe und Prozesswissen, nicht nur fertige Textilien."
+      },
+      "techniques": {
+        "tr": [
+          "İpekböcekçiliği",
+          "Koza işleme",
+          "İplik çekimi",
+          "Boyama",
+          "Dokuma"
+        ],
+        "en": [
+          "Sericulture",
+          "Cocoon processing",
+          "Reeling",
+          "Dyeing",
+          "Weaving"
+        ],
+        "de": [
+          "Seidenraupenzucht",
+          "Kokonverarbeitung",
+          "Abhaspeln",
+          "Färben",
+          "Weben"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "İpek",
+          "Dut yaprağı",
+          "Doğal/sentetik boya"
+        ],
+        "en": [
+          "Silk",
+          "Mulberry leaves",
+          "Natural/synthetic dyes"
+        ],
+        "de": [
+          "Seide",
+          "Maulbeerblätter",
+          "Natürliche/synthetische Farbstoffe"
+        ]
+      },
+      "regions": {
+        "existing": [],
+        "research": [
+          "Bursa"
+        ]
+      },
+      "databaseEvidence": [],
+      "note": {
+        "tr": "İpek mevcut aa_materials kayıtlarında bulunmuyor. Üretim zinciri ve bölgesel kaynakları yeni araştırma ile kurulmalı.",
+        "en": "Silk is not among the current aa_materials records. The production chain and regional references need new research.",
+        "de": "Seide ist in den aktuellen aa_materials-Datensätzen nicht enthalten. Produktionskette und regionale Bezüge müssen neu recherchiert werden."
+      },
+      "proof": {
+        "tr": [
+          "Koza/ipek menşei",
+          "Lif saflığı ve karışım oranı",
+          "Üretim aşaması ve üretici",
+          "Boya/kimyasal beyanları",
+          "Üretici-bölge ilişkisinin kanıtı"
+        ],
+        "en": [
+          "Cocoon/silk origin",
+          "Fibre purity and blend percentages",
+          "Production stage and producer",
+          "Dye/chemical disclosures",
+          "Evidence linking producer and region"
+        ],
+        "de": [
+          "Herkunft von Kokon und Seide",
+          "Faserreinheit und Mischungsanteile",
+          "Produktionsstufe und Erzeuger",
+          "Angaben zu Farbstoffen/Chemikalien",
+          "Belege zur Verbindung zwischen Erzeuger und Region"
+        ]
+      },
+      "unesco": [
+        {
+          "key": "unesco_silk_2022",
+          "title": "Sericulture and traditional production of silk for weaving",
+          "year": 2022,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/sericulture-and-traditional-production-of-silk-for-weaving-01890?RL=01890",
+          "scope": "Multinational inscription including Türkiye; relates to sericulture and silk production for weaving."
+        }
+      ]
+    },
+    {
+      "id": "AA-C07",
+      "family": "paper-book",
+      "coverage": "existing-archive",
+      "name": {
+        "tr": "Ebru ve kâğıt üzerinde mermerleme",
+        "en": "Ebru & paper marbling",
+        "de": "Ebru & Papiermarmorierung"
+      },
+      "intro": {
+        "tr": "Pigmentlerin su yüzeyinde desen oluşturması ve desenin kâğıda aktarılması. Atlas ile ilişkili EBRULI arşivinde özgün eser kayıtları bulunuyor; bu kayıtlar ticari ürün veya çoğaltma izni anlamına gelmiyor.",
+        "en": "Pigments are arranged on a water surface and transferred to paper. The EBRULI archive connected to the Atlas contains original-work records; those records do not imply a commercial product or reproduction permission.",
+        "de": "Pigmente werden auf einer Wasseroberfläche angeordnet und auf Papier übertragen. Das mit dem Atlas verbundene EBRULI-Archiv enthält Originalwerknachweise; daraus folgen weder ein Verkaufsangebot noch Vervielfältigungsrechte."
+      },
+      "techniques": {
+        "tr": [
+          "Boya serpme",
+          "Su yüzeyinde desen",
+          "Taraklama",
+          "Kâğıda aktarma"
+        ],
+        "en": [
+          "Dropping pigments",
+          "Creating patterns on water",
+          "Combing",
+          "Paper transfer"
+        ],
+        "de": [
+          "Farbauftrag auf Wasser",
+          "Musterbildung auf Wasser",
+          "Kämmen",
+          "Übertragung auf Papier"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Su",
+          "Kıvamlandırılmış banyo",
+          "Pigment",
+          "Kâğıt"
+        ],
+        "en": [
+          "Water",
+          "Thickened bath",
+          "Pigments",
+          "Paper"
+        ],
+        "de": [
+          "Wasser",
+          "Angedicktes Bad",
+          "Pigmente",
+          "Papier"
+        ]
+      },
+      "regions": {
+        "existing": [],
+        "research": []
+      },
+      "databaseEvidence": [
+        "21 aa_objects records linked to ebru_art_assets",
+        "2 Ebru-related products in review; not approved for sale"
+      ],
+      "note": {
+        "tr": "21 nesne kaydı Ebru arşivine bağlı. İki ürün inceleme statüsünde; onaylı satılabilir ürün değiller. Teknik tablosuna Ebru'nun ayrı eklenmesi gerekiyor.",
+        "en": "21 object records are linked to the Ebru archive. Two products are in review and are not approved for sale. Ebru should also be added as a distinct technique.",
+        "de": "21 Objekt-Datensätze sind mit dem Ebru-Archiv verknüpft. Zwei Produkte befinden sich in Prüfung und sind nicht zum Verkauf freigegeben. Ebru sollte als eigene Technik ergänzt werden."
+      },
+      "proof": {
+        "tr": [
+          "Fiziksel eser/dijital çalışma ayrımı",
+          "Sanatçı, eser adı, tarih ve ölçü",
+          "Teknik ve malzeme bilgisi",
+          "Fotoğraf ve çoğaltma hakkı",
+          "AI destekli görsel varsa açık etiket"
+        ],
+        "en": [
+          "Distinguish physical work from digital study",
+          "Artist, title, date and dimensions",
+          "Technique and material details",
+          "Photography and reproduction rights",
+          "Clear label for AI-assisted imagery"
+        ],
+        "de": [
+          "Physisches Werk und digitale Studie unterscheiden",
+          "Künstler, Titel, Datum und Maße",
+          "Technik- und Materialangaben",
+          "Foto- und Vervielfältigungsrechte",
+          "Klare Kennzeichnung KI-gestützter Bilder"
+        ]
+      },
+      "unesco": [
+        {
+          "key": "unesco_ebru_2014",
+          "title": "Ebru, Turkish art of marbling",
+          "year": 2014,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/traditional-turkish-art-of-ebru-00644",
+          "scope": "Specific inscription for Ebru; an archive record still needs its own artist, date, material and rights evidence."
+        }
+      ]
+    },
+    {
+      "id": "AA-C08",
+      "family": "wood-inlay",
+      "coverage": "existing-data",
+      "name": {
+        "tr": "Ahşap oyma ve sedef kakma",
+        "en": "Wood carving & mother-of-pearl inlay",
+        "de": "Holzbildhauerei & Perlmuttintarsie"
+      },
+      "intro": {
+        "tr": "Ahşap yüzeyin oyulması ve sedef parçalarının kakma yoluyla yerleştirilmesi. Sedef kakma, genel ahşap oyma başlığından ayrı teknik olarak izlenmeli.",
+        "en": "Wood surfaces are carved and mother-of-pearl pieces are set into them as inlay. Mother-of-pearl inlay should be tracked as a distinct technique alongside general wood carving.",
+        "de": "Holzoberflächen werden geschnitzt und mit eingelegten Perlmuttstücken gestaltet. Perlmuttintarsie sollte neben allgemeiner Holzschnitzerei als eigene Technik geführt werden."
+      },
+      "techniques": {
+        "tr": [
+          "Oyma",
+          "Kakma",
+          "Yüzey hazırlığı",
+          "Parlatma",
+          "Cila"
+        ],
+        "en": [
+          "Carving",
+          "Inlay",
+          "Surface preparation",
+          "Polishing",
+          "Finishing"
+        ],
+        "de": [
+          "Schnitzen",
+          "Intarsie",
+          "Oberflächenvorbereitung",
+          "Polieren",
+          "Finish"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Ceviz ve diğer sert ağaçlar",
+          "Sedef",
+          "Reçine",
+          "Metal detaylar"
+        ],
+        "en": [
+          "Walnut and other hardwoods",
+          "Mother-of-pearl",
+          "Resin",
+          "Metal details"
+        ],
+        "de": [
+          "Nussbaum und andere Harthölzer",
+          "Perlmutt",
+          "Harz",
+          "Metalldetails"
+        ]
+      },
+      "regions": {
+        "existing": [],
+        "research": [
+          "Gaziantep",
+          "Kütahya"
+        ]
+      },
+      "databaseEvidence": [
+        "Wood Carving",
+        "Wood"
+      ],
+      "note": {
+        "tr": "Wood Carving tekniği ve Wood malzemesi mevcut. Sedef ayrı malzeme/teknik olarak eklenmeli; bölgesel bağlantılar araştırma aşamasında.",
+        "en": "Wood Carving and Wood are recorded. Mother-of-pearl needs its own material/technique record; regional links remain research targets.",
+        "de": "Wood Carving und Wood sind erfasst. Perlmutt benötigt einen eigenen Material-/Technikdatensatz; regionale Bezüge sind Rechercheziele."
+      },
+      "proof": {
+        "tr": [
+          "Ağaç türü ve kaynak",
+          "Sedef malzemesinin kaynağı ve izinleri",
+          "Kakma tekniği",
+          "Cila/kaplama bilgisi",
+          "Yeni üretim-restorasyon ayrımı"
+        ],
+        "en": [
+          "Wood species and source",
+          "Source and permissions for mother-of-pearl",
+          "Inlay technique",
+          "Finish/coating details",
+          "New work vs restoration"
+        ],
+        "de": [
+          "Holzart und Herkunft",
+          "Herkunft und Genehmigungen für Perlmutt",
+          "Intarsientechnik",
+          "Angaben zu Finish/Beschichtung",
+          "Neuanfertigung oder Restaurierung"
+        ]
+      },
+      "unesco": [
+        {
+          "key": "unesco_mop_inlay_2023",
+          "title": "Craftsmanship of mother of pearl inlay",
+          "year": 2023,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/craftsmanship-of-mother-of-pearl-inlay-01874",
+          "scope": "Multinational inscription including Türkiye; concerns mother-of-pearl inlay, not all wood carving."
+        }
+      ]
+    },
+    {
+      "id": "AA-C09",
+      "family": "stone-surface",
+      "coverage": "new-research",
+      "name": {
+        "tr": "Taş işçiliği ve taş oyma",
+        "en": "Stone craft & stone carving",
+        "de": "Steinhandwerk & Steinmetzarbeit"
+      },
+      "intro": {
+        "tr": "Taşın seçilmesi, kesilmesi, yontulması, kabartılması ve yapı/yüzey unsurlarına dönüştürülmesi. Yeni üretim ile tarihî yapı restorasyonu ayrı tutulmalı.",
+        "en": "Stone is selected, cut, carved and shaped into architectural or decorative elements. New production must be distinguished from historic-building restoration.",
+        "de": "Stein wird ausgewählt, geschnitten, behauen und zu Bau- oder Dekorelementen verarbeitet. Neuanfertigung und Restaurierung historischer Gebäude sind zu trennen."
+      },
+      "techniques": {
+        "tr": [
+          "Kesme",
+          "Yontma",
+          "Kabartma",
+          "Yüzey oyma"
+        ],
+        "en": [
+          "Cutting",
+          "Carving",
+          "Relief work",
+          "Surface engraving"
+        ],
+        "de": [
+          "Schneiden",
+          "Behauen",
+          "Reliefarbeit",
+          "Oberflächengravur"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Volkanik taş",
+          "Yerel yapı taşları",
+          "Harç"
+        ],
+        "en": [
+          "Volcanic stone",
+          "Local building stone",
+          "Mortar"
+        ],
+        "de": [
+          "Vulkanstein",
+          "Lokaler Baustein",
+          "Mörtel"
+        ]
+      },
+      "regions": {
+        "existing": [],
+        "research": [
+          "Ahlat / Bitlis",
+          "Mardin"
+        ]
+      },
+      "databaseEvidence": [],
+      "note": {
+        "tr": "Taş malzemesi ve stone carving tekniği mevcut Atlas kayıtlarında yok. Yeni veri alanları ve saha kaynakları gerekiyor.",
+        "en": "Stone material and stone-carving technique are not in the current Atlas records. New data fields and field sources are needed.",
+        "de": "Steinmaterial und Steinmetztechnik sind in den aktuellen Atlas-Datensätzen nicht vorhanden. Neue Datenfelder und Quellen aus der Praxis sind nötig."
+      },
+      "proof": {
+        "tr": [
+          "Taş türü ve ocak/menşe bilgisi",
+          "Çıkarma ve işleme izinleri",
+          "Yeni üretim-restorasyon ayrımı",
+          "Usta ve yapı kaydı",
+          "Fotoğraf izni"
+        ],
+        "en": [
+          "Stone type and quarry/origin details",
+          "Extraction and processing permissions",
+          "New work vs restoration",
+          "Maker and building record",
+          "Image permission"
+        ],
+        "de": [
+          "Steinart und Steinbruch/Herkunft",
+          "Genehmigungen für Abbau und Verarbeitung",
+          "Neuanfertigung oder Restaurierung",
+          "Hersteller- und Gebäudedatensatz",
+          "Bildrechte"
+        ]
+      },
+      "unesco": [
+        {
+          "key": "unesco_ahlat_stone_2022",
+          "title": "Traditional Ahlat stonework",
+          "year": 2022,
+          "list": "Urgent Safeguarding List",
+          "url": "https://ich.unesco.org/en/USL/traditional-ahlat-stonework-00655",
+          "scope": "Specific to Ahlat stonework in Bitlis; placed on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding."
+        }
+      ]
+    },
+    {
+      "id": "AA-C10",
+      "family": "glass-light",
+      "coverage": "partial",
+      "name": {
+        "tr": "Cam işçiliği",
+        "en": "Glasswork",
+        "de": "Glasverarbeitung"
+      },
+      "intro": {
+        "tr": "Camın sıcak veya soğuk yöntemlerle şekillendirilmesi, kesilmesi, birleştirilmesi ve yüzeylenmesi. Genel başlık, teknikler doğrulanmadan tek bir üretim biçimi gibi sunulmamalı.",
+        "en": "Glass can be shaped hot or cold, cut, joined and surface-finished. The broad category should not be presented as one production method before specific techniques are verified.",
+        "de": "Glas kann heiß oder kalt geformt, geschnitten, verbunden und oberflächenbearbeitet werden. Die Sammelkategorie darf ohne Prüfung der konkreten Techniken nicht als ein einziges Verfahren dargestellt werden."
+      },
+      "techniques": {
+        "tr": [
+          "Cam şekillendirme",
+          "Üfleme",
+          "Kesme",
+          "Vitray ve renkli cam (uygulama bazında)"
+        ],
+        "en": [
+          "Glass forming",
+          "Blowing",
+          "Cutting",
+          "Stained/coloured glass (verify per practice)"
+        ],
+        "de": [
+          "Glasformung",
+          "Glasblasen",
+          "Schneiden",
+          "Bleiverglasung/Farbglas (praxisbezogen prüfen)"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Cam",
+          "Mineral renklendiriciler",
+          "Metal bağlayıcılar"
+        ],
+        "en": [
+          "Glass",
+          "Mineral colourants",
+          "Metal came or connectors"
+        ],
+        "de": [
+          "Glas",
+          "Mineralische Farbstoffe",
+          "Metallprofile/Verbinder"
+        ]
+      },
+      "regions": {
+        "existing": [],
+        "research": []
+      },
+      "databaseEvidence": [
+        "Glasswork",
+        "Glass"
+      ],
+      "note": {
+        "tr": "Glasswork tekniği ve Glass malzemesi mevcut; yer, usta ve eser bağlantıları eksik.",
+        "en": "Glasswork and Glass are recorded; place, maker and object links are missing.",
+        "de": "Glasswork und Glass sind erfasst; Orts-, Hersteller- und Objektverknüpfungen fehlen."
+      },
+      "proof": {
+        "tr": [
+          "Cam türü ve işleme yöntemi",
+          "Üretim yeri ve usta",
+          "Güvenli kullanım iddiaları",
+          "Yeni iş/restorasyon ayrımı",
+          "Görsel ve teknik izinler"
+        ],
+        "en": [
+          "Glass type and working method",
+          "Production place and maker",
+          "Safe-use claims",
+          "New work vs restoration",
+          "Image and technical permissions"
+        ],
+        "de": [
+          "Glasart und Bearbeitungsverfahren",
+          "Herstellungsort und Hersteller",
+          "Angaben zur sicheren Verwendung",
+          "Neuanfertigung oder Restaurierung",
+          "Bild- und Technikrechte"
+        ]
+      },
+      "unesco": []
+    },
+    {
+      "id": "AA-C11",
+      "family": "leather-everyday",
+      "coverage": "partial",
+      "name": {
+        "tr": "Deri işleme ve yemeni",
+        "en": "Leatherwork & yemeni footwear",
+        "de": "Lederhandwerk & Yemeni-Schuhwerk"
+      },
+      "intro": {
+        "tr": "Deri tabaklama ve hazırlamadan kalıp, kesim, dikim ve taban yapımına uzanan süreç. Yemeni, genel deri işçiliği içinde ayrı ürün/teknik olarak kaydedilmeli.",
+        "en": "A process extending from tanning and preparation to patterning, cutting, stitching and sole-making. Yemeni should be recorded as a distinct product/technique within leatherwork.",
+        "de": "Ein Prozess von Gerbung und Vorbereitung bis zu Schnittmuster, Zuschnitt, Nähen und Sohlenherstellung. Yemeni sollte innerhalb des Lederhandwerks als eigene Produkt-/Technikform erfasst werden."
+      },
+      "techniques": {
+        "tr": [
+          "Tabaklama",
+          "Kesim",
+          "Kalıp",
+          "Dikim",
+          "Taban hazırlama"
+        ],
+        "en": [
+          "Tanning",
+          "Cutting",
+          "Patterning",
+          "Stitching",
+          "Sole construction"
+        ],
+        "de": [
+          "Gerben",
+          "Schneiden",
+          "Schnittmuster",
+          "Nähen",
+          "Sohlenfertigung"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Deri",
+          "İplik",
+          "Taban malzemeleri",
+          "Tabaklama kimyasalları"
+        ],
+        "en": [
+          "Leather",
+          "Thread",
+          "Sole materials",
+          "Tanning chemicals"
+        ],
+        "de": [
+          "Leder",
+          "Garn",
+          "Sohlenmaterialien",
+          "Gerbchemikalien"
+        ]
+      },
+      "regions": {
+        "existing": [],
+        "research": [
+          "Gaziantep",
+          "Mardin"
+        ]
+      },
+      "databaseEvidence": [
+        "Leather"
+      ],
+      "note": {
+        "tr": "Deri malzemesi var; yemeni ve tabaklama teknikleri ayrı kayıt değil. Üretim ve kimyasal beyanları ayrıca doğrulanmalı.",
+        "en": "Leather is recorded; yemeni and tanning techniques are not separate records. Production and chemical disclosures need verification.",
+        "de": "Leder ist erfasst; Yemeni- und Gerbtechniken sind keine eigenen Datensätze. Angaben zur Herstellung und zu Chemikalien müssen geprüft werden."
+      },
+      "proof": {
+        "tr": [
+          "Deri türü ve menşei",
+          "Tabaklama yöntemi ve kimyasal beyan",
+          "El üretimi/makine ayrımı",
+          "Beden ve ölçü",
+          "Üretici ve ürün izni"
+        ],
+        "en": [
+          "Leather type and origin",
+          "Tanning method and chemical disclosures",
+          "Handmade vs machine production",
+          "Size and measurements",
+          "Maker and product permissions"
+        ],
+        "de": [
+          "Lederart und Herkunft",
+          "Gerbverfahren und Chemikalienangaben",
+          "Handarbeit oder Maschinenfertigung",
+          "Größe und Maße",
+          "Hersteller- und Produktfreigaben"
+        ]
+      },
+      "unesco": []
+    },
+    {
+      "id": "AA-C12",
+      "family": "embroidery",
+      "coverage": "partial",
+      "name": {
+        "tr": "İğne oyası, tel kırma ve yöresel işlemeler",
+        "en": "Needle lace, tel kırma & regional embroidery",
+        "de": "Nadelspitze, Tel Kırma & regionale Stickerei"
+      },
+      "intro": {
+        "tr": "İğne, metal iplik, gergef ve kumaş üzerinde kurulan farklı bezeme teknikleri. Tel kırma ve iğne oyası birbirinden ayrı teknikler olarak tanımlanmalı.",
+        "en": "Distinct ornament practices worked with needles, metallic threads, frames and fabric. Tel kırma and needle lace should be described as separate techniques.",
+        "de": "Unterschiedliche Ziertechniken mit Nadeln, Metallgarnen, Stickrahmen und Stoff. Tel Kırma und Nadelspitze sollten als getrennte Techniken beschrieben werden."
+      },
+      "techniques": {
+        "tr": [
+          "İğne oyası",
+          "Tel kırma",
+          "Sim sırma",
+          "Gergef işleme",
+          "Aplike"
+        ],
+        "en": [
+          "Needle lace",
+          "Tel kırma metallic-thread work",
+          "Metallic embroidery",
+          "Frame embroidery",
+          "Appliqué"
+        ],
+        "de": [
+          "Nadelspitze",
+          "Tel-Kırma-Metallfadenarbeit",
+          "Metallstickerei",
+          "Rahmenstickerei",
+          "Applikation"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Pamuk iplik",
+          "İpek iplik",
+          "Metal iplik",
+          "Tül ve kumaş"
+        ],
+        "en": [
+          "Cotton thread",
+          "Silk thread",
+          "Metallic thread",
+          "Tulle and fabric"
+        ],
+        "de": [
+          "Baumwollgarn",
+          "Seidengarn",
+          "Metallgarn",
+          "Tüll und Stoff"
+        ]
+      },
+      "regions": {
+        "existing": [],
+        "research": [
+          "Gaziantep",
+          "Midyat / Mardin",
+          "Denizli / Buldan"
+        ]
+      },
+      "databaseEvidence": [
+        "Cotton",
+        "Hand Weaving (related textile field, not embroidery proof)"
+      ],
+      "note": {
+        "tr": "Pamuk ve el dokuma alanları mevcut; nakışa özgü teknik kaydı yok. Dokuma kaydı nakış kanıtı sayılmamalı.",
+        "en": "Cotton and hand-weaving fields exist; no embroidery-specific technique is recorded. A weaving record must not be treated as proof of embroidery.",
+        "de": "Baumwolle und Handweberei sind erfasst; eine stickereispezifische Technik fehlt. Ein Weberei-Datensatz ist kein Nachweis für Stickerei."
+      },
+      "proof": {
+        "tr": [
+          "İplik ve kumaş kompozisyonu",
+          "El işi/makine ayrımı",
+          "Teknik ve ilmek tanımı",
+          "Bakım ve yıkama talimatı",
+          "Usta atfı ve motif kaynakları"
+        ],
+        "en": [
+          "Thread and fabric composition",
+          "Handmade vs machine production",
+          "Technique and stitch definition",
+          "Care and washing instructions",
+          "Maker attribution and motif sources"
+        ],
+        "de": [
+          "Zusammensetzung von Garn und Stoff",
+          "Handarbeit oder Maschine",
+          "Technik- und Stichbeschreibung",
+          "Pflege- und Waschanleitung",
+          "Herstellerzuordnung und Motivquellen"
+        ]
+      },
+      "unesco": [
+        {
+          "key": "unesco_antep_isi_2025",
+          "title": "Antep İşi, drawn thread embroidery of Gaziantep",
+          "year": 2025,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/antep-isi-drawn-thread-embroidery-of-gaziantep-02294",
+          "scope": "Specific to Antep İşi drawn-thread embroidery of Gaziantep; it does not represent every embroidery technique."
+        }
+      ]
+    },
+    {
+      "id": "AA-C13",
+      "family": "plant-fibre",
+      "coverage": "partial",
+      "name": {
+        "tr": "Keçecilik, sepet ve bitkisel örücülük",
+        "en": "Feltmaking, basketry & plant-fibre weaving",
+        "de": "Filzherstellung, Korbflechterei & Pflanzenfaserflechten"
+      },
+      "intro": {
+        "tr": "Yün lifinin sıkıştırılması; saz, kamış, sap ve diğer bitkisel liflerin örülmesi. Keçe üretimi ile sepet örücülüğü ayrı teknik kayıtları gerektirir.",
+        "en": "Includes felting wool fibres and weaving reeds, rushes, stalks and other plant fibres. Feltmaking and basketry require separate technique records.",
+        "de": "Umfasst das Verfilzen von Wollfasern sowie das Flechten von Schilf, Binsen, Halmen und anderen Pflanzenfasern. Filzherstellung und Korbflechterei benötigen getrennte Technikdatensätze."
+      },
+      "techniques": {
+        "tr": [
+          "Islak keçe",
+          "İğneli keçe",
+          "Sepet örme",
+          "Hasır/bitkisel örücülük"
+        ],
+        "en": [
+          "Wet felting",
+          "Needle felting",
+          "Basket weaving",
+          "Reed/plant-fibre weaving"
+        ],
+        "de": [
+          "Nassfilzen",
+          "Nadelfilzen",
+          "Korbflechten",
+          "Schilf-/Pflanzenfaserflechten"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Yün",
+          "Saz",
+          "Kamış",
+          "Hasır",
+          "Bitkisel lifler"
+        ],
+        "en": [
+          "Wool",
+          "Reed",
+          "Rush",
+          "Straw",
+          "Plant fibres"
+        ],
+        "de": [
+          "Wolle",
+          "Schilf",
+          "Binse",
+          "Stroh",
+          "Pflanzenfasern"
+        ]
+      },
+      "regions": {
+        "existing": [],
+        "research": [
+          "Kütahya",
+          "Diğer bölgeler için saha doğrulaması"
+        ]
+      },
+      "databaseEvidence": [
+        "Wool"
+      ],
+      "note": {
+        "tr": "Yün mevcut; keçe, saz ve sepet teknikleri için kayıt yok. Kütahya bölgesel odağı araştırma hedefi.",
+        "en": "Wool exists; felt, reed and basketry techniques are not recorded. Kütahya is a research target, not a confirmed maker listing.",
+        "de": "Wolle ist erfasst; Filz-, Schilf- und Korbflechttechniken fehlen. Kütahya ist ein Recherchegebiet, kein bestätigter Hersteller-Eintrag."
+      },
+      "proof": {
+        "tr": [
+          "Lif türü ve kaynağı",
+          "İşleme/örme yöntemi",
+          "Boya ve kimyasal bilgisi",
+          "Ürün ölçüsü ve dayanıklılık",
+          "Üretici ve atölye kaydı"
+        ],
+        "en": [
+          "Fibre type and source",
+          "Processing/weaving method",
+          "Dye and chemical details",
+          "Dimensions and durability",
+          "Maker and workshop record"
+        ],
+        "de": [
+          "Faserart und Herkunft",
+          "Verarbeitungs-/Flechtmethode",
+          "Angaben zu Farbstoffen und Chemikalien",
+          "Maße und Haltbarkeit",
+          "Hersteller- und Werkstattnachweis"
+        ]
+      },
+      "unesco": [
+        {
+          "key": "unesco_felt_2026",
+          "title": "Traditional felt making",
+          "year": 2026,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/traditional-felt-making-02255",
+          "scope": "Multinational inscription including Türkiye; specifically concerns traditional felt making, not all basketry or plant-fibre crafts."
+        }
+      ]
+    },
+    {
+      "id": "AA-C14",
+      "family": "book-ornament",
+      "coverage": "new-research",
+      "name": {
+        "tr": "Hat, tezhip, minyatür, cilt ve çalgı yapımı",
+        "en": "Calligraphy, illumination, miniature, bookbinding & instrument making",
+        "de": "Kalligrafie, Illumination, Miniatur, Buchbinderei & Instrumentenbau"
+      },
+      "intro": {
+        "tr": "Kâğıt, mürekkep, altın varak, deri, ahşap ve metalin bir araya geldiği kitap sanatları ile çalgı üretim bilgisini kapsayan geniş araştırma ailesi. Kendi içinde alt dallara ayrılmalı.",
+        "en": "A broad research family covering book arts that bring together paper, ink, gold leaf, leather, wood and metal, alongside instrument-making knowledge. It should be split into distinct subfields.",
+        "de": "Eine breite Recherchefamilie zu Buchkünsten mit Papier, Tinte, Blattgold, Leder, Holz und Metall sowie zum Instrumentenbau. Sie sollte in einzelne Teilbereiche gegliedert werden."
+      },
+      "techniques": {
+        "tr": [
+          "Hat",
+          "Tezhip",
+          "Minyatür",
+          "Kitap ciltleme",
+          "Çalgı gövdesi ve akort işçiliği"
+        ],
+        "en": [
+          "Calligraphy",
+          "Illumination",
+          "Miniature painting",
+          "Bookbinding",
+          "Instrument body and tuning work"
+        ],
+        "de": [
+          "Kalligrafie",
+          "Illumination",
+          "Miniaturmalerei",
+          "Buchbinden",
+          "Instrumentenkorpus und Stimmarbeit"
+        ]
+      },
+      "materials": {
+        "tr": [
+          "Kâğıt",
+          "Mürekkep",
+          "Altın varak",
+          "Deri",
+          "Ahşap",
+          "Metal",
+          "Tel"
+        ],
+        "en": [
+          "Paper",
+          "Ink",
+          "Gold leaf",
+          "Leather",
+          "Wood",
+          "Metal",
+          "Strings"
+        ],
+        "de": [
+          "Papier",
+          "Tinte",
+          "Blattgold",
+          "Leder",
+          "Holz",
+          "Metall",
+          "Saiten"
+        ]
+      },
+      "regions": {
+        "existing": [],
+        "research": []
+      },
+      "databaseEvidence": [],
+      "note": {
+        "tr": "Bu alanlar için mevcut teknik/malzeme/yer kayıtları yeterli değil. Alt dallara ayrılmış yeni araştırma ve kaynakça gerekiyor.",
+        "en": "Current technique, material and place records are not sufficient for this family. New research and references are needed for each subfield.",
+        "de": "Die aktuellen Technik-, Material- und Ortsdaten reichen für diese Familie nicht aus. Für jeden Teilbereich sind neue Recherche und Quellen nötig."
+      },
+      "proof": {
+        "tr": [
+          "Alt sanat dalı ve uygulama",
+          "Kullanılan malzeme ve yöntem",
+          "Usta/atölye kimliği",
+          "Eser tarihi ve yeni üretim ayrımı",
+          "Yayın ve görsel hakları"
+        ],
+        "en": [
+          "Specific art form and practice",
+          "Materials and method",
+          "Maker/workshop identity",
+          "Work date and distinction from new production",
+          "Publication and image rights"
+        ],
+        "de": [
+          "Konkrete Kunstform und Praxis",
+          "Materialien und Methode",
+          "Identität von Hersteller/Werkstatt",
+          "Werkdatum und Abgrenzung zur Neuanfertigung",
+          "Publikations- und Bildrechte"
+        ]
+      },
+      "unesco": [
+        {
+          "key": "unesco_husni_hat_2021",
+          "title": "Hüsn-i Hat, traditional calligraphy in Islamic art in Turkey",
+          "year": 2021,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/husn-i-hat-traditional-calligraphy-in-islamic-art-in-turkey-01684",
+          "scope": "Specific inscription for Hüsn-i Hat; not an accreditation for every calligraphy work."
+        },
+        {
+          "key": "unesco_miniature_2020",
+          "title": "Art of miniature",
+          "year": 2020,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/art-of-miniature-01598",
+          "scope": "Multinational inscription including Türkiye; relates to miniature art."
+        },
+        {
+          "key": "unesco_tezhip_2023",
+          "title": "Art of illumination: Təzhib/Tazhib/Zarhalkori/Tezhip/Naqqoshlik",
+          "year": 2023,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/art-of-illumination-tzhib-tazhib-zarhalkori-tezhip-naqqoshlik-01981",
+          "scope": "Multinational inscription including Türkiye; relates specifically to illumination/Tezhip."
+        },
+        {
+          "key": "unesco_mey_2023",
+          "title": "Craftsmanship and performing art of balaban/mey",
+          "year": 2023,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/craftsmanship-and-performing-art-of-balaban-mey-01704",
+          "scope": "Multinational inscription including Türkiye; relates specifically to Balaban/Mey craft and performance."
+        },
+        {
+          "key": "unesco_gayda_tulum_2024",
+          "title": "Traditional bagpipe (Gayda/Tulum) making and performing",
+          "year": 2024,
+          "list": "Representative List",
+          "url": "https://ich.unesco.org/en/RL/traditional-bagpipe-gayda-tulum-making-and-performing-02114",
+          "scope": "Joint inscription of North Macedonia and Türkiye; concerns Gayda/Tulum making and performing."
+        }
+      ]
+    }
+  ]
+}
