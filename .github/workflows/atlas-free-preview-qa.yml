@@ -1,0 +1,145 @@
+name: Anatolian Atlas free preview checks
+
+on:
+  pull_request:
+    paths:
+      - 'anatolian-atlas/**'
+      - '.github/workflows/atlas-free-preview-qa.yml'
+  push:
+    branches:
+      - 'feat/atlas-free-preview-qa-20261216'
+    paths:
+      - 'anatolian-atlas/**'
+      - '.github/workflows/atlas-free-preview-qa.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-free-atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate the multilingual craft catalogue and free worksheet
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          catalogue_path = Path("anatolian-atlas/crafts-data.json")
+          catalogue = json.loads(catalogue_path.read_text(encoding="utf-8"))
+
+          assert catalogue.get("schema") == "anatolian-atlas-multicraft-catalog-v1"
+          languages = catalogue.get("languages")
+          assert languages == ["en", "de", "tr"], f"Unexpected language set: {languages}"
+
+          families = catalogue.get("families", {})
+          for language in languages:
+              assert language in families, f"Missing family translations for {language}"
+              assert families[language], f"Empty family translations for {language}"
+
+          crafts = catalogue.get("crafts", [])
+          assert len(crafts) == 14, f"Expected 14 craft entries, found {len(crafts)}"
+          ids = [craft.get("id") for craft in crafts]
+          assert len(ids) == len(set(ids)) and all(ids), "Craft IDs must be present and unique"
+
+          for craft in crafts:
+              craft_id = craft["id"]
+              for language in languages:
+                  assert craft.get("family") in families[language], (
+                      f"{craft_id}: family is not translated in {language}"
+                  )
+              for field in ("name", "intro", "note"):
+                  translations = craft.get(field, {})
+                  for language in languages:
+                      value = translations.get(language)
+                      assert isinstance(value, str) and value.strip(), (
+                          f"{craft_id}: missing {field}.{language}"
+                      )
+              for source in craft.get("unesco", []):
+                  assert isinstance(source.get("year"), int), f"{craft_id}: UNESCO year missing"
+                  url = source.get("url", "")
+                  assert url.startswith("https://ich.unesco.org/"), (
+                      f"{craft_id}: unexpected UNESCO reference URL: {url}"
+                  )
+                  assert source.get("scope", "").strip(), (
+                      f"{craft_id}: UNESCO scope note missing"
+                  )
+
+          class PageAudit(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.main_count = 0
+                  self.form_count = 0
+                  self.input_count = 0
+                  self.script_count = 0
+                  self.links = []
+                  self.print_handlers = []
+                  self.html_language = None
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "html":
+                      self.html_language = attrs.get("lang")
+                  elif tag == "main":
+                      self.main_count += 1
+                  elif tag == "form":
+                      self.form_count += 1
+                  elif tag == "input":
+                      self.input_count += 1
+                  elif tag == "script":
+                      self.script_count += 1
+                  elif tag == "a":
+                      href = attrs.get("href")
+                      if href:
+                          self.links.append(href)
+                  elif tag == "button" and attrs.get("onclick"):
+                      self.print_handlers.append(attrs["onclick"])
+
+          page_path = Path("anatolian-atlas/free-wave-exercise.html")
+          page = page_path.read_text(encoding="utf-8")
+          audit = PageAudit()
+          audit.feed(page)
+          audit.close()
+
+          assert audit.html_language == "en", "Worksheet language attribute is missing"
+          assert audit.main_count == 1, "Worksheet must have exactly one main landmark"
+          assert audit.form_count == 0 and audit.input_count == 0, (
+              "The free worksheet must not collect visitor data"
+          )
+          assert audit.script_count == 0, "The free worksheet must not load JavaScript"
+          assert audit.print_handlers == ["window.print()"], (
+              "Only the explicit browser print action is allowed"
+          )
+
+          lowered = page.lower()
+          for forbidden in (
+              "ink-water.html", "ko-fi", "stripe", "paypal", "checkout",
+              "fetch(", "xmlhttprequest", "sendbeacon", "localstorage",
+              "sessionstorage", "<form", "<input", "€"
+          ):
+              assert forbidden not in lowered, (
+                  f"Unexpected commercial, payment or data-collection reference: {forbidden}"
+              )
+
+          for href in audit.links:
+              parsed = urlparse(href)
+              assert not parsed.scheme and not parsed.netloc, (
+                  f"External link is not permitted on the free worksheet: {href}"
+              )
+              target = (page_path.parent / parsed.path).resolve()
+              assert target.exists(), f"Broken local worksheet link: {href}"
+
+          assert "window.print()" in page, "Print/save action is missing"
+          assert "crafts.html?lang=en" in page, "Free craft-index path is missing"
+          assert "four moods" in lowered, "Four-mood exercise is missing"
+          print("PASS: 14 craft entries, EN/DE/TR catalogue text, scoped UNESCO references")
+          print("PASS: free worksheet structure, local links, print-only action and no sales/data collection")
+          PY
