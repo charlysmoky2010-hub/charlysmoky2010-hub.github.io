@@ -5,12 +5,14 @@ on:
     paths:
       - 'anatolian-atlas/**'
       - '.github/workflows/atlas-free-preview-qa.yml'
+      - '.github/scripts/atlas-free-preview-browser-test.mjs'
   push:
     branches:
       - 'feat/atlas-free-preview-qa-20261216'
     paths:
       - 'anatolian-atlas/**'
       - '.github/workflows/atlas-free-preview-qa.yml'
+      - '.github/scripts/atlas-free-preview-browser-test.mjs'
 
 permissions:
   contents: read
@@ -143,3 +145,49 @@ jobs:
           print("PASS: 14 craft entries, EN/DE/TR catalogue text, scoped UNESCO references")
           print("PASS: free worksheet structure, local links, print-only action and no sales/data collection")
           PY
+
+  browser-mobile-a11y-print:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install browser test dependencies
+        run: npm install --no-save --no-audit --no-fund playwright @axe-core/playwright pdf-lib
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Serve the pull-request site locally
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/atlas-http.log 2>&1 &
+          echo $! > /tmp/atlas-http.pid
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/anatolian-atlas/free-wave-exercise.html >/dev/null; then
+              echo "Local preview is responding."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/atlas-http.log
+          exit 1
+
+      - name: Test desktop, mobile, accessibility and A4 printing
+        run: node .github/scripts/atlas-free-preview-browser-test.mjs
+
+      - name: Upload screenshots and print proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-preview-visual-review
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 7
