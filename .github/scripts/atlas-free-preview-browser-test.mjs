@@ -65,12 +65,20 @@ try {
   const accessibility = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
-  if (accessibility.violations.length) {
-    const details = accessibility.violations.map(v =>
-      `${v.id} (${v.impact}): ${v.nodes.map(n => n.target.join(', ')).join('; ')}`
-    ).join('\n');
-    throw new Error(`Accessibility violations:\n${details}`);
-  }
+  const accessibilityReport = {
+    violations: accessibility.violations.map(v => ({
+      id: v.id,
+      impact: v.impact,
+      help: v.help,
+      nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })),
+    })),
+    passes: accessibility.passes.length,
+    incomplete: accessibility.incomplete.length,
+  };
+  await fs.writeFile(
+    `${outputDir}/atlas-accessibility-report.json`,
+    JSON.stringify(accessibilityReport, null, 2)
+  );
 
   // A4 print emulation: browser navigation/actions hidden and exactly one page.
   await page.emulateMedia({ media: 'print' });
@@ -94,11 +102,13 @@ try {
   await fs.writeFile(`${outputDir}/atlas-print-a4.pdf`, pdfBytes);
 
   assert.deepEqual(browserErrors, [], `Browser console/runtime errors: ${browserErrors.join('; ')}`);
+  assert.equal(accessibility.violations.length, 0,
+    `Accessibility violations recorded in atlas-accessibility-report.json: ${accessibility.violations.map(v => v.id).join(', ')}`);
   console.log('PASS desktop layout: two columns, no horizontal overflow');
   console.log('PASS mobile layout: four stacked panels, no horizontal overflow');
   console.log('PASS WCAG 2.1 A/AA automated accessibility audit');
   console.log('PASS A4 print: navigation/actions hidden, one-page PDF generated');
-  console.log('Artifacts: desktop screenshot, mobile screenshot, A4 PDF');
+  console.log('Artifacts: desktop screenshot, mobile screenshot, accessibility report, A4 PDF');
 } finally {
   await browser.close();
 }
