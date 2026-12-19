@@ -6,6 +6,7 @@
 
 - [Anatolian Atlas — English: Turkish craft discovery](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
 - [Anatolian Atlas — Deutsch: Anatolisches Handwerk](https://charlysmoky2010-hub.github.io/anatolian-atlas/de.html)
+- [Anatolian Atlas — Türkçe: Anadolu El Sanatları ve Kültürel Miras Atlası](https://charlysmoky2010-hub.github.io/anatolian-atlas/tr.html)
 - [Existing Atlas producer/buyer interest form — English](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=en#join)
 - [Hersteller- und Interessentenformular — Deutsch](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=de#join)
 
