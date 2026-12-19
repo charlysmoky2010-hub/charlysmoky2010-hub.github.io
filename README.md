@@ -8,6 +8,8 @@
 - [Anatolian Atlas — Deutsch: Anatolisches Handwerk](https://charlysmoky2010-hub.github.io/anatolian-atlas/de.html)
 - [Anatolian Atlas — Türkçe: Anadolu El Sanatları ve Kültürel Miras Atlası](https://charlysmoky2010-hub.github.io/anatolian-atlas/tr.html)
 - [Açık Kültür Laboratuvarı — free AI visual concepts + open heritage archive](https://charlysmoky2010-hub.github.io/anatolian-atlas/open-lab.html)
+- [Open Culture Lab — English](https://charlysmoky2010-hub.github.io/anatolian-atlas/open-lab-en.html)
+- [Offenes Kulturlabor — Deutsch](https://charlysmoky2010-hub.github.io/anatolian-atlas/open-lab-de.html)
 **Public service pause:** the English, German and Turkish enquiry endpoints, cooperative status endpoint, Impressum endpoint and Datenschutz endpoint returned HTTP 402 during a read-only check on 19 December 2026. Maker intake, cooperative account registration, governance interactions and legal-page delivery are unavailable until the service is restored and re-verified. Do not submit personal documents or payment information elsewhere as a workaround.
 
 ### Craft fields
