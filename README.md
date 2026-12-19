@@ -21,6 +21,16 @@ The first public version is deliberately simple: one multilingual homepage, one 
 
 The A4 and US Letter 26-page PDF files are currently owner-review downloads, not live product files. No checkout or product delivery is active.
 
+## The connected creative ecosystem
+
+Anatolian Atlas is the cultural publication and research platform. It is connected to two distinct artistic/public programme surfaces without merging their identities:
+
+- [Ebruli — Su Lalesi](https://charlysmoky2010-hub.github.io/projects/ebruli/) — the artist's Ebru archive and interactive studio.
+- [Ebru Kafe — travelling cultural experience](https://charlysmoky2010-hub.github.io/anatolian-atlas/ebru-kafe.html) — a concept in development; no events or bookings are currently announced.
+- [Ecosystem architecture](anatolian-atlas/ECOSYSTEM_ARCHITECTURE.md) — connected roles, public storytelling, workshops, exhibitions, commissions and earned-income pathways.
+
+The Atlas cultural index remains free. The projects are being connected as a cultural and creative livelihood ecosystem, not reduced to a single digital product.
+
 ## What is in this first version
 
 - 14 individual craft records grouped into 11 broader craft families.
