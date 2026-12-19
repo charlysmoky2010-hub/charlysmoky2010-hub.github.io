@@ -5,6 +5,9 @@ const PROJECT="https://vlgibwclecuhnnrgycnx.supabase.co";
 const PUBLISHABLE="sb_publishable_AE6_88Ue_rI9s7kDpibajw_SnhMJJNL";
 const lang=document.documentElement.lang==="de"?"de":"en";
 const de=lang==="de", el=id=>document.getElementById(id);
+// Safety gate: public intake and status endpoints returned HTTP 402 during the 2026-12-19 check.
+// Keep registration and application UI disabled until the service is restored and explicitly re-verified.
+const INTAKE_PAUSED=true;
 const msg={
 en:{server:"Live cooperative service is temporarily unavailable.",none:"No published member motions yet. Real proposals will appear after participants are reviewed.",login:"Sign in to begin a producer application.",verify:"Account request submitted. Check your email for confirmation, then sign in to complete the application. This has not made you a cooperative member.",authfail:"Authentication was not completed. Check email confirmation and credentials.",signin:"You are signed in. Your private application status is loading.",applied:"Your producer application was received for human review. This is not legal cooperative membership.",active:"Your pilot participant account is active. You can propose motions and vote on eligible published motions.",restricted:"Motions and voting require independently reviewed participant status.",consent:"Consent and both your craft and name are required.",saved:"Application recorded successfully. Membership is not automatic.",motion:"Draft motion recorded. It becomes visible only after independent review.",voted:"Your vote has been recorded. This vote cannot be changed.",bad:"The requested action could not be completed.",empty:"No eligible voting window is open.",open:"Voting open",draft:"Draft",closed:"Closed"},
 de:{server:"Der Kooperationsdienst ist vorübergehend nicht erreichbar.",none:"Bisher gibt es keine veröffentlichten Mitgliedsanträge zur Abstimmung. Echte Beschlüsse erscheinen nach der Prüfung der Teilnehmenden.",login:"Melde dich an, um eine Werkstattbewerbung zu starten.",verify:"Kontoregistrierung beantragt. Bitte E-Mail bestätigen und dann anmelden. Dies ist noch keine Genossenschaftsmitgliedschaft.",authfail:"Anmeldung fehlgeschlagen. Prüfe Bestätigung und Zugangsdaten.",signin:"Du bist angemeldet. Der Status der Bewerbung wird abgerufen.",applied:"Deine Bewerbung ist für die menschliche Prüfung eingegangen. Es handelt sich nicht um eine rechtliche Genossenschaftsmitgliedschaft.",active:"Du bist für den Pilotbetrieb geprüft. Du kannst Vorschläge einreichen und über offene Anträge abstimmen.",restricted:"Anträge und Abstimmungen sind geprüften Teilnehmenden vorbehalten.",consent:"Einwilligung, Name und Handwerksart sind erforderlich.",saved:"Bewerbung gespeichert. Die Mitgliedschaft ist nicht automatisch.",motion:"Beschlussentwurf gespeichert. Erst nach separater Prüfung wird er öffentlich.",voted:"Deine Stimme wurde unveränderlich erfasst.",bad:"Der Vorgang konnte nicht ausgeführt werden.",empty:"Derzeit ist keine Abstimmung geöffnet.",open:"Abstimmung offen",draft:"Entwurf",closed:"Geschlossen"}};
@@ -85,6 +88,14 @@ async function refreshMembership(){
  await refreshMotions();
 }
 async function ready(){
+ if(INTAKE_PAUSED){
+  for(const id of ["coop-active","coop-applications","coop-motions","coop-revenue","coop-votes","coop-policy","coop-interests"])text(id,"—");
+  text("coop-live",de?"Live-Status und Bewerbungen sind vorübergehend pausiert.":"Live status and applications are temporarily paused.");
+  text("member-status",de?"Kontoregistrierung und neue Bewerbungen sind pausiert.":"Account registration and new applications are paused.");
+  text("public-motions",de?"Vorschläge und Abstimmungen sind nicht verfügbar, bis der Dienst wiederhergestellt wurde.":"Motions and voting are unavailable until the service is restored.");
+  show("guest-form",false);show("signed-in",false);show("application-form",false);show("motion-form",false);
+  return;
+ }
  await Promise.all([refreshStats(),refreshMotions()]);
  try{
   const sdk=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/+esm");
