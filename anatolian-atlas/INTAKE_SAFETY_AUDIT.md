@@ -29,6 +29,7 @@
 - Deployment metadata confirms Edge Function `anatolian-atlas-store` is ACTIVE at version 21. The function's existing `verify_jwt=false` setting was preserved; routes enforce their own checks.
 - No database schema or records were changed. No applicant data, test records, seller approvals, emails or payments were created.
 - GitHub branch `atlas-network-foundation-20261219` now contains a multilingual, non-collecting status page and updated English/German homepage and cooperative pages. It also removes the new-account sign-up UI and producer-application form from those branch pages. **These static-page edits have not been merged or published.**
+- A draft review request is open as [PR #18](https://github.com/charlysmoky2010-hub/charlysmoky2010-hub.github.io/pull/18). It is deliberately unmerged; GitHub reported mergeability as not yet confirmed.
 - External live-page fetch verification returned HTTP 402 from the fetch service, so an independent browser-level GET/POST test could not be completed in this pass. Do not claim end-to-end live HTTP testing.
 
 ## Proposed implementation sequence (branch only until separately reviewed)
