@@ -13,7 +13,7 @@
 <section class="hero"><div class="wrap">
 <span class="kicker">DIGITALE KOOPERATION / SICHERER PILOT</span>
 <h1>Handwerk gehört<br>den <em>Menschen.</em></h1><p>Das Netzwerk hinter den Objekten. Ein transparentes digitales Kooperationssystem für unabhängige anatolische Kunstschaffende und Werkstätten: Urheberschaft wahren, Entscheidungen mitgestalten und künftige gemeinsame Erlöse nachvollziehen.</p>
-<a href="#participate" class="button gold">Netzwerk beitreten ↗</a>
+<a href="#participate" class="button gold">Teilnahmestatus ansehen ↗</a>
 <p class="hero-small">Eine funktionierende technische Struktur, keine eingetragene Genossenschaft (eG). Hier entstehen keine gesetzlichen Mitgliedschaften oder Geschäftsanteile.</p></div></section>
 <div class="band"><div class="wrap band-inner"><span>ATLAS COOPERATIVE OS / PILOT 01</span><strong>Keine gesetzliche eG-Mitgliedschaft</strong></div></div>
 <section class="section"><div class="wrap">
@@ -30,12 +30,9 @@
 <p class="note" id="coop-live" role="status">Echte Daten werden geladen…</p>
 </div></section>
 <section class="section portal" id="participate"><div class="wrap portal-grid">
-<div class="portal-info"><span class="kicker">WERKSTATTZUGANG / NACHVOLLZIEHBARKEIT</span><h2 class="title">Der Zugang ist offen.<br>Die Zulassung wird geprüft.</h2>
-<p class="lede">Bewerbungen erfordern eine bestätigte E-Mail-Identität; daraus entsteht keine gesetzliche Genossenschaftsmitgliedschaft. Nachweise zu Handwerk, Herkunft und Verträgen werden getrennt geprüft.</p>
-<div class="fast-track" id="interest-first-step"><span class="kicker">01 / INTERESSE BEKUNDEN</span><h3>Werkstattinteresse anmelden – ohne Konto</h3><p>Schritt 1: Über das vorhandene Atlas-Formular unverbindliches Interesse anmelden. So entstehen weder Mitgliedschaft noch Kaufvertrag. Schritt 2: Nach ersten Prüfungen folgt das bestätigte Konto und die Werkstattzulassung.</p>
-<a class="button gold" href="https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=de#join" rel="noopener noreferrer">Werkstattinteresse bekunden ↗</a>
-<div class="pathway"><span>01 / INTERESSE BEKUNDEN</span><span>02 / IDENTITÄT BESTÄTIGEN</span><span>03 / PRÜFEN & FREIGEBEN</span></div>
-<small>Eine unabhängige Prüfung ist erforderlich. Keine automatische Mitgliedschaft, Zahlung oder Ausschüttung.</small></div>
+<div class="portal-info"><span class="kicker">WERKSTATTZUGANG / NACHVOLLZIEHBARKEIT</span><h2 class="title">Neue Werkstattbewerbungen sind vorübergehend pausiert.</h2>
+<p class="lede">Die digitale Kooperationsstruktur bleibt ein technischer Pilot. Neue Bewerbungen und Kontoregistrierungen sind pausiert, weil der öffentliche Anfragedienst derzeit nicht verfügbar ist. Bitte über andere Kanäle keine persönlichen Dokumente oder Zahlungsdaten senden.</p>
+<div class="fast-track" id="interest-first-step"><span class="kicker">01 / STATUS DER ANMELDUNG</span><h3>Werkstattbewerbungen sind pausiert</h3><p>Der öffentliche Anfragedienst liefert derzeit einen Dienstfehler. Neue Interessenbekundungen, Bewerbungen und bestätigte Kontoanmeldungen sind bis zur Wiederherstellung und Abschluss der Datenschutzprüfungen nicht möglich.</p><p><strong>Über dieses Formular werden keine Angaben gesammelt.</strong> Bitte senden Sie keine Ausweisdokumente, Privatadressen oder Zahlungsdaten per E-Mail oder in öffentlichen Beiträgen.</p><a class="button outline" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=de">Handwerksindex ansehen ↗</a></div>
 <div class="divider"></div>
 <h3 style="font:400 30px Georgia">Daten und Vertrauen</h3>
 <p class="muted" style="line-height:1.85">Die Anmeldung läuft über Supabase Auth. Bei einer Bewerbung werden geprüfte Nutzer-ID, Werkstattname, Handwerksart, optionale Region und Einwilligungszeitpunkt gespeichert. Bewerbungen sind nicht öffentlich einsehbar. Wir senden keine automatischen Werbenachrichten und lösen keine Zahlungen aus.</p>
@@ -43,8 +40,8 @@
 </div>
 <div class="panel">
 <h3>Konto / Anmeldung</h3>
-<p class="muted">Für bestätigte Konten und spätere Mitbestimmung. Der erste Kontakt funktioniert auch ohne Konto. Bitte ein eigenes Passwort verwenden; niemals vertrauliche Kundendaten oder Zugangsschlüssel teilen.</p><p class="muted"><small>Für Bestätigungs-E-Mails muss die Supabase-Weiterleitung richtig konfiguriert sein; bis dies geprüft ist, empfehlen wir das bestehende Interessensformular.</small></p>
-<div id="guest-form">
+<p class="muted">Für bestätigte Konten und spätere Mitbestimmung. Die Kontoregistrierung ist pausiert, solange der öffentliche Anfragedienst nicht verfügbar ist. Auf dieser Seite werden keine Passwörter oder persönlichen Unterlagen angefordert.</p><p class="muted"><small>Neue Kontoregistrierungen bleiben ausgesetzt, bis Anfrageweg, Datenschutz und E-Mail-Bestätigung geprüft sind.</small></p>
+<div id="guest-form" hidden>
 <form id="login-form" autocomplete="on">
 <div class="formrow">
 <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" maxlength="240" required></label>
@@ -55,7 +52,7 @@
 <div id="signed-in" hidden>
 <p class="seal" style="margin-bottom:14px">E-Mail-verifizierter Bereich</p>
 <button class="button outline" style="color:var(--ink)" type="button" id="logout">Abmelden</button>
-<p class="muted" style="margin-top:20px" id="member-status">Bitte anmelden, um eine Werkstattbewerbung zu beginnen.</p>
+<p class="muted" style="margin-top:20px" id="member-status">Neue Bewerbungen und Kontoregistrierungen sind vorübergehend pausiert.</p>
 </div>
 <p id="auth-note" class="muted"></p>
 <p id="account-feedback" class="feedback" role="status" aria-live="polite"></p>
