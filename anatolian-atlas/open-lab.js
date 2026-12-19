@@ -180,6 +180,17 @@ const commonsResults=$("commons-results");
 const wikidataStatus=$("wikidata-status");
 const wikidataResults=$("wikidata-results");
 let lastQuery="",nextCommonsParams=null,searchBusy=false;
+let latestCommons=[],latestWikidata=[];
+function publishAssistantContext(){
+ window.AtlasOpenCultureContext={
+  snapshot:()=>JSON.parse(JSON.stringify({
+   query:lastQuery,
+   commons:latestCommons.slice(0,6),
+   wikidata:latestWikidata.slice(0,6)
+  }))
+ };
+ document.dispatchEvent(new Event("atlas-open-culture-context-updated"));
+}
 
 function cleanText(value){
  return String(value||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ")
@@ -209,7 +220,7 @@ function makeText(className,value){
  const node=document.createElement("p");node.className=className;node.textContent=value;return node;
 }
 function renderCommons(pages,append=false){
- if(!append)commonsResults.replaceChildren();
+ if(!append){commonsResults.replaceChildren();latestCommons=[];}
  let displayed=0;
  for(const p of pages){
   const info=p.imageinfo?.[0];if(!info)continue;
@@ -224,6 +235,13 @@ function renderCommons(pages,append=false){
   const attributionRequired=String(meta.AttributionRequired?.value||"").toLowerCase()==="true";
   const creatorKnown=artist!==t.noArtist;
   const precleared=isImage&&allowedLicence(license)&&!!licenseUrl&&!!descriptionUrl&&(!attributionRequired||creatorKnown);
+  if(precleared){
+   latestCommons.push({
+    title:cleanText(p.title?.replace(/^File:/,"")),
+    description:cleanText(meta.ImageDescription?.value)||cleanText(meta.ObjectName?.value)||"",
+    artist:artist, licence:license, source:descriptionUrl, licenceUrl:licenseUrl
+   });
+  }
   const title=cleanText(p.title?.replace(/^File:/,""))||"Untitled Commons file";
   const description=cleanText(meta.ImageDescription?.value)||cleanText(meta.ObjectName?.value)||t.noDescription;
   const card=document.createElement("article");card.className="lab-file";
@@ -256,6 +274,11 @@ async function searchWikidata(query){
   const response=await fetch(url,{headers:{Accept:"application/json"}});
   if(!response.ok)throw new Error("Wikidata HTTP "+response.status);
   const data=await response.json();const entries=data.search||[];
+  latestWikidata=entries.map(entry=>({
+   id:entry.id, label:entry.label||entry.id, description:entry.description||"",
+   source:"https://www.wikidata.org/wiki/"+encodeURIComponent(entry.id)
+  }));
+  publishAssistantContext();
   if(!entries.length){wikidataStatus.textContent=t.wikidataEmpty;return;}
   wikidataStatus.textContent="";
   entries.forEach(entry=>{
@@ -267,13 +290,13 @@ async function searchWikidata(query){
    const note=document.createElement("p");note.textContent=t.unverified;wrap.append(note);
    wikidataResults.append(wrap);
   });
- }catch(error){wikidataStatus.textContent=t.wikidataError;}
+ }catch(error){latestWikidata=[];publishAssistantContext();wikidataStatus.textContent=t.wikidataError;}
 }
 async function searchCommons(query,append=false){
  if(searchBusy)return;
  searchBusy=true;searchButton.disabled=true;moreButton.disabled=true;
  archiveStatus.textContent=t.searching;
- if(!append){commonsResults.replaceChildren();wikidataResults.replaceChildren();wikidataStatus.textContent="";nextCommonsParams=null;lastQuery=query;}
+ if(!append){commonsResults.replaceChildren();wikidataResults.replaceChildren();wikidataStatus.textContent="";nextCommonsParams=null;lastQuery=query;latestCommons=[];latestWikidata=[];publishAssistantContext();}
  try{
   const url=new URL("https://commons.wikimedia.org/w/api.php");
   const params=new URLSearchParams({action:"query",generator:"search",gsrsearch:query,gsrnamespace:"6",gsrlimit:"8",prop:"imageinfo",iiprop:"url|extmetadata|mime",iiurlwidth:"700",format:"json",origin:"*"});
