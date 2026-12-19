@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1119">
 <meta name="robots" content="index,follow">
-<title>Craft Atlas — 14 Living Craft Families | Anatolian Atlas</title>
-<meta name="description" content="Explore 14 craft families across Anatolia: ceramics, copper, Telkari, textiles, silk, Ebru, wood, stone, glass, leather, embroidery, felt and book arts. Evidence-led cultural research, not an unverified shop.">
+<title>Craft Atlas — 14 Craft Records | Anatolian Atlas</title>
+<meta name="description" content="Explore 14 Anatolian craft records grouped into 11 broader families, with materials, techniques, regional research and official heritage references. Evidence-led cultural research, not a shop.">
 <link rel="canonical" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html">
 <link rel="alternate" hreflang="en" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=en">
 <link rel="alternate" hreflang="de" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=de">
@@ -89,11 +89,11 @@ body{background:var(--paper)}
   <div class="wrap top-inner">
     <a class="wordmark" href="./"><span class="mark">A·</span> ANATOLIAN ATLAS</a>
     <nav class="menu" aria-label="Primary navigation">
-      <a href="./">Museum</a>
+      <a href="./">Home</a>
       <a href="./crafts.html" aria-current="page">Craft index</a>
-      <a href="./discovery.html">Atlas Discovery</a>
-      <a href="./cooperative.html">Cooperative</a>
-      <a href="./trade.html">Trade OS</a>
+      <a href="./intake-status.html">Project status</a>
+      
+      
     </nav>
     <div class="lang-switch" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -108,12 +108,12 @@ body{background:var(--paper)}
     <div class="wrap">
       <div class="catalog-eyebrow" id="eyebrow">ANATOLIAN ATLAS / CRAFT INDEX · FIELD GUIDE 01</div>
       <h1 class="catalog-title" id="page-title">Material cultures<br><em>of Anatolia.</em></h1>
-      <p class="catalog-lead" id="page-lead">Explore 14 interconnected craft families through their materials, techniques, places and evidence requirements. This is a living research index — not an unverified product catalogue.</p>
+      <p class="catalog-lead" id="page-lead">Explore 14 individual craft records grouped into 11 broader families, through their materials, techniques, regional references and evidence requirements. This is a research index — not a product catalogue.</p>
       <div class="catalog-stats">
-        <div class="catalog-stat"><b>14</b><span id="stat-crafts">Craft families</span></div>
-        <div class="catalog-stat"><b>7</b><span id="stat-techniques">Technique records in database</span></div>
-        <div class="catalog-stat"><b>8</b><span id="stat-materials">Material records in database</span></div>
-        <div class="catalog-stat"><b>4</b><span id="stat-places">Place records in database</span></div>
+        <div class="catalog-stat"><b>14</b><span>Individual craft records</span></div>
+        <div class="catalog-stat"><b>11</b><span>Broader craft families</span></div>
+        <div class="catalog-stat"><b>12</b><span>Official UNESCO references</span></div>
+        <div class="catalog-stat"><b>4</b><span>Existing place references</span></div>
       </div>
     </div>
   </section>
@@ -133,13 +133,9 @@ body{background:var(--paper)}
     <div class="wrap">
       <div class="results-line"><strong id="result-count" aria-live="polite">Loading craft index…</strong><span id="snapshot-note">Database snapshot: 15 December 2026 · not a live availability feed</span></div>
       <div class="craft-grid" id="craft-grid"></div>
-      <div class="empty-state" id="empty-state" hidden>No craft families match this search. Try another word or clear the filters.</div>
+      <div class="empty-state" id="empty-state" hidden>No craft records match this search. Try another word or clear the filters.</div>
       <div class="catalog-truth" id="truth-note"><strong>Evidence before commerce.</strong> Existing database fields are not proof that a verified maker, authentic product, available stock, seller permission or delivery route exists. Regions labelled “research focus” are investigation targets, not confirmed supplier locations.</div>
-      <div class="catalog-links">
-        <a href="./discovery.html" id="discovery-link">Atlas Discovery / B2B research</a>
-        <a href="./trade.html" id="trade-link">Trade & aftercare status</a>
-        <a href="./cooperative.html" id="coop-link">Digital cooperative pilot</a>
-      </div>
+      <div class="catalog-links"><a href="./intake-status.html">Project status and current limitations</a></div>
     </div>
   </section>
 </main>
@@ -148,7 +144,7 @@ body{background:var(--paper)}
   <div class="wrap">
     <a href="./" class="wordmark"><span class="mark">A·</span> ANATOLIAN ATLAS</a>
     <p class="catalog-footer-note" id="footer-note">Craft descriptions are research summaries. A regional association is not a maker endorsement or a certificate of origin. No product becomes purchasable through this index.</p>
-    <div><a href="./">Museum</a><a href="./discovery.html">Atlas Discovery</a><a href="./trade.html">Trade OS</a></div>
+    <div><a href="./">Home</a><a href="./crafts.html">Craft index</a><a href="./intake-status.html">Project status</a></div>
   </div>
 </footer>
 
@@ -160,36 +156,36 @@ const UI = {
     lead:"Explore 14 interconnected craft families through their materials, techniques, places and evidence requirements. This is a living research index — not an unverified product catalogue.",
     searchLabel:"Search crafts, materials, techniques or places",searchPlaceholder:"e.g. Telkari, copper, Avanos...",
     familyLabel:"Craft family",allFamilies:"All families",coverageLabel:"Atlas data coverage",allStatuses:"All statuses",
-    clear:"Clear filters",resultOne:"craft family",resultMany:"craft families",of:"of",snapshot:"Database snapshot: 15 December 2026 · not a live availability feed",
+    clear:"Clear filters",resultOne:"craft entry",resultMany:"craft entries",of:"of",snapshot:"Database snapshot: 15 December 2026 · not a live availability feed",
     techniques:"Techniques",materials:"Materials",regions:"Regional references",known:"Existing Atlas place record",research:"Research focus · not verified",
     database:"Current Atlas record",unesco:"UNESCO intangible heritage references",unescoRL:"Representative List",unescoUSL:"Urgent Safeguarding List",evidence:"Evidence to collect before publication",noResults:"No craft families match this search. Try another word or clear the filters.",
-    truth:"Evidence before commerce. Existing database fields are not proof that a verified maker, authentic product, available stock, seller permission or delivery route exists. Regions labelled “research focus” are investigation targets, not confirmed supplier locations.",
+    truth:"Evidence before commerce. Existing database fields do not prove that a maker, authentic product, stock, seller permission or delivery route has been verified. UNESCO inscriptions refer only to the named heritage element; they do not certify every maker, object or product. Regions labelled “research focus” are investigation targets, not confirmed supplier locations.",
     discovery:"Atlas Discovery / B2B research",trade:"Trade & aftercare status",coop:"Digital cooperative pilot",
     footer:"Craft descriptions are research summaries. A regional association is not a maker endorsement or a certificate of origin. No product becomes purchasable through this index."
   },
   de:{
     eyebrow:"ANATOLIAN ATLAS / HANDWERKSVERZEICHNIS · FELDFÜHRER 01",
     title:"Materielle Kulturen<br><em>Anatoliens.</em>",
-    lead:"Entdecke 14 miteinander verbundene Handwerksfamilien anhand ihrer Materialien, Techniken, Orte und Nachweisanforderungen. Dies ist ein lebendiges Rechercheverzeichnis — kein ungeprüfter Produktkatalog.",
+    lead:"Entdecke 14 einzelne Handwerkseinträge, gegliedert in 11 übergeordnete Handwerksfamilien anhand ihrer Materialien, Techniken, Orte und Nachweisanforderungen. Dies ist ein lebendiges Rechercheverzeichnis — kein ungeprüfter Produktkatalog.",
     searchLabel:"Handwerk, Materialien, Techniken oder Orte suchen",searchPlaceholder:"z. B. Telkari, Kupfer, Avanos...",
     familyLabel:"Handwerksfamilie",allFamilies:"Alle Familien",coverageLabel:"Datenstand im Atlas",allStatuses:"Alle Status",
-    clear:"Filter zurücksetzen",resultOne:"Handwerksfamilie",resultMany:"Handwerksfamilien",of:"von",snapshot:"Datenbankstand: 15. Dezember 2026 · kein Live-Verfügbarkeitsfeed",
+    clear:"Filter zurücksetzen",resultOne:"Handwerkseintrag",resultMany:"Handwerkseinträge",of:"von",snapshot:"Datenbankstand: 15. Dezember 2026 · kein Live-Verfügbarkeitsfeed",
     techniques:"Techniken",materials:"Materialien",regions:"Regionale Bezüge",known:"Bereits im Atlas erfasster Ort",research:"Recherchegebiet · nicht verifiziert",
-    database:"Aktueller Atlas-Datensatz",unesco:"UNESCO-Referenzen zum immateriellen Kulturerbe",unescoRL:"Repräsentative Liste",unescoUSL:"Liste des dringend erhaltungsbedürftigen immateriellen Kulturerbes",evidence:"Vor Veröffentlichung zu sammelnde Nachweise",noResults:"Keine Handwerksfamilie passt zu dieser Suche. Ändere den Suchbegriff oder setze die Filter zurück.",
-    truth:"Nachweise vor Handel. Vorhandene Datenbankfelder belegen weder einen geprüften Hersteller noch ein authentisches Produkt, Lagerbestand, Verkaufsberechtigung oder einen Lieferweg. Als „Recherchegebiet“ gekennzeichnete Regionen sind Untersuchungsziele und keine bestätigten Lieferantenstandorte.",
+    database:"Aktueller Atlas-Datensatz",unesco:"UNESCO-Referenzen zum immateriellen Kulturerbe",unescoRL:"Repräsentative Liste",unescoUSL:"Liste des dringend erhaltungsbedürftigen immateriellen Kulturerbes",evidence:"Vor Veröffentlichung zu sammelnde Nachweise",noResults:"Keine Handwerkseinträge passen zu dieser Suche. Ändere den Suchbegriff oder setze die Filter zurück.",
+    truth:"Nachweise vor Handel. Vorhandene Datenbankfelder belegen weder geprüfte Hersteller noch authentische Produkte, Lagerbestand, Verkaufsberechtigung oder Lieferwege. UNESCO-Einträge beziehen sich nur auf das jeweils benannte Kulturerbe-Element; sie zertifizieren nicht jeden Hersteller, jedes Objekt oder Produkt. Als „Recherchegebiet“ gekennzeichnete Regionen sind Untersuchungsziele und keine bestätigten Lieferantenstandorte.",
     discovery:"Atlas Discovery / B2B-Recherche",trade:"Handel & After-Sales-Status",coop:"Digitaler Genossenschafts-Pilot",
     footer:"Die Beschreibungen sind Recherche-Zusammenfassungen. Eine regionale Zuordnung ist weder eine Empfehlung eines Herstellers noch ein Herkunftszertifikat. Dieses Verzeichnis macht kein Produkt käuflich."
   },
   tr:{
     eyebrow:"ANATOLIAN ATLAS / ZANAAT KATALOĞU · SAHA REHBERİ 01",
     title:"Anadolu'nun<br><em>üretim kültürleri.</em>",
-    lead:"14 zanaat ailesini malzemeleri, teknikleri, bölgeleri ve doğrulama gereklilikleri üzerinden keşfet. Bu, yaşayan bir araştırma kataloğudur; doğrulanmamış bir ürün mağazası değildir.",
+    lead:"14 ayrı zanaat kaydını, 11 ana zanaat ailesi altında; malzemeleri, teknikleri, bölgesel bağlantıları ve kanıt gereklilikleriyle keşfet. Bu bir araştırma kataloğudur; ürün mağazası değildir.",
     searchLabel:"Zanaat, malzeme, teknik veya bölge ara",searchPlaceholder:"Örn. Telkari, bakır, Avanos...",
     familyLabel:"Zanaat ailesi",allFamilies:"Bütün aileler",coverageLabel:"Atlas veri kapsamı",allStatuses:"Bütün durumlar",
-    clear:"Filtreleri temizle",resultOne:"zanaat ailesi",resultMany:"zanaat ailesi",of:"/",snapshot:"Veri tabanı görünümü: 15 Aralık 2026 · canlı stok bilgisi değildir",
+    clear:"Filtreleri temizle",resultOne:"zanaat kaydı",resultMany:"zanaat kaydı",of:"/",snapshot:"Veri tabanı görünümü: 15 Aralık 2026 · canlı stok bilgisi değildir",
     techniques:"Teknikler",materials:"Malzemeler",regions:"Bölgesel bağlantılar",known:"Atlas'ta mevcut yer kaydı",research:"Araştırma odağı · doğrulanmadı",
     database:"Mevcut Atlas kaydı",unesco:"UNESCO somut olmayan kültürel miras referansları",unescoRL:"Temsilî Liste",unescoUSL:"Acil Koruma Gerektiren Somut Olmayan Kültürel Miras Listesi",evidence:"Yayın öncesi toplanması gereken kanıtlar",noResults:"Aramayla eşleşen zanaat bulunamadı. Başka kelime dene veya filtreleri temizle.",
-    truth:"Ticaretten önce kanıt. Mevcut veri tabanı alanları; doğrulanmış usta, özgün ürün, mevcut stok, satıcı izni veya teslimat yolu bulunduğunu kanıtlamaz. “Araştırma odağı” olarak işaretlenen bölgeler, doğrulanmış tedarikçi konumları değil araştırma hedefleridir.",
+    truth:"Ticaretten önce kanıt. Mevcut veri tabanı alanları doğrulanmış usta, özgün ürün, stok, satıcı izni veya teslimat yolu olduğunu kanıtlamaz. UNESCO kayıtları yalnızca adı belirtilen kültürel miras unsuruna ilişkindir; her ustayı, nesneyi veya ürünü belgelemez. “Araştırma odağı” olarak işaretlenen bölgeler doğrulanmış tedarikçi konumları değil, araştırma hedefleridir.",
     discovery:"Atlas Discovery / B2B araştırma",trade:"Ticaret ve satış sonrası durum",coop:"Dijital kooperatif pilotu",
     footer:"Zanaat açıklamaları araştırma özetidir. Bölgesel ilişkilendirme, usta onayı veya menşe sertifikası değildir. Bu katalog hiçbir ürünü satışa açmaz."
   }
