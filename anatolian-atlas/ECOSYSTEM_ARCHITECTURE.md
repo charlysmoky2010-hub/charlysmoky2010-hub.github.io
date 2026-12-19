@@ -45,7 +45,7 @@ Commercial truth found during this review:
 - The public Ebruli page currently says Stripe checkout is active and displays three payment buttons.
 - The Stripe account connected in this session returned **zero active payment links**.
 - The three exact Stripe links embedded in the Ebruli page were retrieved individually and each returned `active=false`.
-- Therefore the visible "secure checkout active" and purchase buttons are inaccurate. The page must be corrected to say that checkout is paused until an actual, verified fulfilment route is approved.
+- Therefore the visible "secure checkout active" claim and purchase buttons were inaccurate. The working branch has now removed all three inactive checkout links, replaced them with non-clickable paused labels, marked the reference prices as not for sale, and corrected the artist assistant's answers. The current public deployment remains unchanged until a reviewed release.
 - A non-binding commission inquiry route is mentioned in project documentation, but its public Edge Function fetch returned HTTP 402 in this check. Do not rely on that route until it is independently working and tested.
 
 The Ebruli studio must remain distinct from the Atlas publication platform. The Atlas may introduce the artist and link to the studio; it must not take over the studio's artwork, rights or order records.
