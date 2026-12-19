@@ -64,3 +64,6 @@ A read-only endpoint check found that the public `anatolian-atlas-store` routes 
 - No new identity documents, addresses, payment information or customer records should be requested through email, GitHub Issues or other substitute channels.
 - The existing public craft index and browser-local research guide remain available. No database rows were changed as part of this stop check.
 - Before reopening intake, restore the provider/service quota, test the read-only status endpoint, test a consented test path without fabricated people, and complete the privacy/operator checks. Then remove the frontend pause only after successful verification.
+
+
+The public `phi-nexus-public?page=imprint` and `?page=privacy` endpoints also returned HTTP 402 on 19 December 2026. Until the legal pages are restored, the public interface labels those links as temporarily unavailable. The static cultural catalogue and on-device guide do not collect personal data.
