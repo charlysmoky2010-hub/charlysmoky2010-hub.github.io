@@ -94,6 +94,10 @@ On 2026-12-19, the public Ko-fi profile and shop URLs were fetched read-only. Th
 3. Upload and verify the completed INK & WATER PDF deliverables, confirm the proposed licence and merchant requirements, then retain the prelaunch gate until the owner authorizes release.
 4. Only after content, rights, delivery, merchant and German compliance checks are complete should a real first offer be released.
 
+## Germany — first-revenue compliance
+
+A separate research gate records the official German benefit-reporting, freelance-versus-commercial classification, VAT, and DDG/Impressum checks required before the first payment: [GERMANY_REVENUE_COMPLIANCE_GATE.md](GERMANY_REVENUE_COMPLIANCE_GATE.md). This is an operational checklist, not an individual tax or legal ruling. The founder's benefit type remains unconfirmed, so payment activation stays blocked.
+
 ## Safety and scope
 
 This file changes only the GitHub working branch. It does not change the live website, Supabase, Ko-fi settings, prices, payment links, accounts, seller intake, or customer data. No email, invitation, transaction or payment has been made.
