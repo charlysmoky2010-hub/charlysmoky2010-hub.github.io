@@ -52,6 +52,9 @@ Do not create duplicate maker, product, seller, membership, or order systems.
 - Show two intended, separately recorded support purposes: the founder's work/time and Atlas project costs.
 - Provide transparent rules: voluntary support, no shares, voting rights, repayment, profit share, financial return or charitable tax receipt; no fabricated impact or revenue claims.
 - Offer collaboration as a future path for documented sources, licensed images, translation, research and clearly scoped joint work.
+- State the founder's livelihood objective plainly: build an independent creative business from presenting Türkiye's culture, art and craftsmanship to the world.
+- Develop earned-income streams in a sensible order: (1) the founder's own Ebru/artworks and authorised prints; (2) digital craft/culture guides and research editions; (3) paid editorial, research, exhibition and workshop services; (4) future fair, contract-based collaboration with individually verified makers.
+- Keep the public cultural index free. Distinguish paid products/services from voluntary founder/project support; never disguise a sale as a donation or vice versa.
 - The support page is informational only. No payment links, data-collection forms or new intake paths are active.
 
 ### Stage 3 — payment activation (not part of this release)
@@ -62,11 +65,12 @@ Only consider this stage if the owner later chooses to develop it. Before collec
 
 ## Immediate next work
 
-1. Finish the homepage, craft index, project-status page and informational founder-support page on this branch.
-2. Verify all internal links, multilingual labels, counts and official source links.
-3. Keep intake, accounts, cooperative applications, seller approvals and payment links closed.
-4. Clarify payment classification and benefits reporting before any money is accepted.
-5. Review the branch and deployment checks before any public release; do not merge or publish without explicit release approval.
+1. Finish the Türkiye-focused homepage, craft index, project-status page and founder-support/income-model page on this branch.
+2. Choose one genuine first offer based on work the founder already owns or can produce, then document its contents, price, rights and delivery conditions.
+3. Verify all internal links, multilingual labels, counts and official source links.
+4. Keep intake, accounts, cooperative applications, seller approvals and payment links closed until their separate legal and operational gates are satisfied.
+5. Clarify business registration, tax classification and benefit reporting before any money is accepted.
+6. Review the branch and deployment checks before any public release; do not merge or publish without explicit release approval.
 
 ## Release rule
 
