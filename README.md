@@ -9,6 +9,7 @@ Anatolian Atlas is a founder-led digital cultural project documenting craft trad
 - [Craft index — Deutsch](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=de)
 - [Craft index — English](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=en)
 - [Project status — Turkish](https://charlysmoky2010-hub.github.io/anatolian-atlas/intake-status.html?lang=tr)
+- [Founder support and ethical collaboration — Turkish / Deutsch / English](https://charlysmoky2010-hub.github.io/anatolian-atlas/support.html)
 
 ## What is in this first version
 
@@ -26,6 +27,11 @@ There is no public producer application, membership system, cooperative registra
 ## Ownership and current status
 
 The founder has identified themself as the project owner. The legal operating form, public contact details and Atlas-specific privacy documentation must still be finalized before any personal-data intake or commercial activity is enabled. Applications and sales functions remain closed.
+
+
+## Founder support and collaboration
+
+The Atlas is led by its founder as an independent cultural and digital research venture. The support page describes two intended, separately recorded support channels: the founder's work and the Atlas's project costs. It also sets out collaboration principles. **No payment link is active.** No charitable tax receipt, ownership interest, repayment, profit share or financial return is promised. Payment activation is deferred until the legal operating form, tax classification, benefit-reporting requirements and separate records are clarified.
 
 ### MicroVault — free CSV quality checker (global)
 
