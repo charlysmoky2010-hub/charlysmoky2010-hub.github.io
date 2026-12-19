@@ -7,8 +7,7 @@
 - [Anatolian Atlas — English: Turkish craft discovery](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
 - [Anatolian Atlas — Deutsch: Anatolisches Handwerk](https://charlysmoky2010-hub.github.io/anatolian-atlas/de.html)
 - [Anatolian Atlas — Türkçe: Anadolu El Sanatları ve Kültürel Miras Atlası](https://charlysmoky2010-hub.github.io/anatolian-atlas/tr.html)
-- [Existing Atlas producer/buyer interest form — English](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=en#join)
-- [Hersteller- und Interessentenformular — Deutsch](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=de#join)
+**Producer enquiries are temporarily paused:** the public English, German and Turkish enquiry endpoints and cooperative status endpoint returned HTTP 402 during a read-only check on 19 December 2026. Do not submit personal documents or payment information until the service is restored and re-verified.
 
 ### Craft fields
 
@@ -26,7 +25,7 @@ This remains an early-stage cultural research and enquiry initiative. A read-onl
 - 0 recorded maker-interest leads, orders or commissions;
 - 0 active cooperative-pilot participants, proposals, votes or verified money events.
 
-No Atlas maker is approved for sale, no Atlas product is available for immediate checkout, and no project revenue or commission is verified. The cooperative account-application endpoint currently returns a temporary 423 pause pending privacy and operator checks. The separate public enquiry route has not been fully re-tested in this review; do not send identity documents, payment details or other sensitive information through it.
+No Atlas maker is approved for sale, no Atlas product is available for immediate checkout, and no project revenue or commission is verified. The cooperative account-application route is explicitly paused pending privacy and operator checks (423 when the edge function can respond). During a separate read-only check on 19 December 2026, the public English/German enquiry routes and cooperative status endpoint returned HTTP 402. No submissions should be attempted until the service is restored and re-verified. Do not send identity documents, payment details, private addresses or customer data through other channels.
 
 The cooperative layer is a technical pilot, not a registered German eG. It issues no statutory membership or shares and is not accepting donations or investment. These boundaries are intentional; do not treat a page visit, enquiry, redirect or unverified provider event as a sale.
 
