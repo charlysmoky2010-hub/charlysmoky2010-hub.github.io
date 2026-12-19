@@ -7,7 +7,7 @@
 - [Anatolian Atlas — English: Turkish craft discovery](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
 - [Anatolian Atlas — Deutsch: Anatolisches Handwerk](https://charlysmoky2010-hub.github.io/anatolian-atlas/de.html)
 - [Anatolian Atlas — Türkçe: Anadolu El Sanatları ve Kültürel Miras Atlası](https://charlysmoky2010-hub.github.io/anatolian-atlas/tr.html)
-**Producer enquiries are temporarily paused:** the public English, German and Turkish enquiry endpoints and cooperative status endpoint returned HTTP 402 during a read-only check on 19 December 2026. Do not submit personal documents or payment information until the service is restored and re-verified.
+**Public service pause:** the English, German and Turkish enquiry endpoints, cooperative status endpoint, Impressum endpoint and Datenschutz endpoint returned HTTP 402 during a read-only check on 19 December 2026. Maker intake, cooperative account registration, governance interactions and legal-page delivery are unavailable until the service is restored and re-verified. Do not submit personal documents or payment information elsewhere as a workaround.
 
 ### Craft fields
 
