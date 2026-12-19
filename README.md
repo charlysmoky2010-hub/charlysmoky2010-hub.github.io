@@ -6,8 +6,8 @@
 
 - [Anatolian Atlas — English: Turkish craft discovery](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
 - [Anatolian Atlas — Deutsch: Anatolisches Handwerk](https://charlysmoky2010-hub.github.io/anatolian-atlas/de.html)
-- [Existing Atlas producer/buyer interest form — English](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=en#join)
-- [Hersteller- und Interessentenformular — Deutsch](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=de#join)
+- [Atlas application status — English (intake paused)](https://charlysmoky2010-hub.github.io/anatolian-atlas/intake-status.html?lang=en)
+- [Atlas-Bewerbungsstatus — Deutsch (Aufnahme pausiert)](https://charlysmoky2010-hub.github.io/anatolian-atlas/intake-status.html?lang=de)
 
 ### Craft fields
 
