@@ -1,7 +1,7 @@
 # Anatolian Atlas — Network Foundation & Launch Gates
 
 **Snapshot date:** 2026-12-19  
-**Status:** implementation plan on an isolated Git branch; not deployed to the public site.  
+**Status:** founder has identified themself as project owner. The simplified cultural-index MVP is being prepared on an isolated Git branch; it is not deployed to the public site.  
 **Principle:** no fabricated producers, products, memberships, votes, sales, or revenue.
 
 ## Current verified database snapshot
@@ -35,45 +35,29 @@ Do not create duplicate maker, product, seller, membership, or order systems.
 
 ## Launch sequence
 
-### Gate 1 — truthful public information (safe to prepare)
-- Explain the network as a developing producer/craft discovery and trade initiative.
-- Separate maker interest, verified maker status, cooperative pilot application, legal membership, and seller approval.
-- Never imply that the project is a registered German cooperative (eG), has statutory members, or can currently accept payments unless independently verified.
+### Stage 1 — simple public cultural atlas (current MVP)
+- One multilingual homepage, one searchable craft index, and one non-collecting project-status page.
+- The index contains 14 individual craft records grouped into 11 broader craft families.
+- 12 relevant UNESCO intangible-cultural-heritage references are linked where applicable; multinational inscriptions are clearly identified as shared records.
+- Four existing regional references are distinguished from research-only locations.
+- No producer applications, accounts, cooperative membership, seller approval, product listings, orders, checkout or personal-data collection.
+- The founder is the project owner. The public site does not claim that a particular company, registered association or German cooperative exists.
 
-### Gate 2 — lawful intake (currently blocked)
-Before enabling any public form, verify and document:
-1. Named legal/operator entity and responsible contact.
-2. Atlas-specific privacy notice, lawful basis, retention and deletion process.
-3. Data-controller contact and processor arrangements.
-4. Consent wording and confirmation-email / redirect behaviour.
-5. Abuse protection and secure server-side handling.
+### Stage 2 — editorial and source quality
+- Keep the craft descriptions clear and traceable to reliable sources.
+- Distinguish a UNESCO inscription from the proof of an individual maker, workshop, object's origin or product.
+- Label research regions as research targets, never as confirmed suppliers.
+- Record when source links were reviewed and correct outdated descriptions rather than silently presenting them as current.
 
-Until these are verified, keep maker intake and seller application closed. Do not collect personal data as a workaround.
-
-### Gate 3 — first genuine producer
-- Obtain a voluntary application through an approved channel.
-- Verify identity and producer evidence manually.
-- Update the existing maker record only after evidence review and record the evidence reference.
-- Publish a maker profile only with explicit publication permission.
-
-### Gate 4 — real catalog
-- Verify each product's maker, provenance, description, images, availability, price, shipping, returns and seller authority.
-- Keep products in review until all required evidence is present.
-- Do not enable checkout or affiliate links based on research-only records.
-
-### Gate 5 — trade and cooperative pilot
-- Keep seller KYB, EU operator, merchant contract, payment provider, returns and shipping gates fail-closed.
-- Keep cooperative pilot distinct from legal cooperative membership.
-- Do not open governance voting until the membership verification rules and minimum participant threshold are met.
-- Do not record distributions or income without independently verified provider events.
+### Stage 3 — optional producer or commercial functions (not part of this release)
+Only consider this stage if the owner later chooses to develop it. Before collecting personal data, determine the legal operating form and responsible controller, publish the Atlas-specific privacy notice and retention/deletion process, and verify security and contact details. Supplier verification, product evidence, shipping, returns, seller authority and payment-provider checks are separate prerequisites. Keep all routes closed until those gates are met.
 
 ## Immediate next work
 
-1. Reconcile the public German/English pages and Edge Function routes against the actual disabled/enabled state.
-2. Verify privacy/operator prerequisites and identify exact blockers without collecting applicant data.
-3. Prepare a small, evidence-based producer onboarding workflow using the existing tables.
-4. Run read-only endpoint and RLS checks before any public release.
-5. Only then propose a narrowly scoped production change for explicit review.
+1. Finish the simple public homepage, craft index and status page on this branch.
+2. Verify all internal links, multilingual labels, counts and official source links.
+3. Keep intake, accounts, cooperative applications, seller approvals and payments closed.
+4. Review the branch and deployment checks before any public release; do not merge or publish without explicit release approval.
 
 ## Release rule
 
