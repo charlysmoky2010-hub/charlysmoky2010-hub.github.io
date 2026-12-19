@@ -16,9 +16,25 @@
 - **Telkari filigree:** evidence-based interest in metalwork, workmanship and material authenticity
 - **Anatolian textiles:** textiles and production practices with clear care, fulfillment and attribution requirements
 
-### Current public status — 15 October 2026
+### Current public status — 19 December 2026
 
-This is an early-stage research and enquiry initiative. No Atlas craft producer is currently verified and publicly approved for sale, and no Atlas products are presented here as available for immediate checkout. Submitting interest does not create a purchase, vendor approval, or contract. Product listings and payment will require separate checks.
+This remains an early-stage cultural research and enquiry initiative. A read-only check of the live project database on 19 December 2026 found:
+
+- 1 maker record, still pending verification;
+- 2 product records, still in review and pending verification;
+- 0 recorded maker-interest leads, orders or commissions;
+- 0 active cooperative-pilot participants, proposals, votes or verified money events.
+
+No Atlas maker is approved for sale, no Atlas product is available for immediate checkout, and no project revenue or commission is verified. The cooperative account-application endpoint currently returns a temporary 423 pause pending privacy and operator checks. The separate public enquiry route has not been fully re-tested in this review; do not send identity documents, payment details or other sensitive information through it.
+
+The cooperative layer is a technical pilot, not a registered German eG. It issues no statutory membership or shares and is not accepting donations or investment. These boundaries are intentional; do not treat a page visit, enquiry, redirect or unverified provider event as a sale.
+
+### Contribute or follow the work
+
+- [Read the contributor guidance](https://github.com/charlysmoky2010-hub/charlysmoky2010-hub.github.io/blob/main/CONTRIBUTING.md)
+- [Volunteer collaboration issue: craft research, translation and accessibility](https://github.com/charlysmoky2010-hub/charlysmoky2010-hub.github.io/issues/19)
+
+The repository currently has no root-level licence file. Until a licence is selected, collaboration is limited to issue-based discussion and feedback; please do not submit code patches or assume the code is open source. Contributions are voluntary; no paid work or reimbursement is promised. No unsolicited outreach is authorised.
 
 Operated as part of the CERBERRUS144 digital research initiative. [Public home](https://charlysmoky2010-hub.github.io/) · [Legal / Impressum](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/phi-nexus-public?page=imprint&locale=de) · [Privacy / Datenschutz](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/phi-nexus-public?page=privacy&locale=de)
 
