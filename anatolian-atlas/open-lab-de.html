@@ -59,6 +59,22 @@
 .lab-foot{padding:24px 0;border-top:1px solid #d8d1c5;color:#647277;font-size:11px}
 @media(max-width:850px){.lab-grid{grid-template-columns:1fr}.lab-hero{padding:48px 0 32px}.lab-panel{padding:19px}}
 @media(max-width:520px){.lab-results{grid-template-columns:1fr}.lab-file img{height:220px}.lab-panel h2{font-size:25px}}
+.lab-assistant{margin-top:22px}
+.lab-model-meta{font-size:11px;color:#7a694f;margin-top:8px;letter-spacing:.03em}
+.lab-assistant-body{margin-top:20px;border-top:1px solid #ded7ca;padding-top:16px}
+.lab-checkbox{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#43565c;margin-bottom:16px}
+.lab-checkbox input{margin-top:3px;accent-color:#284e60}
+.lab-chat-log{display:flex;flex-direction:column;gap:11px;max-height:440px;overflow:auto;margin-top:15px}
+.lab-chat-message{max-width:min(880px,94%);padding:12px 14px;border:1px solid #d5cec0;border-radius:13px;background:#fffdf8;color:#25383f}
+.lab-chat-message.user{align-self:flex-end;background:#e6e1d6}
+.lab-chat-message.assistant{align-self:flex-start}
+.lab-chat-message strong{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#806a4b;margin-bottom:6px}
+.lab-chat-message p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.65;margin:0}
+.lab-source-list{margin-top:15px;border-top:1px solid #ded7ca;padding-top:12px}
+.lab-source-line{display:grid;grid-template-columns:auto minmax(100px,auto) 1fr;gap:7px;align-items:baseline;margin:6px 0;font-size:11px;color:#53656a}
+.lab-source-line a{color:#275b73;overflow-wrap:anywhere}
+.lab-source-line small{color:#748084;overflow-wrap:anywhere}
+@media(max-width:600px){.lab-source-line{grid-template-columns:1fr;gap:2px}.lab-chat-message{max-width:100%}}
 </style>
 </head>
 <body>
@@ -126,6 +142,34 @@
 <div class="lab-privacy" data-i18n="archivePrivacy">Suchbegriffe werden direkt an Wikimedia Commons und Wikidata gesendet. Es sind weder Konto noch E-Mail oder persönliche Dokumente erforderlich. Dateilizenzen können unterschiedlich sein.</div>
 </section>
 </div>
+<section class="lab-panel lab-assistant" aria-labelledby="assistant-title">
+ <div class="lab-tag">04 / ON-DEVICE AI · QWEN3-0.6B</div>
+ <h2 id="assistant-title">Handwerks-Rechercheassistent</h2>
+ <p>Offenes Qwen3-0.6B-Sprachmodell. Stelle Fragen zu anatolischem Handwerk, Materialien, Ausstellungstexten und Quellenbewertung.</p>
+ <div class="lab-row">
+  <button id="assistant-load" class="lab-btn" type="button">Browser-Modell laden (~370 MB)</button>
+  <span id="assistant-status" class="lab-status" role="status" aria-live="polite">Modell noch nicht geladen. Klicke auf „Modell laden“, wenn du bereit bist.</span>
+ </div>
+ <div class="lab-model-meta">Qwen3-0.6B · 4-Bit-ONNX · mehrsprachiges Modell</div>
+ <div class="lab-privacy">Beim ersten Laden werden etwa 370 MB heruntergeladen. Die Dateien kommen von Hugging Face und können im Browser-Cache verbleiben. Die Inferenz läuft auf der WebGPU dieses Geräts; Chattexte werden nicht an eine KI-API gesendet und nicht auf einem Atlas-Server gespeichert. GPU/RAM deines Geräts werden genutzt. Keine privaten Daten eingeben.</div>
+ <div class="lab-assistant-body">
+  <label class="lab-checkbox"><input id="assistant-use-sources" type="checkbox" checked> <span>Letzte Commons- und Wikidata-Ergebnisse einbeziehen</span></label>
+  <div class="lab-label">Beispiel-Fragen</div>
+  <div class="lab-presets">
+   <button class="lab-preset" type="button" data-assistant-prompt="Was lässt sich aus diesem Ebru-Datensatz ableiten?">Was lässt sich aus diesem Ebru-Datensatz ableiten?</button>
+   <button class="lab-preset" type="button" data-assistant-prompt="Welche Belege prüfen die Herkunft eines Herstellers?">Welche Belege prüfen die Herkunft eines Herstellers?</button>
+   <button class="lab-preset" type="button" data-assistant-prompt="Schreibe ein Museumsetikett mit belegten und unbekannten Fakten.">Schreibe ein Museumsetikett mit belegten und unbekannten Fakten.</button>
+  </div>
+  <form id="assistant-form"><label class="lab-label" for="assistant-question">Forschungsfrage eingeben…</label>
+   <textarea id="assistant-question" class="lab-field lab-textarea" rows="3" maxlength="900" placeholder="Forschungsfrage eingeben…" disabled></textarea>
+   <div class="lab-row" style="margin-top:10px">
+    <button id="assistant-ask" class="lab-btn" type="submit" disabled>Fragen</button>
+    <button id="assistant-clear" class="lab-btn secondary" type="button">Chat löschen</button>
+   </div></form>
+  <div id="assistant-log" class="lab-chat-log" aria-live="polite"></div>
+  <div id="assistant-sources" class="lab-source-list"></div>
+ </div>
+</section>
 <div class="lab-guardrail">
 <strong data-i18n="guardTitle">Kultur- und Urheberrechtsgrundsätze</strong>
 <p data-i18n="guardText">KI-Bilder werden als zeitgenössische Konzepte gekennzeichnet. Commons-Medien zeigen Urheber, Dateiseite und Lizenz. Ein offener Archiveintrag beweist für sich genommen weder anatolische Herkunft noch historische Authentizität oder Herstelleridentität. Vor kommerzieller Wiederverwendung ist jede Dateilizenz einzeln zu prüfen.</p>
@@ -139,4 +183,5 @@
 </div>
 <div class="lab-foot"><a href="./de.html" data-i18n="backAtlas">Zurück zu Anatolian Atlas ↗</a> · <span data-i18n="noBackend">Dieses Labor speichert keine Benutzereingaben auf einem Atlas-Server.</span></div>
 </div></main>
+<script type="module" src="./open-lab-assistant.js"></script>
 </body></html>
