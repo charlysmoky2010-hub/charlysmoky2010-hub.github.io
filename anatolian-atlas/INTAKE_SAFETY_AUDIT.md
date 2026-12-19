@@ -2,7 +2,7 @@
 
 **Checked:** 2026-12-19  
 **Scope:** read-only inspection of GitHub `main`, isolated branch `atlas-network-foundation-20261219`, Supabase Edge Function `anatolian-atlas-store`, and public table metadata.  
-**Status:** verified discrepancy; proposed remediation is NOT deployed.
+**Status:** initial safety hotfix deployed to the live Edge Function (version 21); static-site alignment remains isolated on this branch and is NOT published.
 
 ## Verified findings
 
@@ -20,6 +20,17 @@
 - Do not collect test names, emails or fabricated producer records. Do not send invitations or emails.
 - Keep the existing public portal read-only for discovery/status, and clearly label maker/seller intake as temporarily unavailable pending legal/privacy verification.
 
+## Safety hotfix deployed on 2026-12-19
+
+- **Edge Function version 19:** legacy `POST ?action=interest` now returns HTTP 423 with localized pause text before parsing form data. No name, email, city or craft fields are read or inserted through this route.
+- **Edge Function version 20:** the live dynamic portal no longer renders the old personal-data form. It displays a localized applications-paused notice instead.
+- **Edge Function version 21:** authenticated `POST ?action=coop_apply` now returns HTTP 423 before parsing applicant data. The public cooperative status response now identifies the first step as paused pending privacy/operator verification.
+- The newer `seller_interest` route remains fail-closed with `intakeOpen=false`.
+- Deployment metadata confirms Edge Function `anatolian-atlas-store` is ACTIVE at version 21. The function's existing `verify_jwt=false` setting was preserved; routes enforce their own checks.
+- No database schema or records were changed. No applicant data, test records, seller approvals, emails or payments were created.
+- GitHub branch `atlas-network-foundation-20261219` now contains a multilingual, non-collecting status page and updated English/German homepage and cooperative pages. It also removes the new-account sign-up UI and producer-application form from those branch pages. **These static-page edits have not been merged or published.**
+- External live-page fetch verification returned HTTP 402 from the fetch service, so an independent browser-level GET/POST test could not be completed in this pass. Do not claim end-to-end live HTTP testing.
+
 ## Proposed implementation sequence (branch only until separately reviewed)
 
 1. **Legal/operator record:** identify the responsible legal person/entity and contact; confirm the correct controller/processor roles.
@@ -32,8 +43,8 @@
 
 ## Not done
 
-- No production database, Edge Function, public page, deployment, form, seller record, maker record, payment flow or email was changed.
-- No applicant personal data was submitted or created.
+- Production Edge Function changed only to fail closed for legacy public intake, authenticated cooperative applications, and to remove the dynamic portal's personal-data form. No production database, static GitHub Pages deployment, seller record, maker record, payment flow or email was changed.
+- No applicant personal data was submitted or created during this work.
 - This document is an evidence-based remediation plan, not legal advice or proof of GDPR compliance.
 
 ## Release blockers
@@ -41,5 +52,5 @@
 - Named legal operator/controller and contact: **EKSİK / not verified**
 - Atlas-specific privacy notice and retention/deletion process: **EKSİK / not verified**
 - RLS/grants audit for `aa_leads`: **DOĞRULANDI** — RLS enabled, zero policies, grants observed only for postgres/service_role; service-role Edge Function remains a privileged intake path and must be gated.
-- All public routes reconciled and tested: **EKSİK**
+- Static public pages reconciled and browser-tested: **EKSİK** — edits exist on isolated branch only; merge/release and end-to-end verification remain outstanding.
 - Production release approval after review: **ONAY BEKLİYOR**
