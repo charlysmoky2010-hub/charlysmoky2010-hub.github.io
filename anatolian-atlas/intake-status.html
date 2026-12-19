@@ -46,7 +46,7 @@ a{color:var(--ink);text-underline-offset:4px}.foot{margin-top:30px;font-size:13p
 <p class="foot">Status: intake closed pending privacy and operator verification. No membership, contract, purchase or seller approval is created here.</p>
 </article></main>
 <script>
-document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>{
+const initial=new URLSearchParams(location.search).get("lang")||location.hash.slice(1);\nif(["en","de","tr"].includes(initial)){for(const id of ["en","de","tr"])document.getElementById(id).hidden=id!==initial;document.documentElement.lang=initial;}\ndocument.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>{
  const lang=button.dataset.lang;
  for(const id of ["en","de","tr"])document.getElementById(id).hidden=id!==lang;
  document.documentElement.lang=lang;
