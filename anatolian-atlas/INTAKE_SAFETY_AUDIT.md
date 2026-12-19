@@ -2,7 +2,7 @@
 
 **Checked:** 2026-12-19  
 **Scope:** read-only inspection of GitHub `main`, isolated branch `atlas-network-foundation-20261219`, Supabase Edge Function `anatolian-atlas-store`, and public table metadata.  
-**Status:** initial safety hotfix deployed to the live Edge Function (version 21); static-site alignment remains isolated on this branch and is NOT published.
+**Status:** founder has identified themself as project owner; legal operating form and public contact are not yet documented. Live Edge Function safety hotfix remains active (version 21); static-site simplification is isolated on this branch and is NOT published.
 
 ## Verified findings
 
@@ -15,7 +15,7 @@
 
 ## Safest immediate operating decision
 
-- Do not direct new people to the legacy `action=interest` form until the operator confirms the controller identity, Atlas-specific privacy notice, lawful basis, retention/deletion process, contact details, processor arrangements and consent language.
+- The founder has identified themself as project owner. Before any personal-data intake, document the legal operating form, determine the responsible data-controller role, and prepare the Atlas-specific privacy notice, lawful basis, retention/deletion process, public contact details, processor arrangements and consent language.
 - Keep `seller_interest` closed, checkout closed, provider order ingestion closed, seller approvals manual, and cooperative membership/voting gates unchanged.
 - Do not collect test names, emails or fabricated producer records. Do not send invitations or emails.
 - Keep the existing public portal read-only for discovery/status, and clearly label maker/seller intake as temporarily unavailable pending legal/privacy verification.
@@ -34,7 +34,7 @@
 
 ## Proposed implementation sequence (branch only until separately reviewed)
 
-1. **Legal/operator record:** identify the responsible legal person/entity and contact; confirm the correct controller/processor roles.
+1. **Legal/operator record:** record the founder's owner decision; determine the appropriate legal operating form, public contact and controller/processor roles before collecting personal data.
 2. **Privacy artefacts:** publish Atlas-specific privacy notice, retention/deletion procedure, lawful basis, consent text, and processor list. Obtain qualified review where needed.
 3. **Single intake gate:** introduce one server-side configuration gate used by every personal-data intake route, including legacy `interest` and newer `seller_interest`. Default must be closed. Never rely only on hiding a browser form.
 4. **Route alignment:** ensure German, English and Turkish pages describe the same status and route to the same approved endpoint. If closed, show a non-collecting information page with no name/email fields.
@@ -50,7 +50,7 @@
 
 ## Release blockers
 
-- Named legal operator/controller and contact: **EKSİK / not verified**
+- Project founder/owner: **DOĞRULANDI** by the founder's own instruction. Legal operating form, public contact and formal controller/processor roles: **EKSİK / not verified**
 - Atlas-specific privacy notice and retention/deletion process: **EKSİK / not verified**
 - RLS/grants audit for `aa_leads`: **DOĞRULANDI** — RLS enabled, zero policies, grants observed only for postgres/service_role; service-role Edge Function remains a privileged intake path and must be gated.
 - Static public pages reconciled and browser-tested: **EKSİK** — edits exist on isolated branch only; merge/release and end-to-end verification remain outstanding.
