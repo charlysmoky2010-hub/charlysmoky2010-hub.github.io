@@ -11,7 +11,7 @@
 3. `action=trade_status` reports `partner_application_enabled:false`, `live_checkout_enabled:false`, and `provider_order_ingestion_enabled:false`.
 4. The cooperative portal is a separate authenticated workflow. Its `coop_apply` route requires a verified Supabase session and explicit application consent. It must not be presented as a public maker-interest form or legal eG membership.
 5. The older `COOPERATIVE_OS.md` claims the legacy maker-interest form operates. That statement is incomplete relative to the newer compliance gate and must be treated as stale until reconciled.
-6. Existing database structures should be reused: `aa_leads`, `aa_makers`, `aa_products`, `atlas_trade_sellers`, `atlas_trade_candidate_products`, and the cooperative pilot tables. No duplicate applicant, maker, seller, product or order system is warranted.
+6. The `aa_leads` table has RLS enabled, zero RLS policies, and the inspected table grants show privileges for `postgres` and `service_role` only; no direct `anon` or `authenticated` table grants were returned. This is a useful access boundary, but does not stop the Edge Function's service-role handler from writing records.\n7. Existing database structures should be reused: `aa_leads`, `aa_makers`, `aa_products`, `atlas_trade_sellers`, `atlas_trade_candidate_products`, and the cooperative pilot tables. No duplicate applicant, maker, seller, product or order system is warranted.
 
 ## Safest immediate operating decision
 
@@ -40,6 +40,6 @@
 
 - Named legal operator/controller and contact: **EKSİK / not verified**
 - Atlas-specific privacy notice and retention/deletion process: **EKSİK / not verified**
-- RLS/grants audit for intake table: **EKSİK / not yet checked in this pass**
+- RLS/grants audit for `aa_leads`: **DOĞRULANDI** — RLS enabled, zero policies, grants observed only for postgres/service_role; service-role Edge Function remains a privileged intake path and must be gated.
 - All public routes reconciled and tested: **EKSİK**
 - Production release approval after review: **ONAY BEKLİYOR**
