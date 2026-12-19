@@ -71,3 +71,8 @@ The public [Open Culture Lab](https://charlysmoky2010-hub.github.io/anatolian-at
 - Wikidata multilingual public knowledge search.
 
 No server, API key, database write, login or local installation is required. AI artwork is not historical evidence, a maker endorsement or verified stock. The browser sends the relevant prompt or search term directly to the respective public provider. See [OPEN_CULTURE_LAB.md](anatolian-atlas/OPEN_CULTURE_LAB.md) for implementation boundaries.
+
+
+## Optional in-browser AI research assistant
+
+The Open Culture Lab also provides a user-triggered Qwen3-0.6B assistant in Turkish, English and German. It runs with Transformers.js and quantized ONNX weights on the visitor's WebGPU device. The first model load downloads about 370 MB from Hugging Face and may cache it in the browser. No paid inference API, Atlas server or API key is used. Questions remain in the current page session and are not stored by Atlas. The assistant can use selected Commons/Wikidata search metadata as context, but its output is experimental and must not be treated as proof of historical origin, authenticity, maker identity or legal status.
