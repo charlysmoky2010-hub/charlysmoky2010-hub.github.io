@@ -13,6 +13,14 @@ The first public version is deliberately simple: one multilingual homepage, one 
 - [Project status — Turkish](https://charlysmoky2010-hub.github.io/anatolian-atlas/intake-status.html?lang=tr)
 - [Founder support and ethical collaboration — Turkish / Deutsch / English](https://charlysmoky2010-hub.github.io/anatolian-atlas/support.html)
 
+## Creative Studio — INK & WATER
+
+- [Free printable 10-minute exercise](https://charlysmoky2010-hub.github.io/anatolian-atlas/free-wave-exercise.html)
+- [INK & WATER — Edition 02 product information](https://charlysmoky2010-hub.github.io/anatolian-atlas/ink-water.html)
+- [Multilingual Ko-fi listing draft (not published)](anatolian-atlas/KO_FI_LISTING_DRAFT.md)
+
+The A4 and US Letter 26-page PDF files are currently owner-review downloads, not live product files. No checkout or product delivery is active.
+
 ## What is in this first version
 
 - 14 individual craft records grouped into 11 broader craft families.
