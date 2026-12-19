@@ -47,11 +47,12 @@ Before any image is offered publicly or commercially, record for each work: conf
 - Two 26-page PDF editions have now been generated in this conversation: A4 and US Letter.
 - Each edition has 12 guided drawing exercises, six original digitally composed vector pattern plates, introductory/context pages, colour vocabulary, palette work, reflection space and proposed personal-use terms.
 - Both PDFs were rendered for visual inspection. A4 and US Letter versions each contain exactly 26 pages.
+- Detailed production checks and SHA-256 fingerprints are recorded in [INK_WATER_EDITION02_QA.md](INK_WATER_EDITION02_QA.md).
 
 ### What remains unverified
 
 - The generated PDF files are available as conversation downloads, but they have **not** been uploaded into the GitHub Pages branch or attached to the Ko-fi product.
-- The six plates are original digitally composed vector graphics for this workbook. They are not AI-generated images, photographs, scans or reproductions of handmade Ebru.
+- The six plates are original digitally composed vector graphics for this workbook. They are not photographs, scans or reproductions of handmade Ebru.
 - The release JSON remains deliberately fail-closed:
   - `state = prelaunch`
   - `checkout_url = null`
