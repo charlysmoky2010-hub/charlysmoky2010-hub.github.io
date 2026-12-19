@@ -7,6 +7,7 @@
 - [Anatolian Atlas — English: Turkish craft discovery](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
 - [Anatolian Atlas — Deutsch: Anatolisches Handwerk](https://charlysmoky2010-hub.github.io/anatolian-atlas/de.html)
 - [Anatolian Atlas — Türkçe: Anadolu El Sanatları ve Kültürel Miras Atlası](https://charlysmoky2010-hub.github.io/anatolian-atlas/tr.html)
+- [Açık Kültür Laboratuvarı — free AI visual concepts + open heritage archive](https://charlysmoky2010-hub.github.io/anatolian-atlas/open-lab.html)
 **Public service pause:** the English, German and Turkish enquiry endpoints, cooperative status endpoint, Impressum endpoint and Datenschutz endpoint returned HTTP 402 during a read-only check on 19 December 2026. Maker intake, cooperative account registration, governance interactions and legal-page delivery are unavailable until the service is restored and re-verified. Do not submit personal documents or payment information elsewhere as a workaround.
 
 ### Craft fields
@@ -58,3 +59,13 @@ MicroVault is a browser-based CSV structure checker for exact duplicate rows, em
 - [MicroVault – CSV online auf exakte Duplikate und leere Felder prüfen](https://microvault.floot.app/csv-datei-pruefen?src=share)
 
 Die CSV-Analyse läuft lokal im Browser. Kostenlose Grundprüfung; optionale einmalige Berichte 5 € / 29 €. Keine automatischen Datenkorrekturen oder zertifizierte Prüfung. Das ist ein gesondertes digitales Softwareangebot und kein Angebot für Kunsthandwerk.
+
+
+## Open Culture Lab — free internet tools
+
+The public [Open Culture Lab](https://charlysmoky2010-hub.github.io/anatolian-atlas/open-lab.html) adds:
+- Pollinations Classic / Sana for opt-in AI concept imagery. No key or payment for the classic image URL; rate-limited to one image per IP every 45 seconds. The prompt is sent to Pollinations.
+- Wikimedia Commons public search with creator, source-page and file-level licence metadata. Only recognised CC0, Public Domain, CC BY and CC BY-SA files are previewed automatically; all other licences remain source-page links only.
+- Wikidata multilingual public knowledge search.
+
+No server, API key, database write, login or local installation is required. AI artwork is not historical evidence, a maker endorsement or verified stock. The browser sends the relevant prompt or search term directly to the respective public provider. See [OPEN_CULTURE_LAB.md](anatolian-atlas/OPEN_CULTURE_LAB.md) for implementation boundaries.
