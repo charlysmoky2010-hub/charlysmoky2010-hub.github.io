@@ -185,7 +185,9 @@ Ihr Kreativ-Haus bietet Kurse und Workshops für Erwachsene an und entwickelt na
 Als erster Vorschlag wäre ein kleines Pilotformat von etwa 90 bis 120 Minuten denkbar. Dauer, Gruppengröße, Materialien, Honorar und organisatorische Voraussetzungen würde ich selbstverständlich mit Ihnen abstimmen.
 
 Einen Einblick in die künstlerische Arbeit und das Ebru-Archiv finden Sie hier:
-https://charlysmoky2010-hub.github.io/projects/ebruli/
+https://charlysmoky2010-hub.github.io/anatolian-atlas/ebruli-artist-portfolio.html
+
+The selected-works page includes six photographs from the project archive and an artist-statement draft. It is still on the working branch and will only be public after a reviewed release.
 
 Könnten Sie mir mitteilen, ob ein solches Format grundsätzlich zu Ihrem Weiterbildungsprogramm passen könnte und an wen ich ein kurzes Konzept mit Arbeitsbeispielen richten darf?
 
