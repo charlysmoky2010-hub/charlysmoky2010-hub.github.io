@@ -1,0 +1,49 @@
+name: Open Culture Lab validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "anatolian-atlas/open-lab.html"
+      - "anatolian-atlas/open-lab.js"
+      - "anatolian-atlas/OPEN_CULTURE_LAB.md"
+      - ".github/workflows/open-culture-lab-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: node --check anatolian-atlas/open-lab.js
+      - name: Validate public integrations and licence guardrails
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          html = Path("anatolian-atlas/open-lab.html").read_text(encoding="utf-8")
+          js = Path("anatolian-atlas/open-lab.js").read_text(encoding="utf-8")
+          required = {
+              "browser-loaded script": "./open-lab.js" in html,
+              "free classic AI image endpoint": "https://image.pollinations.ai/prompt/" in js,
+              "Wikimedia Commons API": "https://commons.wikimedia.org/w/api.php" in js,
+              "Wikidata API": "https://www.wikidata.org/w/api.php" in js,
+              "45-second image cooldown": "Date.now()+45000" in js,
+              "licence metadata": "LicenseShortName" in js and "LicenseUrl" in js,
+              "attribution guard": "AttributionRequired" in js,
+              "no API token hard-coded": "POLLINATIONS_API_KEY" not in js and "hf_" not in js,
+          }
+          for label, ok in required.items():
+              print(("PASS" if ok else "FAIL") + ": " + label)
+          if not all(required.values()):
+              raise SystemExit(1)
+          PY
