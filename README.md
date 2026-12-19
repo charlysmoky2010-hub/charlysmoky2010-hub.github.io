@@ -1,6 +1,8 @@
-# Anatolian Atlas — independent cultural research index
+# Anatolian Atlas — Türkiye's culture, art and craftsmanship
 
-Anatolian Atlas is a founder-led digital cultural project documenting craft traditions, materials, techniques and regional knowledge across Anatolia. The first version is deliberately simple: one homepage, one craft index and one project-status page.
+Anatolian Atlas is an independent, founder-led cultural and creative venture introducing Türkiye's cultural heritage, art, traditional crafts and handmade work to the world. Its purpose is both cultural and entrepreneurial: make real knowledge and makers visible, create useful publications and creative work, and build a sustainable livelihood for the founder through honest value creation.
+
+The first public version is deliberately simple: one multilingual homepage, one craft index, one project-status page and one transparent founder-support / collaboration page.
 
 ## Explore the Atlas
 
