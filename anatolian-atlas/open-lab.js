@@ -192,7 +192,8 @@ function safeExternal(url){
 function safeLicense(url){
  try{
   const u=new URL(url);
-  if(u.protocol==="http:"&&/(^|\\.)creativecommons\\.org$/i.test(u.hostname))u.protocol="https:";
+  const knownCreativeCommons=u.hostname==="creativecommons.org"||u.hostname.endsWith(".creativecommons.org");
+  if(u.protocol==="http:"&&knownCreativeCommons)u.protocol="https:";
   return u.protocol==="https:"?u.href:null;
  }catch(_){return null;}
 }
