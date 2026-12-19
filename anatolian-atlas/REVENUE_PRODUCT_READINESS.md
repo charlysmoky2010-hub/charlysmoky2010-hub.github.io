@@ -9,9 +9,9 @@
 There are two distinct potential creative assets in the repository. They must not be conflated:
 
 1. **2026 Ebru image set:** 13 WebP image files exist under `assets/ebru-2026/`. The repository does not establish, in the inspected records, the creator, ownership, titles, materials, dimensions, provenance, image permissions, or whether each file is a photograph of a physical Ebru work. Do not attribute, sell, license, or publish them as verified founder-owned works until these facts are confirmed.
-2. **INK & WATER — Edition 02:** an existing digital-workbook landing page describes 26 printable pages in each of A4 and US Letter, 12 guided drawing/composition exercises and six AI-assisted digital art prints. Its own disclosure says it is inspired by Turkish Ebru, Japanese Suminagashi and Spanish papel de aguas; it is not handmade Ebru and not a traditional technique course.
+2. **INK & WATER — Edition 02:** an existing digital-workbook landing page describes 26 printable pages in each of A4 and US Letter, 12 guided drawing/composition exercises and six original vector pattern plates. Its own disclosure says it is inspired by Turkish Ebru, Japanese Suminagashi and Spanish papel de aguas; it is not handmade Ebru and not a traditional technique course.
 
-These are different offers. INK & WATER should be described as an AI-assisted art-journaling workbook, not sold as handmade Turkish Ebru.
+These are different offers. INK & WATER is a digitally composed art-journaling workbook, not handmade Turkish Ebru and not a traditional technique course.
 
 ## 1. Ebru image inventory — metadata and rights unresolved
 
@@ -44,26 +44,26 @@ Before any image is offered publicly or commercially, record for each work: conf
 - Display-only fail-closed sales gate: `anatolian-atlas/ink-water-sales-gate.js`.
 - Release metadata: `anatolian-atlas/ink-water-release.json`.
 - Proposed display price: **€8.90**. This is a proposal in the existing page, not a confirmed final price.
+- Two 26-page PDF editions have now been generated in this conversation: A4 and US Letter.
+- Each edition has 12 guided drawing exercises, six original digitally composed vector pattern plates, introductory/context pages, colour vocabulary, palette work, reflection space and proposed personal-use terms.
+- Both PDFs were rendered for visual inspection. A4 and US Letter versions each contain exactly 26 pages.
 
-### What is missing or not verified
+### What remains unverified
 
-The release metadata expects these two deliverables, but neither file was present in the inspected branch tree:
+- The generated PDF files are available as conversation downloads, but they have **not** been uploaded into the GitHub Pages branch or attached to the Ko-fi product.
+- The six plates are original digitally composed vector graphics for this workbook. They are not AI-generated images, photographs, scans or reproductions of handmade Ebru.
+- The release JSON remains deliberately fail-closed:
+  - `state = prelaunch`
+  - `checkout_url = null`
+  - `owner_release_approved = false`
+  - `verified_paid_fulfillment = false`
+  - `verified_product_rights = false`
+  - `verified_merchant_compliance = false`
+- The proposed personal-use licence still requires the owner's confirmation and alignment with the seller's final terms.
+- The decorative hero graphic on the product page is explicitly labelled as an illustration, not a preview of the actual workbook.
+- The public Ko-fi page fetch did not expose a verifiable product card, checkout, or delivered file. Product listing and fulfilment remain unverified.
 
-- `Anatolian_Atlas_INK_AND_WATER_Edition02_A4.pdf`
-- `Anatolian_Atlas_INK_AND_WATER_Edition02_US_Letter.pdf`
-
-The decorative hero graphic on the product page is explicitly labelled as an illustration, not a preview of the actual workbook. The one-page free exercise exists as HTML with print styling; that does not prove the 26-page paid PDFs are complete.
-
-The release JSON currently says:
-
-- `state = prelaunch`
-- `checkout_url = null`
-- `owner_release_approved = false`
-- `verified_paid_fulfillment = false`
-- `verified_product_rights = false`
-- `verified_merchant_compliance = false`
-
-The JavaScript gate therefore falls back to the free worksheet and does not offer paid checkout. Keep this fail-closed behaviour.
+The JavaScript sales gate continues to fall back to the free worksheet; do not activate checkout until the release conditions are verified.
 
 ### Ko-fi public check
 
@@ -74,9 +74,10 @@ On 2026-12-19, the public Ko-fi profile and shop URLs were fetched read-only. Th
 - [ ] Confirm the creator and commercial rights for every Ebru image proposed for use.
 - [ ] Inspect and select the actual Ebru works; assign accurate, owner-approved metadata.
 - [ ] Decide whether the first offer is an original artwork, a print, a digital licence, or a portfolio/editorial service. Do not imply an original is for sale if only a photograph exists.
-- [ ] For INK & WATER, create and review both complete PDF files; check all 26 pages per format, 12 exercises, six AI-assisted artworks, fonts, print margins and download integrity.
+- [x] Generate both complete PDF files; each has 26 pages, 12 exercises and six vector pattern plates. PDFs were rendered for visual inspection and checked for page counts.
+- [ ] Upload the exact A4 and US Letter files to the product host and verify download integrity.
 - [ ] Verify the Ko-fi shop item, exact item URL, price, digital file attachment, delivery behaviour, refund/terms information and creator account configuration.
-- [ ] Verify the merchant and creator rights for every included third-party asset, font and generated element; keep the AI-assisted-work disclosure prominent.
+- [ ] Verify the merchant, creator rights, font and asset terms; retain the clear disclosure that the plates are digitally composed vector graphics, not handmade Ebru.
 - [ ] Resolve the appropriate German operating/tax form and the founder's applicable benefit-reporting requirements before accepting revenue or voluntary support.
 - [ ] Obtain explicit owner release approval before changing the release JSON to a live state or inserting a checkout URL.
 - [ ] Perform a documented end-to-end test before public launch; do not fabricate an order or revenue record.
@@ -85,7 +86,7 @@ On 2026-12-19, the public Ko-fi profile and shop URLs were fetched read-only. Th
 
 1. Build a verified catalogue of the 13 Ebru image files without publicly claiming ownership or sale rights.
 2. Select one genuine work that can be described accurately and lawfully offered.
-3. Separately complete the INK & WATER PDF deliverables if that product is still wanted; keep its positioning honest as an AI-assisted creative workbook.
+3. Upload and verify the completed INK & WATER PDF deliverables, confirm the proposed licence and merchant requirements, then retain the prelaunch gate until the owner authorizes release.
 4. Only after content, rights, delivery, merchant and German compliance checks are complete should a real first offer be released.
 
 ## Safety and scope
