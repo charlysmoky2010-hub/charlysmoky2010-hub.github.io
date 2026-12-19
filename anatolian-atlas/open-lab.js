@@ -310,6 +310,7 @@ async function searchCommons(query,append=false){
   const pages=Array.isArray(queryPages)?queryPages:Object.values(queryPages);
   pages.sort((a,b)=>(a.index||0)-(b.index||0));
   const shown=renderCommons(pages,append);
+  publishAssistantContext();
   if(!append){archiveStatus.textContent=shown?t.archiveCount.replace("{n}",String(shown)):t.archiveEmpty;searchWikidata(query);}
   else archiveStatus.textContent=t.archiveCount.replace("{n}",String(commonsResults.children.length));
   nextCommonsParams=data.continue||null;
