@@ -105,6 +105,8 @@ function setI18n(){
  });
  const craftLink=document.querySelector('[data-i18n="navCrafts"]');
  if(craftLink)craftLink.href="./crafts.html?lang="+lang;
+ const homeLink=document.querySelector('[data-i18n="navHome"]');
+ if(homeLink)homeLink.href="./"+(lang==="en"?"?":"?lang="+lang);
 }
 setI18n();
 
@@ -187,6 +189,13 @@ function cleanText(value){
 function safeExternal(url){
  try{const u=new URL(url);return u.protocol==="https:"?u.href:null;}catch(_){return null;}
 }
+function safeLicense(url){
+ try{
+  const u=new URL(url);
+  if(u.protocol==="http:"&&/(^|\\.)creativecommons\\.org$/i.test(u.hostname))u.protocol="https:";
+  return u.protocol==="https:"?u.href:null;
+ }catch(_){return null;}
+}
 function allowedLicence(name){
  const value=String(name||"").trim();
  return /^CC0\b/i.test(value)||/^Public domain\b/i.test(value)||/^CC BY(?:-SA)?(?:\s|$|\d)/i.test(value);
@@ -205,12 +214,15 @@ function renderCommons(pages,append=false){
   const info=p.imageinfo?.[0];if(!info)continue;
   const meta=info.extmetadata||{};
   const license=cleanText(meta.LicenseShortName?.value);
-  const licenseUrl=safeExternal(meta.LicenseUrl?.value||"");
+  const licenseUrl=safeLicense(meta.LicenseUrl?.value||"");
   const descriptionUrl=safeExternal(info.descriptionurl||"");
   const thumbUrl=safeExternal(info.thumburl||"");
   const isImage=String(info.mime||"").startsWith("image/");
-  const precleared=isImage&&allowedLicence(license)&&!!licenseUrl&&!!descriptionUrl;
+  if(!isImage)continue;
   const artist=cleanText(meta.Artist?.value)||cleanText(meta.Credit?.value)||t.noArtist;
+  const attributionRequired=String(meta.AttributionRequired?.value||"").toLowerCase()==="true";
+  const creatorKnown=artist!==t.noArtist;
+  const precleared=isImage&&allowedLicence(license)&&!!licenseUrl&&!!descriptionUrl&&(!attributionRequired||creatorKnown);
   const title=cleanText(p.title?.replace(/^File:/,""))||"Untitled Commons file";
   const description=cleanText(meta.ImageDescription?.value)||cleanText(meta.ObjectName?.value)||t.noDescription;
   const card=document.createElement("article");card.className="lab-file";
