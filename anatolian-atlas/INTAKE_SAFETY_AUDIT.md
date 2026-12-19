@@ -55,3 +55,14 @@
 - RLS/grants audit for `aa_leads`: **DOĞRULANDI** — RLS enabled, zero policies, grants observed only for postgres/service_role; service-role Edge Function remains a privileged intake path and must be gated.
 - Static public pages reconciled and browser-tested: **EKSİK** — edits exist on isolated branch only; merge/release and end-to-end verification remain outstanding.
 - Production release approval after review: **ONAY BEKLİYOR**
+
+
+## Founder-support and collaboration model added on 2026-12-19
+
+- The founder has clarified that the Atlas is an ordinary founder-led entrepreneurial and collaboration project, not a charity or a tax-deductible donation campaign.
+- A multilingual informational page `support.html` describes two intended purposes: support for the founder's working time and support for Atlas project costs. It also describes future collaboration in research, licensed content, translation and clearly scoped joint work.
+- The support page states that support confers no shares, voting rights, repayment, profit share or financial return; it does not promise a charitable donation receipt.
+- The page is informational only: no payment processor, payment button, application form or personal-data collection is active.
+- Separate recording of founder support and Atlas project expenses is a prerequisite before any payment route is activated.
+- The homepage now links to the support and collaboration page. README and launch plan were aligned with this model.
+- Payment activation remains blocked until the legal operating form, tax classification, social-benefit reporting requirements and separate records are clarified. The label used publicly does not determine the legal or benefits treatment of a payment.
