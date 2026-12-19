@@ -63,14 +63,17 @@ Only activate payments after documenting the legal operating form, tax classific
 ### Stage 4 — optional producer or marketplace functions (not part of this release)
 Only consider this stage if the owner later chooses to develop it. Before collecting personal data, determine the legal operating form and responsible controller, publish the Atlas-specific privacy notice and retention/deletion process, and verify security and contact details. Supplier verification, product evidence, shipping, returns, seller authority and payment-provider checks are separate prerequisites. Keep all routes closed until those gates are met.
 
-## Immediate next work
+## Immediate next work — connected ecosystem
 
-1. Finish the Türkiye-focused homepage, craft index, project-status page and founder-support/income-model page on this branch.
-2. Choose one genuine first offer based on work the founder already owns or can produce, then document its contents, price, rights and delivery conditions.
-3. Verify all internal links, multilingual labels, counts and official source links.
-4. Keep intake, accounts, cooperative applications, seller approvals and payment links closed until their separate legal and operational gates are satisfied.
-5. Clarify business registration, tax classification and benefit reporting before any money is accepted.
-6. Review the branch and deployment checks before any public release; do not merge or publish without explicit release approval.
+1. **Connect the three public worlds:** Anatolian Atlas (cultural research and publication), Ebruli — Su Lalesi (the artist's archive and studio), and Ebru Kafe (travelling cultural-experience concept). Keep their identities and data boundaries separate.
+2. **Correct public truth:** the Ebruli page used to claim checkout was active even though the connected Stripe account showed zero active payment links. The working branch now pauses all three old checkout buttons and corrects the assistant responses. Production still requires reviewed release.
+3. **Build the artist portfolio from evidence:** inspect existing Ebru photographs and videos; document authorship, date, medium, dimensions, process and rights before describing any work as available for sale or licensing.
+4. **Design a balanced offer portfolio:** original artworks and commissions; hosted Ebru learning sessions; cultural research/editorial services; digital cultural publications; exhibitions and institutional programmes. Each offer needs a buyer/host, real deliverable, capacity, rights, timeline and terms.
+5. **Develop Ebru Kafe as a host-ready programme:** prepare a demonstration/workshop/pop-up format and host-facing brief, without inventing dates, prices, partner venues or bookings.
+6. **Create a real storytelling pipeline:** connect Atlas research, the artist's practice and future field visits to the founder's video/publication channels; no unrelated AI demos or fabricated maker stories.
+7. Keep intake, accounts, seller approvals, payments and checkout closed until legal, privacy, rights, fulfilment and merchant gates are satisfied.
+8. Review the branch and deployment checks before any public release; do not merge or publish without explicit release approval. No local Mac development.
+
 
 ## Release rule
 
