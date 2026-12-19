@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#101e27">
+<title>Anatolian Atlas — Application status</title>
+<style>
+:root{color-scheme:light;--ink:#17262d;--muted:#586970;--paper:#f3f0e9;--gold:#a77b45}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+main{min-height:100vh;display:grid;place-items:center;padding:32px 18px}.panel{width:min(760px,100%);background:#fff;border:1px solid #d9d4ca;padding:clamp(26px,6vw,58px);box-shadow:0 20px 70px #17262d12}
+.kicker{letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:700}
+h1{font:500 clamp(38px,7vw,64px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:18px 0}
+p{color:var(--muted);max-width:62ch}.rule{height:1px;background:#e4dfd5;margin:28px 0}
+.lang{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}.lang button{border:1px solid #c8c1b6;background:transparent;padding:7px 12px;color:var(--ink);cursor:pointer}
+a{color:var(--ink);text-underline-offset:4px}.foot{margin-top:30px;font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main><article class="panel">
+<div class="lang" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="tr">Türkçe</button></div>
+<div class="kicker">ANATOLIAN ATLAS / INTAKE STATUS</div>
+<section id="en">
+<h1>Applications are temporarily paused.</h1>
+<p>We are reviewing the responsible operator, Atlas-specific privacy information and the secure application process before accepting new maker, workshop or product enquiries.</p>
+<p><strong>This page has no application form and does not collect personal data.</strong> Please do not send names, email addresses, identity documents or other personal information through unofficial channels.</p>
+<div class="rule"></div><p>The cultural craft catalogue remains available for discovery. A profile, craft entry or research candidate is not a verified supplier, product listing or sales offer.</p>
+<p><a href="./">Return to Anatolian Atlas</a> · <a href="./cooperative.html">Cooperative pilot information</a></p>
+</section>
+<section id="de" hidden>
+<h1>Bewerbungen sind vorübergehend pausiert.</h1>
+<p>Wir prüfen zuerst die verantwortliche Stelle, die Atlas-spezifischen Datenschutzinformationen und den sicheren Bewerbungsprozess, bevor neue Werkstatt-, Hersteller- oder Produktanfragen angenommen werden.</p>
+<p><strong>Diese Seite enthält kein Bewerbungsformular und erhebt keine personenbezogenen Daten.</strong> Bitte sende vorerst keine Namen, E-Mail-Adressen, Ausweisdokumente oder andere persönliche Angaben über inoffizielle Kanäle.</p>
+<div class="rule"></div><p>Der Kulturkatalog bleibt zur Recherche verfügbar. Ein Werkstatteintrag oder Recherchekandidat ist weder ein geprüfter Lieferant noch ein freigegebenes Produktangebot.</p>
+<p><a href="./de.html">Zurück zu Anatolian Atlas</a> · <a href="./kooperative.html">Informationen zum Kooperationspilot</a></p>
+</section>
+<section id="tr" hidden>
+<h1>Başvurular geçici olarak durduruldu.</h1>
+<p>Yeni üretici, atölye veya ürün başvurularını kabul etmeden önce sorumlu işletmeci, Atlas'a özel gizlilik bilgileri ve güvenli başvuru süreci doğrulanıyor.</p>
+<p><strong>Bu sayfada başvuru formu yoktur ve kişisel veri toplanmaz.</strong> Lütfen şimdilik isim, e-posta, kimlik belgesi veya başka kişisel bilgileri resmî olmayan kanallardan göndermeyin.</p>
+<div class="rule"></div><p>Kültür ve zanaat kataloğu keşif amacıyla açık kalır. Bir zanaat kaydı veya araştırma adayı, doğrulanmış tedarikçi ya da satışa açık ürün anlamına gelmez.</p>
+<p><a href="./">Anatolian Atlas'a dön</a> · <a href="./cooperative.html">Kooperatif pilotu bilgileri</a></p>
+</section>
+<p class="foot">Status: intake closed pending privacy and operator verification. No membership, contract, purchase or seller approval is created here.</p>
+</article></main>
+<script>
+document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>{
+ const lang=button.dataset.lang;
+ for(const id of ["en","de","tr"])document.getElementById(id).hidden=id!==lang;
+ document.documentElement.lang=lang;
+}));
+</script>
+</body></html>
