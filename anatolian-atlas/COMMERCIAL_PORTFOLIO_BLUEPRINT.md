@@ -58,6 +58,8 @@ Video, short films, social posts and public talks should not be treated as disco
 
 Each item should have a destination: a cultural article, artist archive entry, upcoming confirmed programme, or a scoped commission enquiry. No unrelated demonstration video should be represented as an Anatolian Atlas release.
 
+**Ebru Kafe host material:** A three-language draft for museums, libraries, cultural centres and festivals is available in [EBRU_KAFE_HOST_BRIEF.md](EBRU_KAFE_HOST_BRIEF.md). It is not sent externally and does not claim confirmed dates, venues, pricing or partners.
+
 ## A practical 90-day sequence
 
 ### First 2 weeks — create a truthful foundation
