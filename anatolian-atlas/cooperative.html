@@ -13,7 +13,7 @@
 <section class="hero"><div class="wrap">
 <span class="kicker">DIGITAL COOPERATION / SECURE PILOT</span>
 <h1>Craft belongs<br>to its <em>makers.</em></h1><p>The network behind the objects. An accountable digital cooperation system for independent Anatolian artists and workshops: own your work, participate in decisions and see how future shared value would be accounted for.</p>
-<a href="#participate" class="button gold">Join the producer network ↗</a>
+<a href="#participate" class="button gold">View participation status ↗</a>
 <p class="hero-small">A working operating layer, not a German registered eG. No legal membership or shares are issued here.</p></div></section>
 <div class="band"><div class="wrap band-inner"><span>ATLAS COOPERATIVE OS / PILOT 01</span><strong>Not a statutory cooperative membership</strong></div></div>
 <section class="section"><div class="wrap">
@@ -30,12 +30,9 @@
 <p class="note" id="coop-live" role="status">Loading authoritative data…</p>
 </div></section>
 <section class="section portal" id="participate"><div class="wrap portal-grid">
-<div class="portal-info"><span class="kicker">PRODUCER ACCESS / ACCOUNTABILITY</span><h2 class="title">The door is open.<br>The status is earned.</h2>
-<p class="lede">Apply through email-verified identity; onboarding never creates statutory cooperative membership. Eligibility, craft provenance and producer agreements require separate review.</p>
-<div class="fast-track" id="interest-first-step"><span class="kicker">01 / EXPRESS INTEREST</span><h3>Send a maker interest — no account</h3><p>Step 1: register an initial expression of interest on the existing Atlas form. No cooperative membership or purchase is created. Step 2: after the eligibility checks, use the verified account process below.</p>
-<a class="button gold" href="https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=en#join" rel="noopener noreferrer">Maker interest form ↗</a>
-<div class="pathway"><span>01 / EXPRESS INTEREST</span><span>02 / VERIFY IDENTITY</span><span>03 / REVIEW & ACTIVATE</span></div>
-<small>Independent review is required. No automatic membership, payment or distribution.</small></div>
+<div class="portal-info"><span class="kicker">PRODUCER ACCESS / ACCOUNTABILITY</span><h2 class="title">Maker applications are temporarily paused.</h2>
+<p class="lede">The cooperation layer remains a technical pilot. New applications and account registration are paused because the public intake service is currently unavailable. No personal documents or payment information should be sent through other channels.</p>
+<div class="fast-track" id="interest-first-step"><span class="kicker">01 / INTAKE STATUS</span><h3>Maker applications are paused</h3><p>The public enquiry endpoint currently returns a service error. New interest records, applications and verified account onboarding are not available until the service is restored and privacy checks are complete.</p><p><strong>No form submission is being collected here.</strong> Please do not send identity documents, personal addresses or payment information by email or in public issues.</p><a class="button outline" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=en">Browse the craft index ↗</a></div>
 <div class="divider"></div>
 <h3 style="font:400 30px Georgia">Data and trust</h3>
 <p class="muted" style="line-height:1.85">Email authentication is handled by Supabase Auth. The application records your verified user ID, public maker name, craft area, optional region and explicit consent timestamp. The applicant record is not publicly searchable. We do not automatically email customers or initiate payments.</p>
@@ -43,8 +40,8 @@
 </div>
 <div class="panel">
 <h3>Account / authentication</h3>
-<p class="muted">For verified accounts and later governance. You can begin with the no-account interest form above. Use a separate password for this service; never share secrets or customer records.</p><p class="muted"><small>Account email confirmation needs Supabase redirect settings configured; until this is verified, the existing interest form is the recommended first step.</small></p>
-<div id="guest-form">
+<p class="muted">Account registration is paused while the public intake service is unavailable. No password or personal document is requested on this page.</p><p class="muted"><small>New account registration is disabled until intake, privacy and email confirmation checks are completed.</small></p>
+<div id="guest-form" hidden>
 <form id="login-form" autocomplete="on">
 <div class="formrow">
 <label>Email address<input type="email" name="email" autocomplete="email" maxlength="240" required></label>
@@ -55,7 +52,7 @@
 <div id="signed-in" hidden>
 <p class="seal" style="margin-bottom:14px">Email-verified area</p>
 <button class="button outline" style="color:var(--ink)" type="button" id="logout">Sign out</button>
-<p class="muted" style="margin-top:20px" id="member-status">Sign in to begin a producer application.</p>
+<p class="muted" style="margin-top:20px" id="member-status">New applications and account registration are temporarily paused.</p>
 </div>
 <p id="auth-note" class="muted"></p>
 <p id="account-feedback" class="feedback" role="status" aria-live="polite"></p>
