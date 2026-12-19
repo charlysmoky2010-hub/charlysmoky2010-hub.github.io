@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "anatolian-atlas/open-lab.html"
+      - "anatolian-atlas/open-lab-en.html"
+      - "anatolian-atlas/open-lab-de.html"
       - "anatolian-atlas/open-lab.js"
       - "anatolian-atlas/OPEN_CULTURE_LAB.md"
       - ".github/workflows/open-culture-lab-check.yml"
@@ -31,9 +33,14 @@ jobs:
           from pathlib import Path
 
           html = Path("anatolian-atlas/open-lab.html").read_text(encoding="utf-8")
+          en_html = Path("anatolian-atlas/open-lab-en.html").read_text(encoding="utf-8")
+          de_html = Path("anatolian-atlas/open-lab-de.html").read_text(encoding="utf-8")
           js = Path("anatolian-atlas/open-lab.js").read_text(encoding="utf-8")
           required = {
-              "browser-loaded script": "./open-lab.js" in html,
+              "Turkish static page": '<html lang="tr">' in html,
+              "English static page": '<html lang="en">' in en_html and "Open Culture Lab" in en_html,
+              "German static page": '<html lang="de">' in de_html and "Offenes Kulturlabor" in de_html,
+              "browser-loaded script in all languages": all("./open-lab.js" in page for page in (html, en_html, de_html)),
               "free classic AI image endpoint": "https://image.pollinations.ai/prompt/" in js,
               "Wikimedia Commons API": "https://commons.wikimedia.org/w/api.php" in js,
               "Wikidata API": "https://www.wikidata.org/w/api.php" in js,
