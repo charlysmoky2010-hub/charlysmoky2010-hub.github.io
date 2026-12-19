@@ -30,27 +30,23 @@
 <p class="note" id="coop-live" role="status">Echte Daten werden geladen…</p>
 </div></section>
 <section class="section portal" id="participate"><div class="wrap portal-grid">
-<div class="portal-info"><span class="kicker">WERKSTATTZUGANG / NACHVOLLZIEHBARKEIT</span><h2 class="title">Der Zugang ist offen.<br>Die Zulassung wird geprüft.</h2>
-<p class="lede">Bewerbungen erfordern eine bestätigte E-Mail-Identität; daraus entsteht keine gesetzliche Genossenschaftsmitgliedschaft. Nachweise zu Handwerk, Herkunft und Verträgen werden getrennt geprüft.</p>
-<div class="fast-track" id="interest-first-step"><span class="kicker">01 / INTERESSE BEKUNDEN</span><h3>Werkstattinteresse anmelden – ohne Konto</h3><p>Schritt 1: Über das vorhandene Atlas-Formular unverbindliches Interesse anmelden. So entstehen weder Mitgliedschaft noch Kaufvertrag. Schritt 2: Nach ersten Prüfungen folgt das bestätigte Konto und die Werkstattzulassung.</p>
-<a class="button gold" href="https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=de#join" rel="noopener noreferrer">Werkstattinteresse bekunden ↗</a>
-<div class="pathway"><span>01 / INTERESSE BEKUNDEN</span><span>02 / IDENTITÄT BESTÄTIGEN</span><span>03 / PRÜFEN & FREIGEBEN</span></div>
-<small>Eine unabhängige Prüfung ist erforderlich. Keine automatische Mitgliedschaft, Zahlung oder Ausschüttung.</small></div>
-<div class="divider"></div>
+<div class="portal-info"><span class="kicker">WERKSTATTZUGANG / NACHVOLLZIEHBARKEIT</span><h2 class="title">Bewerbungen pausiert.<br>Datenschutz zuerst.</h2>
+<p class="lede">Neue Bewerbungen sind pausiert, bis verantwortliche Stelle, Atlas-spezifische Datenschutzhinweise und Löschverfahren geprüft sind. Bestehende Pilotdaten begründen keine gesetzliche Genossenschaftsmitgliedschaft.</p>
+<div class="fast-track" id="interest-first-step"><span class="kicker">01 / BEWERBUNGSSTATUS</span><h3>Neue Werkstattbewerbungen sind pausiert</h3><p>Hier werden keine personenbezogenen Daten erhoben. Der Bewerbungsweg wird erst nach Prüfung der verantwortlichen Stelle und der Datenschutzanforderungen wieder geöffnet.</p><a class="button gold" href="./intake-status.html?lang=de#de">Bewerbungsstatus lesen ↗</a></div>\n<div class="divider"></div>
 <h3 style="font:400 30px Georgia">Daten und Vertrauen</h3>
-<p class="muted" style="line-height:1.85">Die Anmeldung läuft über Supabase Auth. Bei einer Bewerbung werden geprüfte Nutzer-ID, Werkstattname, Handwerksart, optionale Region und Einwilligungszeitpunkt gespeichert. Bewerbungen sind nicht öffentlich einsehbar. Wir senden keine automatischen Werbenachrichten und lösen keine Zahlungen aus.</p>
-<p class="muted"><a href="https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/phi-nexus-public?page=privacy&amp;locale=de">Datenschutz ↗</a> · <a href="https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/phi-nexus-public?page=imprint&amp;locale=de">Impressum ↗</a></p>
+<p class="muted" style="line-height:1.85">Neue Bewerbungen und Kontoregistrierungen sind während dieser Prüfung deaktiviert. Bestehende Pilotdaten bleiben von einer gesetzlichen Genossenschaftsmitgliedschaft getrennt.</p>
+<p class="muted">Ein Atlas-spezifischer Datenschutzhinweis und die verantwortliche Kontaktstelle sind noch nicht verifiziert. Neue Bewerbungsdaten werden nicht angenommen.</p>
 </div>
 <div class="panel">
 <h3>Konto / Anmeldung</h3>
-<p class="muted">Für bestätigte Konten und spätere Mitbestimmung. Der erste Kontakt funktioniert auch ohne Konto. Bitte ein eigenes Passwort verwenden; niemals vertrauliche Kundendaten oder Zugangsschlüssel teilen.</p><p class="muted"><small>Für Bestätigungs-E-Mails muss die Supabase-Weiterleitung richtig konfiguriert sein; bis dies geprüft ist, empfehlen wir das bestehende Interessensformular.</small></p>
+<p class="muted">Bestehende bestätigte Pilotkonten können sich anmelden. Neue Kontoregistrierungen und Werkstattbewerbungen sind bis zur Datenschutz- und Betreiberprüfung pausiert.</p><p class="muted"><small>Neue Kontoregistrierungen sind derzeit nicht verfügbar.</small></p>
 <div id="guest-form">
 <form id="login-form" autocomplete="on">
 <div class="formrow">
 <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" maxlength="240" required></label>
 <label>Passwort (mind. 8 Zeichen)<input type="password" name="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
 </div>
-<div class="flow"><button class="button" type="submit">Anmelden</button><button class="button outline" style="color:var(--ink)" type="button" id="register-account">Bewerbungskonto erstellen</button></div>
+<div class="flow"><button class="button" type="submit">Anmelden</button></div>
 </form></div>
 <div id="signed-in" hidden>
 <p class="seal" style="margin-bottom:14px">E-Mail-verifizierter Bereich</p>
@@ -59,16 +55,7 @@
 </div>
 <p id="auth-note" class="muted"></p>
 <p id="account-feedback" class="feedback" role="status" aria-live="polite"></p>
-<form id="application-form" hidden>
-<div class="divider"></div><h3>Werkstattbewerbung</h3><p class="muted">Die Bewerbung ist weder ein Vertrag noch ein eG-Geschäftsanteil oder eine bestätigte Herstellerzulassung.</p>
-<label>Öffentlicher Werkstattname<input name="name" maxlength="120" minlength="2" required autocomplete="organization"></label>
-<label>Handwerk oder Technik<input name="craft" maxlength="120" minlength="2" required></label>
-<div class="formrow">
-<label>Land / Region (optional)<input name="country" maxlength="90" autocomplete="country-name"></label>
-<label>Tätigkeitsart<select name="role"><option value="artist">Künstler/in</option><option value="workshop">Werkstatt</option><option value="producer">Unabhängige/r Hersteller/in</option></select></label>
-</div>
-<label class="consent"><input type="checkbox" name="consent" required> <span>Ich bitte um Prüfung meiner Bewerbung und stimme der Verwendung meiner Eingaben ausschließlich zu diesem Zweck zu. Ich weiß, dass noch keine eingetragene Genossenschaft existiert und ich Auskunft oder Löschung über den Datenschutzkontakt anfordern kann.</span></label>
-<button type="submit" class="button">Bewerbung zur Prüfung senden ↗</button></form>
+
 <form id="motion-form" hidden>
 <div class="divider"></div><h3>Beschlussvorschlag einreichen</h3><p class="muted">Nur unabhängig geprüfte Teilnehmende können einen Entwurf einreichen. Ein öffentlicher Antrag entsteht erst nach separater Freigabe.</p>
 <label>Titel (12–160 Zeichen)<input name="title" minlength="12" maxlength="160" required></label>

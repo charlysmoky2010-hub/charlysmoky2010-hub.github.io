@@ -1,27 +1,59 @@
-# Anatolian Atlas — living Anatolian craft discovery
+# Anatolian Atlas — Türkiye's culture, art and craftsmanship
 
-**Anatolian Atlas** is a multilingual cultural discovery and prospective maker–buyer network for traditional crafts originating in Türkiye. We document the difference between cultural interest, verified origin, approved makers, and actual availability. The project does not hold product inventory.
+Anatolian Atlas is an independent, founder-led cultural and creative venture introducing Türkiye's cultural heritage, art, traditional crafts and handmade work to the world. Its purpose is both cultural and entrepreneurial: make real knowledge and makers visible, create useful publications and creative work, and build a sustainable livelihood for the founder through honest value creation.
 
-## Explore or register interest
+The first public version is deliberately simple: one multilingual homepage, one craft index, one project-status page and one transparent founder-support / collaboration page.
 
-- [Anatolian Atlas — English: Turkish craft discovery](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
-- [Anatolian Atlas — Deutsch: Anatolisches Handwerk](https://charlysmoky2010-hub.github.io/anatolian-atlas/de.html)
-- [Existing Atlas producer/buyer interest form — English](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=en#join)
-- [Hersteller- und Interessentenformular — Deutsch](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/anatolian-atlas-store?locale=de#join)
+## Explore the Atlas
 
-### Craft fields
+- [Anatolian Atlas — Turkish / English / German homepage](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
+- [Craft index — Turkish](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=tr)
+- [Craft index — Deutsch](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=de)
+- [Craft index — English](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=en)
+- [Project status — Turkish](https://charlysmoky2010-hub.github.io/anatolian-atlas/intake-status.html?lang=tr)
+- [Founder support and ethical collaboration — Turkish / Deutsch / English](https://charlysmoky2010-hub.github.io/anatolian-atlas/support.html)
 
-- **Ebru marbling:** pigment on prepared water, original image-making, and artist provenance
-- **İznik ceramics:** research into tile-making techniques, workshops, materials and origins
-- **Telkari filigree:** evidence-based interest in metalwork, workmanship and material authenticity
-- **Anatolian textiles:** textiles and production practices with clear care, fulfillment and attribution requirements
+## Creative Studio — INK & WATER
 
-### Current public status — 15 October 2026
+- [Free printable 10-minute exercise](https://charlysmoky2010-hub.github.io/anatolian-atlas/free-wave-exercise.html)
+- [INK & WATER — Edition 02 product information](https://charlysmoky2010-hub.github.io/anatolian-atlas/ink-water.html)
+- [Multilingual Ko-fi listing draft (not published)](anatolian-atlas/KO_FI_LISTING_DRAFT.md)
 
-This is an early-stage research and enquiry initiative. No Atlas craft producer is currently verified and publicly approved for sale, and no Atlas products are presented here as available for immediate checkout. Submitting interest does not create a purchase, vendor approval, or contract. Product listings and payment will require separate checks.
+The A4 and US Letter 26-page PDF files are currently owner-review downloads, not live product files. No checkout or product delivery is active.
 
-Operated as part of the CERBERRUS144 digital research initiative. [Public home](https://charlysmoky2010-hub.github.io/) · [Legal / Impressum](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/phi-nexus-public?page=imprint&locale=de) · [Privacy / Datenschutz](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/phi-nexus-public?page=privacy&locale=de)
+## The connected creative ecosystem
 
+Anatolian Atlas is the cultural publication and research platform. It is connected to two distinct artistic/public programme surfaces without merging their identities:
+
+- [Ebruli — Su Lalesi](https://charlysmoky2010-hub.github.io/projects/ebruli/) — the artist's Ebru archive and interactive studio.
+- [Ebru Kafe — travelling cultural experience](https://charlysmoky2010-hub.github.io/anatolian-atlas/ebru-kafe.html) — a concept in development; no events or bookings are currently announced.
+- [Ecosystem architecture](anatolian-atlas/ECOSYSTEM_ARCHITECTURE.md) — connected roles, public storytelling, workshops, exhibitions, commissions and earned-income pathways.
+- [Commercial portfolio blueprint](anatolian-atlas/COMMERCIAL_PORTFOLIO_BLUEPRINT.md) — five distinct income lines across original art, workshops, cultural editorial services, exhibitions and digital editions.
+- [Ebru Kafe host programme brief](anatolian-atlas/EBRU_KAFE_HOST_BRIEF.md) — TR/DE/EN draft for cultural institutions; no outreach or booking has been made.
+
+The Atlas cultural index remains free. The projects are being connected as a cultural and creative livelihood ecosystem, not reduced to a single digital product.
+
+## What is in this first version
+
+- 14 individual craft records grouped into 11 broader craft families.
+- 12 links to relevant UNESCO intangible-cultural-heritage records, where applicable.
+- Four existing regional references in the Atlas data; research-only locations are labelled separately.
+- Turkish, German and English content.
+
+UNESCO inscriptions apply to the specific heritage element named by UNESCO. They do not certify every workshop, maker, object, product or seller. A regional reference is not proof of origin or a supplier endorsement.
+
+## What this version does not do
+
+There is no public producer application, membership system, cooperative registration, product checkout, order processing or seller approval. This is a cultural research index, not a marketplace. Unverified products are not offered for sale and no personal data is collected through the Atlas status page.
+
+## Ownership and current status
+
+The founder has identified themself as the project owner. The legal operating form, public contact details and Atlas-specific privacy documentation must still be finalized before any personal-data intake or commercial activity is enabled. Applications and sales functions remain closed.
+
+
+## Founder support and collaboration
+
+The Atlas is led by its founder as an independent cultural and digital research venture. The support page describes two intended, separately recorded support channels: the founder's work and the Atlas's project costs. It also sets out collaboration principles. **No payment link is active.** No charitable tax receipt, ownership interest, repayment, profit share or financial return is promised. Payment activation is deferred until the legal operating form, tax classification, benefit-reporting requirements and separate records are clarified.
 
 ### MicroVault — free CSV quality checker (global)
 

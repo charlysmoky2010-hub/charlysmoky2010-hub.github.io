@@ -45,6 +45,14 @@ Supported interface languages:
 - Fulfilment: customer preferences and delivery coordinated by checkout email
 
 
+## Current payment truth — 2026-12-19
+
+A live-mode Stripe read-only review returned **zero active payment links** in the connected account. The three payment links referenced above were each retrieved individually and remain inactive. Their EUR 19 / 49 / 79 values are historical reference prices, not offers available for checkout.
+
+The GitHub working branch `atlas-network-foundation-20261219` now corrects `projects/ebruli/index.html`: purchase/booking buttons are disabled, reference prices are marked as not on sale, and the page no longer claims that Stripe checkout is active. This correction is **not live yet**; the production GitHub Pages site still needs a reviewed release.
+
+The non-binding commission inquiry route was also checked read-only and returned HTTP 402. Treat intake as unverified until the route is restored and independently tested. See [PAYMENT_TRUTH_AUDIT.md](PAYMENT_TRUTH_AUDIT.md).
+
 ## Current non-binding commission inquiry
 
 - EBRULI landing page: https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/ebruli-store?locale=en
@@ -53,7 +61,7 @@ Supported interface languages:
 - Product control state: `verification`, `approval_first=true`, `inquiry_only=true`, `checkout_open=false`.
 - Reference price: EUR 79, **not a charged order**. The studio does not charge on this inquiry route.
 - The actual public HTTP response, Jotform acceptance and completed delivery are not yet independently verified. Never claim a sale on the strength of an active Stripe product or a submitted inquiry.
-- There is a separate newer live Stripe payment link; its existence does **not** bypass the canonical merchant-release conditions. Do not route incomplete offers to it.
+- No newer active Ebruli Stripe payment link was found in the 2026-12-19 account-wide active-link review. Do not describe the old offers as live.
 
 ## Current interactive features
 

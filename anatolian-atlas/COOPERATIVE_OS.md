@@ -31,12 +31,15 @@ Important: email sign-up and account login use a public Supabase publishable key
 
 The public producer portal is at `/anatolian-atlas/cooperative.html` or `/anatolian-atlas/kooperative.html`.
 
-### First-miler onboarding, verified 2026-10-16
-The original `anatolian-atlas-store` (GET `?locale=de#join` or `?locale=en#join`) already operates a consent-gated **maker expression-of-interest** form. It writes only genuine voluntary submissions to `public.aa_leads` with `source_system=anatolian_atlas_portal_v1`, `source_form_id=maker_application`, and `consent_to_contact=true`.
+### First-miler onboarding — superseded status (2026-12-19)
 
-The public cooperative homepage now prominently directs first-time makers to this **no-account, non-member first step**, while keeping verified Auth registration and legally separate membership review as a later step. The `coop_status` API includes `maker_interest_records` as an **interest record count** separate from application and member counts. This does not indicate unique people, paid customers or statutory members, and the publicly accessible view does not include PII. Both EN/DE paths are in the GitHub Pages root sitemap. Google indexing, search traffic and conversions are not yet verified.
+The earlier no-account maker-interest form described below has been **closed**. The legacy `action=interest` handler now returns HTTP 423 before reading form data, and the dynamic portal no longer renders the form. The newer `seller_interest` route remains fail-closed. The authenticated `coop_apply` route also returns HTTP 423 before parsing applicant data.
 
-Identity sign-up redirect allow-list, confirmation email delivery, new Auth account verification and a real end-to-end applicant admission remain **untested** because there are no Auth users and fabricated test customers are prohibited. Never claim this step passed without an actual consenting maker and confirmed legal/privacy prerequisites. Candidate details remain in privileged server-side records; there is no public listing of submissions.
+The live Edge Function `anatolian-atlas-store` is version 21. Its `coop_status` response now reports `first_step=applications_temporarily_paused_pending_privacy_and_operator_verification`. Historical `maker_interest_records` are retained as a count only; they are not new applications, unique people, approved makers or statutory members.
+
+A static, non-collecting status page has been added on the isolated GitHub branch at `/anatolian-atlas/intake-status.html`. The English/German homepage and cooperative portal changes, including disabling new account registration in the browser UI, are branch-only and have not been merged or published. The existing public static site may therefore still display old links until a reviewed release is made.
+
+Do not reopen any intake path until the Atlas-specific responsible operator/controller, privacy notice, lawful basis, retention/deletion process, contact details and security controls are verified. No personal data should be submitted as a test.
 
 ### No fabricated results
 On initial rollout: 0 active participants; 0 cooperative applications; 0 proposals; 0 ballots; 0 income ledger entries; 0 approved distribution policies. The preexisting Atlas store contained 1 unverified maker and 2 review-stage products; these were not promoted into the cooperative or the buyable catalog.
