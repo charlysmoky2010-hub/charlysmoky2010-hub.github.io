@@ -1,12 +1,14 @@
 /* ATLAS 02 — honest, browser-local provenance guide + actual triangulated 3D material studies.
   Uses pinned Three.js only for WebGL rendering. No analytics, storage, user-data requests or fabricated inventory. */
 (()=>{"use strict";
-const de=document.documentElement.lang==="de";
+const language=document.documentElement.lang==="tr"?"tr":document.documentElement.lang==="de"?"de":"en";
+const de=language==="de";
+const tr=language==="tr";
 const catalog=[
-{key:"iznik",name:"İznik",object:de?"Kobalt & Keramik":"Cobalt & clay",material:de?"GLASIERTE KERAMIK / DIGITALE MATERIALSTUDIE":"GLAZED CERAMIC / DIGITAL MATERIAL STUDY"},
-{key:"telkari",name:"Telkari",object:de?"Silberfäden":"Threads of silver",material:de?"METALL / DIGITALE MATERIALSTUDIE":"METAL / DIGITAL MATERIAL STUDY"},
-{key:"ebru",name:"Ebru",object:de?"Flüssige Erinnerung":"Liquid memory",material:de?"PIGMENT AUF WASSER / DIGITALE MATERIALSTUDIE":"PIGMENT ON WATER / DIGITAL MATERIAL STUDY"},
-{key:"textile",name:de?"Gewebe":"Weaving",object:de?"Die gewebte Zeit":"Time, woven",material:de?"TEXTIL / DIGITALE MATERIALSTUDIE":"FIBRE / DIGITAL MATERIAL STUDY"}
+{key:"iznik",name:"İznik",object:tr?"Kobalt ve kil":de?"Kobalt & Keramik":"Cobalt & clay",material:tr?"SIRLI SERAMİK / DİJİTAL MALZEME ÇALIŞMASI":de?"GLASIERTE KERAMIK / DIGITALE MATERIALSTUDIE":"GLAZED CERAMIC / DIGITAL MATERIAL STUDY"},
+{key:"telkari",name:"Telkari",object:tr?"Gümüş teller":de?"Silberfäden":"Threads of silver",material:tr?"METAL İŞÇİLİĞİ / DİJİTAL MALZEME ÇALIŞMASI":de?"METALL / DIGITALE MATERIALSTUDIE":"METAL / DIGITAL MATERIAL STUDY"},
+{key:"ebru",name:"Ebru",object:tr?"Sıvı hafıza":de?"Flüssige Erinnerung":"Liquid memory",material:tr?"SU ÜZERİNDE PİGMENT / DİJİTAL MALZEME ÇALIŞMASI":de?"PIGMENT AUF WASSER / DIGITALE MATERIALSTUDIE":"PIGMENT ON WATER / DIGITAL MATERIAL STUDY"},
+{key:"textile",name:tr?"Dokuma":de?"Gewebe":"Weaving",object:tr?"Dokunmuş zaman":de?"Die gewebte Zeit":"Time, woven",material:tr?"LİF / DİJİTAL MALZEME ÇALIŞMASI":de?"TEXTIL / DIGITALE MATERIALSTUDIE":"FIBRE / DIGITAL MATERIAL STUDY"}
 ];
 const guide={
 en:{
@@ -26,8 +28,17 @@ textile:{desc:"Ein traditionelles Muster belegt weder Herstellungsort noch Produ
 purposes:{gift:"Für Geschenke Lieferfrist, sichere Verpackung und Rückgabe vereinbaren.",interior:"Für die Einrichtung Gewicht, Maße, Montage und Pflege klären.",collector:"Für eine Sammlung sind Provenienz, Edition und Urheberschaft entscheidend.",trade:"Im Großhandel MOQ, Herstellungsdauer, Konformität und schriftliche Konditionen klären."},
 dest:{de:"Für Deutschland Gesamtpreis, Transporthaftung, Einfuhr und Verbraucherrecht prüfen.",eu:"Für EU-Lieferungen Verkäuferland, Steuern, Produktrecht und Lieferpflichten prüfen.",world:"Bei Lieferungen außerhalb der EU Zoll, Einfuhrregeln, Versicherung und Produktvorschriften beachten."},
 intro:"Diese Nachweise benötigen wir",unverified:"Aktuell gibt es auf Anatolian Atlas keinen unabhängig bestätigten Lieferanten und kein nachgewiesen kaufbares Objekt. Dies ist eine Prüfliste, keine Händlerbewertung.",local:"Alle Eingaben bleiben im Browser. Erst das getrennte Anfrageformular kann Daten versenden.",self:"Deine Angaben; nicht unabhängig geprüft",selfProgress:"Von dir markierte Angaben",fallback:"Interaktives 3D ist in diesem Browser nicht verfügbar. Materialarchiv und Suchhilfe funktionieren weiterhin."
+ ,
+tr:{
+iznik:{desc:"Geleneksel bir motif tek başına İznik kökenini kanıtlamaz. Belirli seramik parçayı kimin ürettiği ve hangi amaçla kullanıldığı ayrıca doğrulanmalıdır.",checks:["Atölyenin adını ve gerçek üretim yerini öğrenin.","Tam olarak sunulan eserin fotoğraflarını, ölçülerini ve sır bilgilerini isteyin.","Gıda ile temas edecekse uygunluk belgelerini talep edin."]},
+telkari:{desc:"İnce gümüş işçiliği, tek başına eserin gerçek Telkari tekniğiyle üretildiğini veya gümüş ayarını kanıtlamaz.",checks:["Metal bileşimini ve varsa damga/ayar bilgisini kontrol edin.","Belirli eserin fotoğraflarını ve atölye bilgisini isteyin.","Bakım, cilt teması ve gönderim koşullarını öğrenin."]},
+ebru:{desc:"Ebru için sunulan çalışmanın özgün eser mi, baskı mı yoksa atölye deneyimi mi olduğunu netleştirin.",checks:["Sanatçıyı ve eserin özgün ya da çoğaltım olduğunu doğrulayın.","Kâğıt, pigment, ölçü ve çerçeve bilgilerini isteyin.","Güvenli paketleme ve taşıma koşullarını kararlaştırın."]},
+textile:{desc:"Geleneksel bir dokuma deseni, tekstilin nerede ve nasıl üretildiğini tek başına kanıtlamaz.",checks:["Lif türü, ölçü, boya ve temizlik talimatlarını öğrenin.","El dokuması, tezgâh üretimi veya seri üretim ayrımını doğrulayın.","Satıcıyı, atölyeyi ve iade/bakım sorumluluklarını belirleyin."]},
+purposes:{gift:"Hediye için yazılı teslimat süresi, uygun paketleme ve açık iade koşulları isteyin.",interior:"Mekân kullanımı için ağırlık, ölçü, montaj ve uzun süreli bakım koşullarını kontrol edin.",collector:"Koleksiyon için köken belgeleri, özgünlük/edisyon durumu ve sanatçı atfı önemlidir.",trade:"Toptan alımda asgari sipariş miktarı, üretim süresi, uygunluk ve yazılı ticari koşulları isteyin."},
+dest:{de:"Almanya teslimatında toplam maliyeti, taşıma sorumluluğunu ve geçerli ithalat/tüketici kurallarını kontrol edin.",eu:"AB içi teslimatta satıcının ülkesini, vergileri, ürün gerekliliklerini ve teslimat yükümlülüklerini doğrulayın.",world:"AB dışı teslimatta gümrük kısıtlamalarını, vergileri, sigortayı ve yerel ürün kurallarını kontrol edin."},
+intro:"Gerekli olduğunu düşündüğümüz kanıtlar",unverified:"Anatolian Atlas üzerinde bağımsız olarak doğrulanmış bir tedarikçi veya satın alınabilir ürün bulunmuyor. Bu liste satıcı değerlendirmesi değil, sorulması gereken sorulardır.",local:"Seçimleriniz tarayıcınızda kalır. Ayrı talep formunu özellikle göndermediğiniz sürece hiçbir bilgi iletilmez.",self:"Kendi notlarınız; bağımsız olarak doğrulanmamıştır",selfProgress:"İşaretlediğiniz kanıtlar",fallback:"Bu tarayıcıda etkileşimli 3D kullanılamıyor. Malzeme arşivi ve araştırma rehberi çalışmaya devam ediyor."
 }};
-const t=guide[de?"de":"en"];
+const t=guide[language];
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
