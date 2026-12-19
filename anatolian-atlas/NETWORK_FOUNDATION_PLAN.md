@@ -43,21 +43,30 @@ Do not create duplicate maker, product, seller, membership, or order systems.
 - No producer applications, accounts, cooperative membership, seller approval, product listings, orders, checkout or personal-data collection.
 - The founder is the project owner. The public site does not claim that a particular company, registered association or German cooperative exists.
 
-### Stage 2 — editorial and source quality
+### Stage 2 — editorial quality, founder support and collaboration (information only)
 - Keep the craft descriptions clear and traceable to reliable sources.
 - Distinguish a UNESCO inscription from the proof of an individual maker, workshop, object's origin or product.
 - Label research regions as research targets, never as confirmed suppliers.
 - Record when source links were reviewed and correct outdated descriptions rather than silently presenting them as current.
+- Explain the project as an independent founder-led cultural and digital research venture — not as a charity, registered cooperative or investment offer.
+- Show two intended, separately recorded support purposes: the founder's work/time and Atlas project costs.
+- Provide transparent rules: voluntary support, no shares, voting rights, repayment, profit share, financial return or charitable tax receipt; no fabricated impact or revenue claims.
+- Offer collaboration as a future path for documented sources, licensed images, translation, research and clearly scoped joint work.
+- The support page is informational only. No payment links, data-collection forms or new intake paths are active.
 
-### Stage 3 — optional producer or commercial functions (not part of this release)
+### Stage 3 — payment activation (not part of this release)
+Only activate payments after documenting the legal operating form, tax classification, accounting treatment, benefit-reporting requirements and the separation of founder support from Atlas project expenses. The actual payment agreement and any reward or service must be clear before money is accepted. Do not describe payments as tax-deductible donations or investments. Keep all payment links disabled until the owner has reviewed and approved the setup.
+
+### Stage 4 — optional producer or marketplace functions (not part of this release)
 Only consider this stage if the owner later chooses to develop it. Before collecting personal data, determine the legal operating form and responsible controller, publish the Atlas-specific privacy notice and retention/deletion process, and verify security and contact details. Supplier verification, product evidence, shipping, returns, seller authority and payment-provider checks are separate prerequisites. Keep all routes closed until those gates are met.
 
 ## Immediate next work
 
-1. Finish the simple public homepage, craft index and status page on this branch.
+1. Finish the homepage, craft index, project-status page and informational founder-support page on this branch.
 2. Verify all internal links, multilingual labels, counts and official source links.
-3. Keep intake, accounts, cooperative applications, seller approvals and payments closed.
-4. Review the branch and deployment checks before any public release; do not merge or publish without explicit release approval.
+3. Keep intake, accounts, cooperative applications, seller approvals and payment links closed.
+4. Clarify payment classification and benefits reporting before any money is accepted.
+5. Review the branch and deployment checks before any public release; do not merge or publish without explicit release approval.
 
 ## Release rule
 
