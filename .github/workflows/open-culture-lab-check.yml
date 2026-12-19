@@ -8,6 +8,7 @@ on:
       - "anatolian-atlas/open-lab-en.html"
       - "anatolian-atlas/open-lab-de.html"
       - "anatolian-atlas/open-lab.js"
+      - "anatolian-atlas/open-lab-assistant.js"
       - "anatolian-atlas/OPEN_CULTURE_LAB.md"
       - ".github/workflows/open-culture-lab-check.yml"
   workflow_dispatch:
@@ -26,7 +27,9 @@ jobs:
         with:
           node-version: 22
       - name: Validate JavaScript syntax
-        run: node --check anatolian-atlas/open-lab.js
+        run: |
+          node --check anatolian-atlas/open-lab.js
+          node --check anatolian-atlas/open-lab-assistant.js
       - name: Validate public integrations and licence guardrails
         run: |
           python - <<'PY'
@@ -36,11 +39,18 @@ jobs:
           en_html = Path("anatolian-atlas/open-lab-en.html").read_text(encoding="utf-8")
           de_html = Path("anatolian-atlas/open-lab-de.html").read_text(encoding="utf-8")
           js = Path("anatolian-atlas/open-lab.js").read_text(encoding="utf-8")
+          assistant = Path("anatolian-atlas/open-lab-assistant.js").read_text(encoding="utf-8")
           required = {
               "Turkish static page": '<html lang="tr">' in html,
               "English static page": '<html lang="en">' in en_html and "Open Culture Lab" in en_html,
               "German static page": '<html lang="de">' in de_html and "Offenes Kulturlabor" in de_html,
-              "browser-loaded script in all languages": all("./open-lab.js" in page for page in (html, en_html, de_html)),
+              "browser-loaded scripts in all languages": all("./open-lab.js" in page and "./open-lab-assistant.js" in page for page in (html, en_html, de_html)),
+              "research assistant panel in all languages": all("assistant-load" in page and "assistant-form" in page for page in (html, en_html, de_html)),
+              "Qwen3 model ID": "onnx-community/Qwen3-0.6B-DQ-ONNX" in assistant,
+              "pinned Transformers.js CDN": "@huggingface/transformers@3.8.1" in assistant,
+              "WebGPU and q4f16": 'device:"webgpu"' in assistant and 'dtype:"q4f16"' in assistant,
+              "model is user opt-in": 'loadButton.addEventListener("click",loadModel)' in assistant,
+              "open-record context bridge": "AtlasOpenCultureContext" in assistant and "AtlasOpenCultureContext" in js,
               "free classic AI image endpoint": "https://image.pollinations.ai/prompt/" in js,
               "Wikimedia Commons API": "https://commons.wikimedia.org/w/api.php" in js,
               "Wikidata API": "https://www.wikidata.org/w/api.php" in js,
