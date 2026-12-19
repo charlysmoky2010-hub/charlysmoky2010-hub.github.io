@@ -70,6 +70,10 @@ The JavaScript sales gate continues to fall back to the free worksheet; do not a
 
 On 2026-12-19, the public Ko-fi profile and shop URLs were fetched read-only. The profile text was returned, but the shop extraction did not provide a verifiable product card, product URL, price, delivered file, or order evidence. This is **not proof that no listing exists**; the listing and fulfilment state remain unverified. Do not describe INK & WATER as available for sale until the exact listing and delivery have been checked.
 
+## Storefront copy prepared
+
+- Multilingual EN/DE/TR Ko-fi listing copy is prepared in [KO_FI_LISTING_DRAFT.md](KO_FI_LISTING_DRAFT.md). It is a draft only; no Ko-fi product has been created or updated.
+
 ## 3. Release checklist
 
 - [ ] Confirm the creator and commercial rights for every Ebru image proposed for use.
