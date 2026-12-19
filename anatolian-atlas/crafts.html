@@ -110,10 +110,10 @@ body{background:var(--paper)}
       <h1 class="catalog-title" id="page-title">Material cultures<br><em>of Anatolia.</em></h1>
       <p class="catalog-lead" id="page-lead">Explore 14 individual craft records grouped into 11 broader families, through their materials, techniques, regional references and evidence requirements. This is a research index — not a product catalogue.</p>
       <div class="catalog-stats">
-        <div class="catalog-stat"><b>14</b><span>Individual craft records</span></div>
-        <div class="catalog-stat"><b>11</b><span>Broader craft families</span></div>
-        <div class="catalog-stat"><b>12</b><span>Official UNESCO references</span></div>
-        <div class="catalog-stat"><b>4</b><span>Existing place references</span></div>
+        <div class="catalog-stat"><b>14</b><span id="stat-crafts">Craft records</span></div>
+        <div class="catalog-stat"><b>11</b><span id="stat-families">Broader craft families</span></div>
+        <div class="catalog-stat"><b>12</b><span id="stat-unesco">Official UNESCO references</span></div>
+        <div class="catalog-stat"><b>4</b><span id="stat-places">Existing place references</span></div>
       </div>
     </div>
   </section>
@@ -153,7 +153,7 @@ const UI = {
   en:{
     eyebrow:"ANATOLIAN ATLAS / CRAFT INDEX · FIELD GUIDE 01",
     title:"Material cultures<br><em>of Anatolia.</em>",
-    lead:"Explore 14 interconnected craft families through their materials, techniques, places and evidence requirements. This is a living research index — not an unverified product catalogue.",
+    lead:"Explore 14 individual craft records grouped into 11 broader families, through their materials, techniques, regional references and evidence requirements. This is a research index — not a product catalogue.",
     searchLabel:"Search crafts, materials, techniques or places",searchPlaceholder:"e.g. Telkari, copper, Avanos...",
     familyLabel:"Craft family",allFamilies:"All families",coverageLabel:"Atlas data coverage",allStatuses:"All statuses",
     clear:"Clear filters",resultOne:"craft entry",resultMany:"craft entries",of:"of",snapshot:"Database snapshot: 15 December 2026 · not a live availability feed",
@@ -208,17 +208,16 @@ function renderLabels(){
   $("eyebrow").textContent=t.eyebrow;
   $("page-title").innerHTML=t.title;
   setText("page-lead",t.lead);
-  setText("stat-crafts",lang==="en"?"Craft families":lang==="de"?"Handwerksfamilien":"Zanaat ailesi");
-  setText("stat-techniques",lang==="en"?"Technique records in database":lang==="de"?"Technikdatensätze in der Datenbank":"Veri tabanındaki teknik kayıtları");
-  setText("stat-materials",lang==="en"?"Material records in database":lang==="de"?"Materialdatensätze in der Datenbank":"Veri tabanındaki malzeme kayıtları");
-  setText("stat-places",lang==="en"?"Place records in database":lang==="de"?"Ortsdatensätze in der Datenbank":"Veri tabanındaki yer kayıtları");
+  setText("stat-crafts",lang==="en"?"Craft records":lang==="de"?"Handwerkseinträge":"Zanaat kaydı");
+  setText("stat-families",lang==="en"?"Broader craft families":lang==="de"?"Übergeordnete Handwerksfamilien":"Ana zanaat ailesi");
+  setText("stat-unesco",lang==="en"?"Official UNESCO references":lang==="de"?"Offizielle UNESCO-Referenzen":"Resmî UNESCO referansı");
+  setText("stat-places",lang==="en"?"Existing place references":lang==="de"?"Erfasste Ortsbezüge":"Mevcut yer kayıtları");
   setText("search-label",t.searchLabel);$("search").placeholder=t.searchPlaceholder;
   setText("family-label",t.familyLabel);setText("coverage-label",t.coverageLabel);
   $("clear-filters").textContent=t.clear;
   setText("snapshot-note",t.snapshot);
   $("empty-state").textContent=t.noResults;
   $("truth-note").innerHTML="<strong>"+esc(t.truth.split(". ")[0])+".</strong> "+esc(t.truth.split(". ").slice(1).join(". "));
-  $("discovery-link").textContent=t.discovery;$("trade-link").textContent=t.trade;$("coop-link").textContent=t.coop;
   setText("footer-note",t.footer);
 }
 function renderFilters(){
