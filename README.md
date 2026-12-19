@@ -30,6 +30,8 @@ Anatolian Atlas is the cultural publication and research platform. It is connect
 - [Ecosystem architecture](anatolian-atlas/ECOSYSTEM_ARCHITECTURE.md) — connected roles, public storytelling, workshops, exhibitions, commissions and earned-income pathways.
 - [Commercial portfolio blueprint](anatolian-atlas/COMMERCIAL_PORTFOLIO_BLUEPRINT.md) — five distinct income lines across original art, workshops, cultural editorial services, exhibitions and digital editions.
 - [Ebru Kafe host programme brief](anatolian-atlas/EBRU_KAFE_HOST_BRIEF.md) — TR/DE/EN draft for cultural institutions; no outreach or booking has been made.
+- [Ebru Kafe first host pipeline](anatolian-atlas/EBRU_KAFE_FIRST_HOST_PIPELINE.md) — researched institutional contacts, fit assessment and a German first-contact draft.
+- [Ebruli selected works portfolio](anatolian-atlas/ebruli-artist-portfolio.html) — six archive photographs with a working artist statement and unverified metadata clearly marked.
 
 The Atlas cultural index remains free. The projects are being connected as a cultural and creative livelihood ecosystem, not reduced to a single digital product.
 
