@@ -1,27 +1,31 @@
-# Anatolian Atlas — living Anatolian craft discovery
+# Anatolian Atlas — independent cultural research index
 
-**Anatolian Atlas** is a multilingual cultural discovery and prospective maker–buyer network for traditional crafts originating in Türkiye. We document the difference between cultural interest, verified origin, approved makers, and actual availability. The project does not hold product inventory.
+Anatolian Atlas is a founder-led digital cultural project documenting craft traditions, materials, techniques and regional knowledge across Anatolia. The first version is deliberately simple: one homepage, one craft index and one project-status page.
 
-## Explore or register interest
+## Explore the Atlas
 
-- [Anatolian Atlas — English: Turkish craft discovery](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
-- [Anatolian Atlas — Deutsch: Anatolisches Handwerk](https://charlysmoky2010-hub.github.io/anatolian-atlas/de.html)
-- [Atlas application status — English (intake paused)](https://charlysmoky2010-hub.github.io/anatolian-atlas/intake-status.html?lang=en)
-- [Atlas-Bewerbungsstatus — Deutsch (Aufnahme pausiert)](https://charlysmoky2010-hub.github.io/anatolian-atlas/intake-status.html?lang=de)
+- [Anatolian Atlas — Turkish / English / German homepage](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
+- [Craft index — Turkish](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=tr)
+- [Craft index — Deutsch](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=de)
+- [Craft index — English](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=en)
+- [Project status — Turkish](https://charlysmoky2010-hub.github.io/anatolian-atlas/intake-status.html?lang=tr)
 
-### Craft fields
+## What is in this first version
 
-- **Ebru marbling:** pigment on prepared water, original image-making, and artist provenance
-- **İznik ceramics:** research into tile-making techniques, workshops, materials and origins
-- **Telkari filigree:** evidence-based interest in metalwork, workmanship and material authenticity
-- **Anatolian textiles:** textiles and production practices with clear care, fulfillment and attribution requirements
+- 14 individual craft records grouped into 11 broader craft families.
+- 12 links to relevant UNESCO intangible-cultural-heritage records, where applicable.
+- Four existing regional references in the Atlas data; research-only locations are labelled separately.
+- Turkish, German and English content.
 
-### Current public status — 15 October 2026
+UNESCO inscriptions apply to the specific heritage element named by UNESCO. They do not certify every workshop, maker, object, product or seller. A regional reference is not proof of origin or a supplier endorsement.
 
-This is an early-stage research and enquiry initiative. No Atlas craft producer is currently verified and publicly approved for sale, and no Atlas products are presented here as available for immediate checkout. Submitting interest does not create a purchase, vendor approval, or contract. Product listings and payment will require separate checks.
+## What this version does not do
 
-Operated as part of the CERBERRUS144 digital research initiative. [Public home](https://charlysmoky2010-hub.github.io/) · [Legal / Impressum](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/phi-nexus-public?page=imprint&locale=de) · [Privacy / Datenschutz](https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/phi-nexus-public?page=privacy&locale=de)
+There is no public producer application, membership system, cooperative registration, product checkout, order processing or seller approval. This is a cultural research index, not a marketplace. Unverified products are not offered for sale and no personal data is collected through the Atlas status page.
 
+## Ownership and current status
+
+The founder has identified themself as the project owner. The legal operating form, public contact details and Atlas-specific privacy documentation must still be finalized before any personal-data intake or commercial activity is enabled. Applications and sales functions remain closed.
 
 ### MicroVault — free CSV quality checker (global)
 
