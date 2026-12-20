@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1119">
+<meta name="robots" content="index,follow">
+<title>UNESCO Heritage Register | Anatolian Atlas</title>
+<meta name="description" content="A multilingual, source-led register of UNESCO intangible cultural heritage elements relevant to Anatolian crafts, with country scope and evidence limitations.">
+<link rel="canonical" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/heritage-register.html">
+<link rel="stylesheet" href="./atlas-future.css">
+<style>
+.reg-hero{background:#0b1119;color:#f4f1e9;padding:68px 0 52px}
+.reg-kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#d4b68e;font-weight:800}
+.reg-hero h1{font:400 clamp(42px,6.4vw,82px)/.98 Georgia,serif;letter-spacing:-.05em;margin:19px 0}
+.reg-hero h1 em{color:#d7b78d;font-weight:400}
+.reg-hero p{max-width:780px;color:#d7dfdc;font:400 18px/1.65 Georgia,serif}
+.reg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d9d4c733;border:1px solid #d9d4c733;margin-top:35px;max-width:820px}
+.reg-stat{background:#0d1720;padding:16px 19px}
+.reg-stat b{display:block;color:#ecd6b6;font:400 30px Georgia,serif}
+.reg-stat span{display:block;margin-top:6px;color:#aab4b1;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.reg-controls{padding:28px 0;background:#f3efe6;border-bottom:1px solid #c8c0b3}
+.reg-control-grid{display:grid;grid-template-columns:1.6fr 1fr auto;gap:12px;align-items:end}
+.reg-label{display:block;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#68706a;margin:0 0 7px}
+.reg-field{width:100%;min-height:46px;padding:0 12px;border:1px solid #b6b0a5;border-radius:0;background:#fffdf8;color:#18242a}
+.reg-clear{min-height:46px;padding:0 16px;border:1px solid #697b7d;background:transparent;color:#223239;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.reg-body{padding:38px 0 90px;background:#f3efe6}
+.reg-meta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;font-size:12px;color:#63706a}
+.reg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.reg-card{background:#fbf8f0;border:1px solid #c8c0b3;padding:22px;display:flex;flex-direction:column;min-width:0}
+.reg-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.reg-id{font:italic 13px Georgia,serif;color:#97724f}
+.reg-kind{padding:5px 8px;border:1px solid #aeb3a8;font-size:9px;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:#52675f}
+.reg-kind.urgent{border-color:#b77c60;color:#8f4e36}
+.reg-card h2{font:400 clamp(22px,2.4vw,29px)/1.12 Georgia,serif;color:#19262c;margin:0 0 12px}
+.reg-year{font-size:10px;letter-spacing:.12em;color:#896d4e;text-transform:uppercase;font-weight:800;margin-bottom:12px}
+.reg-summary{font-size:13px;line-height:1.72;color:#56625d;margin:0 0 14px}
+.reg-subtitle{display:block;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#92704e;margin:13px 0 7px}
+.reg-countries{display:flex;gap:6px;flex-wrap:wrap}
+.reg-country{padding:5px 8px;background:#e8e2d6;border:1px solid #d1c8b7;color:#48534f;font-size:10px}
+.reg-scope{padding:12px 13px;background:#ece7dc;border-left:3px solid #a98257;font-size:11px;line-height:1.65;color:#57615d}
+.reg-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+.reg-card a{font-size:11px;color:#285d73;text-underline-offset:3px}
+.reg-code{font-size:10px;color:#8b8b7f}
+.reg-empty{border:1px dashed #9a9a8f;padding:42px;text-align:center;color:#5d6762;background:#fbf8f0}
+.reg-disclaimer{margin-top:24px;padding:19px 21px;border:1px solid #c9c1b4;background:#e6e1d6;color:#4f5c57;font-size:12px;line-height:1.8}
+.reg-footer{padding:22px 0;background:#0b1119;color:#aab4b1;font-size:11px;line-height:1.7}
+.reg-footer a{color:#dfc39d}
+.reg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.reg-top .wordmark{color:#fff}
+.reg-langs{display:flex;gap:5px}
+.reg-langs button{border:1px solid #667276;background:transparent;color:#c7c9c1;padding:7px 9px;font-size:9px;letter-spacing:.1em}
+.reg-langs button[aria-pressed=true]{background:#e3d3b8;color:#18232a;border-color:#e3d3b8}
+@media(max-width:760px){.reg-grid{grid-template-columns:1fr}.reg-control-grid{grid-template-columns:1fr}.reg-stats{grid-template-columns:1fr 1fr 1fr}.reg-hero{padding:50px 0 38px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap reg-top">
+<a class="wordmark" href="./"><span class="mark">A·</span> ANATOLIAN ATLAS</a>
+<nav class="menu"><a href="./crafts.html?lang=tr" id="back-crafts">Zanaat kataloğu</a><a href="./open-lab.html" id="back-lab">Açık Kültür Laboratuvarı</a></nav>
+<div class="reg-langs" aria-label="Language">
+<button type="button" data-lang="tr" aria-pressed="true">TR</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+<button type="button" data-lang="de" aria-pressed="false">DE</button>
+</div></div></header>
+<main>
+<section class="reg-hero"><div class="wrap">
+<div class="reg-kicker" id="eyebrow">ANATOLIAN ATLAS / KÜLTÜREL MİRAS KAYIT SİCİLİ</div>
+<h1 id="page-title">Gelenekler,<br><em>kanıtlarıyla.</em></h1>
+<p id="page-lead">UNESCO Somut Olmayan Kültürel Miras kayıtlarının kaynak temelli, çok dilli indeksi. Coğrafyayı, kayıt kapsamını ve sınırlarını birbirinden ayırır.</p>
+<div class="reg-stats">
+<div class="reg-stat"><b>12</b><span id="stat-records">UNESCO kaydı</span></div>
+<div class="reg-stat"><b>11</b><span id="stat-list">Temsilî Liste</span></div>
+<div class="reg-stat"><b>1</b><span id="stat-urgent">Acil koruma listesi</span></div>
+</div>
+</div></section>
+<section class="reg-controls"><div class="wrap">
+<div class="reg-control-grid">
+<label><span class="reg-label" id="search-label">Gelenek, zanaat veya ülke ara</span><input id="search" class="reg-field" type="search" autocomplete="off" placeholder="Ebru, Ahlat, Türkiye…"></label>
+<label><span class="reg-label" id="kind-label">UNESCO liste türü</span><select id="kind-filter" class="reg-field"><option value="">Tümü</option><option value="representative">Temsilî Liste</option><option value="urgent">Acil Koruma Gerektiren Liste</option></select></label>
+<button id="clear" class="reg-clear" type="button">Temizle</button>
+</div></div></section>
+<section class="reg-body"><div class="wrap">
+<div class="reg-meta"><strong id="count" aria-live="polite">Kayıtlar yükleniyor…</strong><span id="audit-date">Kaynak denetimi: 20 Aralık 2026</span></div>
+<div id="grid" class="reg-grid"></div>
+<div id="empty" class="reg-empty" hidden>Aramayla eşleşen kayıt bulunamadı.</div>
+<div id="disclaimer" class="reg-disclaimer"></div>
+</div></section>
+</main>
+<footer class="reg-footer"><div class="wrap">
+<a href="./" class="wordmark"><span class="mark">A·</span> ANATOLIAN ATLAS</a>
+<p id="footer-note">Kaynak: UNESCO Somut Olmayan Kültürel Miras. Her kaydın özgün UNESCO sayfasını açıp kapsamını inceleyin.</p>
+<a href="./crafts.html?lang=tr" id="footer-crafts">14 zanaat ailesine dön ↗</a>
+</div></footer>
+<script>
+"use strict";
+const UI={
+ tr:{
+  eyebrow:"ANATOLIAN ATLAS / KÜLTÜREL MİRAS KAYIT SİCİLİ",title:"Gelenekler,<br><em>kanıtlarıyla.</em>",
+  lead:"UNESCO Somut Olmayan Kültürel Miras kayıtlarının kaynak temelli, çok dilli indeksi. Coğrafyayı, kayıt kapsamını ve sınırlarını birbirinden ayırır.",
+  records:"UNESCO kaydı",list:"Temsilî Liste",urgent:"Acil koruma listesi",
+  search:"Gelenek, zanaat veya ülke ara",placeholder:"Ebru, Ahlat, Türkiye…",kind:"UNESCO liste türü",all:"Tümü",representative:"Temsilî Liste",urgentKind:"Acil Koruma Gerektiren Liste",clear:"Temizle",
+  count:"kayıt gösteriliyor",country:"UNESCO kaydında belirtilen ülkeler",summary:"Geleneğin özeti",scope:"Kapsam ve sınırlar",open:"Özgün UNESCO kaydını aç ↗",empty:"Aramayla eşleşen kayıt bulunamadı.",
+  audit:"Kaynak denetimi: 20 Aralık 2026",disclaimer:"Bu sicil UNESCO'nun resmî açıklamalarını özetler. UNESCO kaydı bir kültürel unsuru ve onun korunmasını tanır; tek tek ustaları, atölyeleri, eserleri, ürün menşeini, özgünlüğü veya satış yetkisini doğrulamaz. Ortak ülke kayıtları yalnızca Türkiye'ye mal edilmemelidir. Ürün veya usta araştırması için ayrıca birincil kanıt gerekir.",
+  footer:"Kaynak: UNESCO Somut Olmayan Kültürel Miras. Her kaydın özgün UNESCO sayfasını açıp kapsamını inceleyin.",
+  backCrafts:"Zanaat kataloğu",backLab:"Açık Kültür Laboratuvarı",footerCrafts:"14 zanaat ailesine dön ↗",representativeBadge:"Temsilî Liste",urgentBadge:"Acil koruma listesi",year:"KAYIT YILI"
+ },
+ en:{
+  eyebrow:"ANATOLIAN ATLAS / INTANGIBLE HERITAGE REGISTER",title:"Traditions,<br><em>with evidence.</em>",
+  lead:"A multilingual, source-led index of UNESCO Intangible Cultural Heritage entries. It separates geography, the scope of each inscription and what it does not prove.",
+  records:"UNESCO records",list:"Representative List",urgent:"Urgent Safeguarding List",
+  search:"Search a tradition, craft or country",placeholder:"Ebru, Ahlat, Türkiye…",kind:"UNESCO list type",all:"All",representative:"Representative List",urgentKind:"List in Need of Urgent Safeguarding",clear:"Clear",
+  count:"records shown",country:"Countries named in the UNESCO entry",summary:"Tradition summary",scope:"Scope and limitations",open:"Open the original UNESCO entry ↗",empty:"No records match this search.",
+  audit:"Source audit: 20 December 2026",disclaimer:"This register summarises UNESCO's official descriptions. A UNESCO inscription recognises a cultural element and its safeguarding; it does not verify individual makers, workshops, objects, product provenance, authenticity or permission to sell. Multinational entries should not be attributed to Türkiye alone. Research into a specific product or maker requires separate primary evidence.",
+  footer:"Source: UNESCO Intangible Cultural Heritage. Open each original UNESCO entry to review its scope.",
+  backCrafts:"Craft catalogue",backLab:"Open Culture Lab",footerCrafts:"Return to the 14 craft families ↗",representativeBadge:"Representative List",urgentBadge:"Urgent safeguarding",year:"YEAR INSCRIBED"
+ },
+ de:{
+  eyebrow:"ANATOLIAN ATLAS / REGISTER DES IMMATERIELLEN KULTURERBES",title:"Traditionen,<br><em>mit Belegen.</em>",
+  lead:"Ein mehrsprachiges, quellenbasiertes Verzeichnis der UNESCO-Einträge zum immateriellen Kulturerbe. Es trennt Geografie, Eintragungsumfang und Aussagegrenzen.",
+  records:"UNESCO-Einträge",list:"Repräsentative Liste",urgent:"Liste des dringenden Erhaltungsbedarfs",
+  search:"Tradition, Handwerk oder Land suchen",placeholder:"Ebru, Ahlat, Türkiye…",kind:"UNESCO-Listentyp",all:"Alle",representative:"Repräsentative Liste",urgentKind:"Liste des dringenden Erhaltungsbedarfs",clear:"Zurücksetzen",
+  count:"Einträge angezeigt",country:"Im UNESCO-Eintrag genannte Länder",summary:"Zusammenfassung der Tradition",scope:"Umfang und Grenzen",open:"Originalen UNESCO-Eintrag öffnen ↗",empty:"Keine passenden Einträge gefunden.",
+  audit:"Quellenprüfung: 20. Dezember 2026",disclaimer:"Dieses Register fasst die offiziellen UNESCO-Beschreibungen zusammen. Eine UNESCO-Eintragung würdigt ein Kulturelement und dessen Erhaltung; sie überprüft weder einzelne Hersteller noch Werkstätten, Objekte, Produktherkunft, Echtheit oder Verkaufsberechtigungen. Multinationale Einträge dürfen nicht allein Türkiye zugeschrieben werden. Für die Recherche zu einem konkreten Produkt oder Hersteller sind gesonderte Primärbelege erforderlich.",
+  footer:"Quelle: UNESCO Immaterielles Kulturerbe. Bitte jeden Originaleintrag öffnen und seinen Umfang prüfen.",
+  backCrafts:"Handwerkskatalog",backLab:"Offenes Kulturlabor",footerCrafts:"Zurück zu den 14 Handwerksfamilien ↗",representativeBadge:"Repräsentative Liste",urgentBadge:"Dringender Erhaltungsbedarf",year:"EINTRAGUNGSJAHR"
+ }
+};
+let data=null;
+let lang=(new URLSearchParams(location.search).get("lang")||"tr").toLowerCase();
+if(!["tr","en","de"].includes(lang))lang="tr";
+const $=id=>document.getElementById(id);
+function text(id,value){$(id).textContent=value}
+function langName(value){return value[lang]||value.en||""}
+function setLanguage(next){
+ lang=next;document.documentElement.lang=lang;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+ const url=new URL(location.href);url.searchParams.set("lang",lang);history.replaceState({},"",url);
+ renderLabels();renderCards();
+}
+function renderLabels(){
+ const t=UI[lang];
+ text("eyebrow",t.eyebrow);$("page-title").innerHTML=t.title;text("page-lead",t.lead);
+ text("stat-records",t.records);text("stat-list",t.list);text("stat-urgent",t.urgent);
+ text("search-label",t.search);$("search").placeholder=t.placeholder;
+ text("kind-label",t.kind);
+ const select=$("kind-filter");const value=select.value;
+ select.innerHTML="";
+ [["",t.all],["representative",t.representative],["urgent",t.urgentKind]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;select.append(o)});
+ select.value=value;
+ $("clear").textContent=t.clear;text("audit-date",t.audit);text("disclaimer",t.disclaimer);
+ text("footer-note",t.footer);text("back-crafts",t.backCrafts);text("back-lab",t.backLab);text("footer-crafts",t.footerCrafts);text("empty",t.empty);
+}
+function make(tag,cls,value){
+ const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node;
+}
+function renderCards(){
+ if(!data)return;
+ const t=UI[lang],q=$("search").value.trim().toLocaleLowerCase(lang==="tr"?"tr":lang),kind=$("kind-filter").value;
+ const rows=data.records.filter(r=>{
+  if(kind&&r.kind!==kind)return false;
+  const search=[r.id,r.year,langName(r.title),langName(r.summary),langName(r.scope),...r.countries.map(langName)].join(" ").toLocaleLowerCase(lang==="tr"?"tr":lang);
+  return !q||search.includes(q);
+ });
+ const grid=$("grid");grid.replaceChildren();
+ rows.forEach(r=>{
+  const card=make("article","reg-card");
+  const top=make("div","reg-card-top");
+  top.append(make("span","reg-id",r.id));
+  top.append(make("span","reg-kind"+(r.kind==="urgent"?" urgent":""),r.kind==="urgent"?t.urgentBadge:t.representativeBadge));
+  card.append(top);
+  card.append(make("h2","",langName(r.title)));
+  card.append(make("div","reg-year",t.year+" · "+r.year));
+  card.append(make("span","reg-subtitle",t.summary));
+  card.append(make("p","reg-summary",langName(r.summary)));
+  card.append(make("span","reg-subtitle",t.country));
+  const countries=make("div","reg-countries");
+  r.countries.forEach(c=>countries.append(make("span","reg-country",langName(c))));
+  card.append(countries);
+  card.append(make("span","reg-subtitle",t.scope));
+  card.append(make("div","reg-scope",langName(r.scope)));
+  const foot=make("div","reg-card-foot");
+  const a=make("a","",t.open);a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";foot.append(a);
+  foot.append(make("span","reg-code",r.craftIds.join(" · ")));
+  card.append(foot);grid.append(card);
+ });
+ $("empty").hidden=rows.length!==0;
+ text("count",rows.length+" / "+data.records.length+" "+t.count);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
+$("search").addEventListener("input",renderCards);$("kind-filter").addEventListener("change",renderCards);
+$("clear").addEventListener("click",()=>{$("search").value="";$("kind-filter").value="";renderCards()});
+renderLabels();
+fetch("./heritage-register-data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("UNESCO register data unavailable");return r.json()}).then(json=>{
+ data=json;renderLabels();renderCards();
+}).catch(()=>{text("count","UNESCO register data could not be loaded.");$("empty").hidden=false});
+</script>
+</body></html>
