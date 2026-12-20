@@ -27,7 +27,7 @@ function proposal(){
   historical_context:{tr:"",en:"",de:""},claims:[claim],fieldwork_questions:[],
   labour_and_economy:{status:"not_collected",note:{tr:"",en:"",de:""}},media:[],
   consent:{identifiable_person_or_workshop_included:false,interview_consent:"not_applicable_no_interview",name_publication_consent:"not_applicable_no_person_named",image_or_audio_publication_consent:"not_applicable_no_media_reproduced",scope_and_withdrawal_explained:true,evidence_reference:null},
-  review:{review_status:"pending",independent_field_verification:false,reviewer:null,review_date:null,publication_approved:false,approval_scope:"Draft only",open_questions:[]},
+  review:{review_status:"pending",independent_field_verification:false,reviewer:null,review_date:null,publication_approved:false,approval_scope:"Draft only",open_questions:["Verify each claim and source before publication."]},
   source_register:[source],
   publication_note:{tr:"Not approved",en:"Not approved",de:"Nicht freigegeben"}
  };
