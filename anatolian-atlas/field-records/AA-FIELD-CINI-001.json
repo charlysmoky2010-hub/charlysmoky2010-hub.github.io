@@ -1,0 +1,534 @@
+{
+  "schema": "anatolian-atlas-field-record-v1",
+  "record_id": "AA-FIELD-CINI-001",
+  "version": 1,
+  "record_date": "2026-12-20",
+  "updated_date": "2026-12-20",
+  "status": "public_desk_research_baseline",
+  "record_type": "tradition_level_pre_fieldwork_desk_research",
+  "craft_family_id": "AA-C01",
+  "title": {
+    "tr": "Çini zanaatı — kaynak temelli ön saha dosyası",
+    "en": "Çini-making tradition — source-led pre-fieldwork dossier",
+    "de": "Çini-Handwerk — quellenbasiertes Dossier vor der Feldforschung"
+  },
+  "scope": {
+    "tr": "Türkiye ölçeğinde gelenek düzeyinde masa başı araştırma. Belirli bir il, ilçe, atölye, usta, ürün veya güncel üretim partisi hakkında saha doğrulaması yapılmamıştır.",
+    "en": "Tradition-level desk research at the Türkiye-wide scale. No field verification has been conducted for a specific province, district, workshop, maker, object or current production batch.",
+    "de": "Quellenbasierte Recherche auf Traditionsebene mit landesweitem Bezug zu Türkiye. Für eine bestimmte Provinz, einen Landkreis, eine Werkstatt, eine herstellende Person, ein Objekt oder eine aktuelle Produktionscharge liegt keine Feldverifizierung vor."
+  },
+  "evidence_limits": {
+    "field_visit_completed": false,
+    "practitioner_interview_completed": false,
+    "workshop_verified": false,
+    "maker_verified": false,
+    "specific_object_provenance_verified": false,
+    "current_material_batch_verified": false,
+    "product_stock_or_price_verified": false,
+    "commercial_authorisation_verified": false,
+    "images_reproduced": false,
+    "statement": {
+      "tr": "Bu kayıt, açık kurumsal ve araştırma kaynaklarını özetler. Bir ustanın kişisel pratiğini, belirli bir atölyenin üretimini veya bugün kullanılan tek ve değişmez bir reçeteyi temsil ettiği iddia edilmez.",
+      "en": "This record summarises public institutional and research sources. It does not claim to represent an individual maker's practice, a particular workshop's production or one fixed recipe currently used everywhere.",
+      "de": "Dieser Datensatz fasst öffentlich zugängliche institutionelle und wissenschaftliche Quellen zusammen. Er beansprucht weder, die Praxis einer bestimmten Person oder Werkstatt noch ein einziges, überall gültiges heutiges Rezept wiederzugeben."
+    }
+  },
+  "craft": {
+    "local_practice_name": "Çini",
+    "language_or_variant": "Turkish",
+    "description": {
+      "tr": "Çini; bitkisel, hayvansal ve geometrik motiflerle bezene bilen, geleneksel olarak elle üretilen sırlı seramik yüzey ve nesneleri kapsar. Mimari yapılarda, evlerde ve gündelik ya da dekoratif kullanım nesnelerinde görülebilir.",
+      "en": "Çini refers to traditional handmade glazed ceramic tiles and objects, often decorated with vegetal, animal and geometric motifs. They may appear in architecture, homes and everyday or decorative objects.",
+      "de": "Çini bezeichnet traditionell handgefertigte glasierte Keramikfliesen und -objekte, häufig mit pflanzlichen, tierischen und geometrischen Motiven. Sie finden sich in Architektur, Wohnräumen sowie Gebrauchs- und Dekorationsobjekten."
+    },
+    "unesco_element_id": "01058",
+    "unesco_inscription_year": 2016,
+    "unesco_list": "Representative List of the Intangible Cultural Heritage of Humanity"
+  },
+  "place": {
+    "country": "Türkiye",
+    "province_or_region": null,
+    "district": null,
+    "location_status": "national_scope_only_no_local_site_verified",
+    "place_evidence_refs": [
+      "SRC-UNESCO-CINI-01058",
+      "SRC-KTB-TRADITIONAL-CLAY"
+    ],
+    "note": {
+      "tr": "Kurumsal ve araştırma kaynakları çini geleneğini Türkiye ile ilişkilendirir; Kütahya ve İznik tarihsel/bölgesel bağlamda anılır. Bu dosyada güncel üretim merkezi, aktif atölye veya tedarikçi doğrulanmamıştır.",
+      "en": "Institutional and research sources associate the tradition with Türkiye; Kütahya and İznik are mentioned in historical and regional contexts. This dossier does not verify a current production centre, active workshop or supplier.",
+      "de": "Institutionelle und wissenschaftliche Quellen ordnen die Tradition Türkiye zu; Kütahya und İznik werden in historischen und regionalen Zusammenhängen genannt. Dieses Dossier bestätigt weder ein heutiges Produktionszentrum noch eine aktive Werkstatt oder einen Lieferanten."
+    }
+  },
+  "documented_process_overview": {
+    "tr": [
+      "Kil esaslı gövde, ilgili uygulamaya göre hazırlanır ve biçimlendirilir.",
+      "Kaynaklarda anlatılan sıraltı örneğinde yüzeye astar uygulanır, parça kurutulur ve ilk pişirim yapılır; bu aşamada bisküvi yüzey elde edilir.",
+      "Desen kâğıt üzerinde hazırlanır ve delikli şablon/ajur yoluyla aktarılabilir; kömür tozu desenin yüzeye geçirilmesinde kullanılabilir.",
+      "Desenin dış hatları tahrir adı verilen çizimle, kaynaklarda siyah boya ve fırça kullanılarak elle belirginleştirilir.",
+      "Yüzey, tekniğe ve tasarıma göre farklı renklerle boyanır.",
+      "Seramik yüzey sırla kaplanır.",
+      "Kültür ve Turizm Bakanlığının açıklamasında sıraltı örneğinin ikinci pişirimi 900–940°C aralığında verilir; bu değer her çini türü ve fırın için evrensel ayar olarak yorumlanmamalıdır."
+    ],
+    "en": [
+      "The clay-based body is prepared and shaped for the intended object or tile.",
+      "In the underglaze example described by the sources, a slip or lining is applied, the piece is dried and fired once to create a bisque surface.",
+      "A design is prepared on paper and may be transferred through a perforated tracing pattern; charcoal dust can be used to transfer the outline.",
+      "The outer contours are drawn by hand in a stage known as tahrir; the cited Ministry description specifies black paint and a brush.",
+      "The surface is painted in colours according to the technique and design.",
+      "The ceramic surface is covered with glaze.",
+      "The Ministry description gives 900–940°C for the second firing in its underglaze example; this should not be treated as a universal setting for every çini body or kiln."
+    ],
+    "de": [
+      "Der tonhaltige Scherben wird für das vorgesehene Objekt oder die Fliese vorbereitet und geformt.",
+      "Beim in den Quellen beschriebenen Unterglasur-Beispiel wird Engobe aufgetragen; das Stück trocknet und wird zum ersten Mal gebrannt, sodass ein Schrühkörper entsteht.",
+      "Ein Muster wird auf Papier vorbereitet und kann mithilfe einer perforierten Vorlage übertragen werden; Kohlenstaub kann zum Übertragen der Konturen dienen.",
+      "Die äußeren Konturen werden in einem als Tahrir bezeichneten Schritt von Hand gezeichnet; die zitierte Ministeriumsquelle nennt dafür schwarze Farbe und einen Pinsel.",
+      "Die Oberfläche wird entsprechend Technik und Entwurf farbig bemalt.",
+      "Die Keramikoberfläche wird glasiert.",
+      "Die Ministeriumsbeschreibung nennt für das zweite Brennen im Unterglasur-Beispiel 900–940°C; dies ist keine allgemeingültige Einstellung für jeden Çini-Scherben oder Ofen."
+    ],
+    "caveat": {
+      "tr": "Bu akış, kurumsal kaynaklarda açıklanan sıraltı örneğinin özetidir; bütün çini teknikleri için tek ve değişmez reçete değildir. Hamur bileşimi, astar, pigment, sır, fırın eğrisi, sıcaklık ve desen aktarımı uygulayıcıya, ürüne ve kullanılan tekniğe göre ayrıca doğrulanmalıdır.",
+      "en": "This sequence summarises the underglaze example described by institutional sources; it is not one fixed recipe for all çini techniques. Body composition, slip, pigments, glaze, kiln curve, temperature and pattern transfer must be checked for the practitioner, object and technique concerned.",
+      "de": "Dieser Ablauf fasst das von institutionellen Quellen beschriebene Unterglasur-Beispiel zusammen; er ist kein einheitliches Rezept für alle Çini-Techniken. Scherbenmasse, Engobe, Pigmente, Glasur, Brennkurve, Temperatur und Musterübertragung müssen je nach Person, Objekt und Technik gesondert geprüft werden."
+    }
+  },
+  "materials_and_tools": [
+    {
+      "id": "MAT-01",
+      "name": "Clay body / kil gövdesi / Tonmasse",
+      "status": "source_recorded",
+      "note": {
+        "tr": "KTB kaynakları kil esaslı hamuru tanımlar; kesin bileşim her atölye ve ürün için belgelenmemiştir.",
+        "en": "Ministry sources describe a clay-based body; an exact composition is not established for every workshop or object.",
+        "de": "Ministeriumsquellen beschreiben einen tonhaltigen Scherben; eine genaue Zusammensetzung ist nicht für jede Werkstatt oder jedes Objekt belegt."
+      },
+      "source_ids": [
+        "SRC-KTB-YAKEGM-CINI",
+        "SRC-SMITHSONIAN-CINI-2010"
+      ]
+    },
+    {
+      "id": "MAT-02",
+      "name": "Slip / astar / Engobe",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Sıraltı örneğinde ilk pişirim öncesi yüzeye astar uygulandığı aktarılır.",
+        "en": "The underglaze example describes applying a lining or slip before the first firing.",
+        "de": "Das Unterglasur-Beispiel beschreibt das Auftragen einer Engobe vor dem ersten Brand."
+      },
+      "source_ids": [
+        "SRC-KTB-YAKEGM-CINI",
+        "SRC-KTB-YALOVA-CINI"
+      ]
+    },
+    {
+      "id": "MAT-03",
+      "name": "Mineral colours and pigments / mineral boyalar ve pigmentler / Mineralfarben und Pigmente",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Kaynaklar farklı renk ve pigmentleri kaydeder; güncel formül ve güvenlik bilgisi saha çalışmasında doğrulanmalıdır.",
+        "en": "Sources record different colours and pigments; current formulations and safety information require field verification.",
+        "de": "Quellen dokumentieren unterschiedliche Farben und Pigmente; heutige Rezepturen und Sicherheitsinformationen müssen vor Ort geprüft werden."
+      },
+      "source_ids": [
+        "SRC-UNESCO-CINI-01058",
+        "SRC-SMITHSONIAN-CINI-2010"
+      ]
+    },
+    {
+      "id": "MAT-04",
+      "name": "Glaze / sır / Glasur",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Sırlı yüzey üretimin parçasıdır; sır bileşimi, sır uyumu ve pişirim koşulları bu kayıtta tarif edilmez.",
+        "en": "A glazed surface is part of the described process; glaze composition, fit and firing conditions are not specified here.",
+        "de": "Eine glasierte Oberfläche gehört zum beschriebenen Prozess; Glasurzusammensetzung, Passung und Brennbedingungen werden hier nicht festgelegt."
+      },
+      "source_ids": [
+        "SRC-UNESCO-CINI-01058",
+        "SRC-KTB-YAKEGM-CINI"
+      ]
+    },
+    {
+      "id": "TOOL-01",
+      "name": "Kil shaping tools / şekillendirme araçları / Formgebungswerkzeuge",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Biçimlendirme araçları ürüne ve atölye pratiğine göre değişir; her çini mutlaka çarkta yapılır varsayılmamalıdır.",
+        "en": "Forming tools vary with the object and workshop; not every çini object should be assumed to be wheel-thrown.",
+        "de": "Formgebungswerkzeuge unterscheiden sich je nach Objekt und Werkstatt; nicht jedes Çini-Objekt wird zwingend auf der Töpferscheibe hergestellt."
+      },
+      "source_ids": [
+        "SRC-UNESCO-CINI-01058",
+        "SRC-SMITHSONIAN-CINI-2010"
+      ]
+    },
+    {
+      "id": "TOOL-02",
+      "name": "Perforated pattern paper and charcoal dust / delikli desen kâğıdı ve kömür tozu / perforiertes Musterpapier und Kohlenstaub",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Desen aktarımı için kaynaklarda anlatılan araç ve yöntemlerdir; her uygulayıcıda aynı yöntem kullanılmayabilir.",
+        "en": "These are tools and methods described for pattern transfer; not every practitioner necessarily uses the same method.",
+        "de": "Dies sind in den Quellen beschriebene Hilfsmittel und Verfahren zur Musterübertragung; nicht alle Praktizierenden verwenden zwangsläufig dieselbe Methode."
+      },
+      "source_ids": [
+        "SRC-UNESCO-CINI-01058",
+        "SRC-KTB-YAKEGM-CINI"
+      ]
+    },
+    {
+      "id": "TOOL-03",
+      "name": "Brushes / fırçalar / Pinsel",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Kontur ve renk uygulamasında fırça kullanımı kaynaklarda belirtilir.",
+        "en": "Brushes are mentioned for contour drawing and colour application.",
+        "de": "Pinsel werden in den Quellen für Konturzeichnung und Farbauftrag genannt."
+      },
+      "source_ids": [
+        "SRC-KTB-YAKEGM-CINI",
+        "SRC-KTB-YALOVA-CINI"
+      ]
+    },
+    {
+      "id": "TOOL-04",
+      "name": "Ceramic kiln / çini fırını / Keramikofen",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Kurumsal kaynaklar ilk ve sır sonrası pişirimleri kaydeder; sıcaklık ve fırın eğrisi ürüne göre doğrulanmalıdır.",
+        "en": "Institutional sources record an initial firing and a post-glaze firing; temperature and kiln curve must be checked for the specific object.",
+        "de": "Institutionelle Quellen nennen einen ersten Brand und einen Brand nach dem Glasieren; Temperatur und Brennkurve müssen für das jeweilige Objekt geprüft werden."
+      },
+      "source_ids": [
+        "SRC-KTB-YAKEGM-CINI",
+        "SRC-KTB-YALOVA-CINI"
+      ]
+    }
+  ],
+  "technique_families_source_recorded": [
+    {
+      "name": "Sıraltı / Underglaze",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Minai",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Lüster",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Perdah",
+      "status": "source_recorded"
+    }
+  ],
+  "labour_and_transmission": {
+    "transmission": {
+      "tr": "UNESCO kaydı çini bilgisinin atölyelerde, evlerde, halk eğitimi merkezlerinde, meslek okullarında ve üniversitelerde aktarıldığını belirtir. Uygulama içinde şekillendirme, desen, boyama, astar/cila ve fırınlama gibi farklı görevler bulunabilir.",
+      "en": "The UNESCO entry notes transmission in workshops, homes, public education centres, vocational schools and universities. Work may involve distinct tasks such as shaping, design, painting, undercoating or polishing, and firing.",
+      "de": "Der UNESCO-Eintrag nennt die Weitergabe in Werkstätten, Privathaushalten, öffentlichen Bildungszentren, Berufsschulen und Universitäten. Zur Arbeit können unterschiedliche Aufgaben wie Formgebung, Entwurf, Bemalung, Grundierung oder Polieren und Brennen gehören."
+    },
+    "roles_source_recorded": [
+      "Craftspeople",
+      "Supervisors",
+      "Apprentices",
+      "Shaping",
+      "Design and dyeing",
+      "Polishing and undercoating",
+      "Firing"
+    ],
+    "working_time": "not_recorded",
+    "compensation_or_price": "not_recorded",
+    "labour_conditions": "not_recorded",
+    "current_market_status": "not_researched",
+    "source_ids": [
+      "SRC-UNESCO-CINI-01058",
+      "SRC-KTB-YAKEGM-CINI"
+    ]
+  },
+  "historical_context": {
+    "tr": "Kültür ve Turizm Bakanlığının çini ustalığı açıklaması geleneği 12. yüzyıldan beri yaşayan bir zanaat olarak tanımlar ve sıraltı tekniğinin 16. yüzyıldan beri yaygın olduğunu söyler. Bakanlığın kil temelli geleneksel sanatlar sayfası İznik ve Kütahya'yı tarihsel seramik merkezleri olarak anar. Bu tarihsel anlatım, günümüzde belirli bir atölyenin faal olduğunu veya bir nesnenin menşeini kanıtlamaz.",
+    "en": "The Ministry's çini craftsmanship page describes the tradition as an art practised since the 12th century and says underglaze has been widespread since the 16th century. A Ministry overview of traditional clay arts names İznik and Kütahya as historical ceramic centres. This historical context does not prove that a particular workshop is active today or establish the provenance of an object.",
+    "de": "Die Çini-Handwerksseite des Ministeriums beschreibt die Tradition als seit dem 12. Jahrhundert lebende Kunst und nennt die Unterglasurtechnik seit dem 16. Jahrhundert als weit verbreitet. Eine Ministeriumsübersicht zu traditionellen Tonkünsten erwähnt İznik und Kütahya als historische Keramikzentren. Dieser historische Kontext beweist weder, dass eine bestimmte Werkstatt heute aktiv ist, noch die Herkunft eines Objekts."
+  },
+  "claims": [
+    {
+      "claim_id": "CLM-CINI-001",
+      "statement": {
+        "tr": "Çini, Türkiye ile ilişkilendirilen, elle yapılan sırlı seramik karo ve nesneleri kapsar; kaynaklarda bitkisel, hayvansal ve geometrik motifler belirtilir.",
+        "en": "Çini includes handmade glazed ceramic tiles and objects associated with Türkiye; sources describe vegetal, animal and geometric motifs.",
+        "de": "Çini umfasst handgefertigte glasierte Keramikfliesen und Objekte mit Bezug zu Türkiye; Quellen nennen pflanzliche, tierische und geometrische Motive."
+      },
+      "claim_status": "cross_checked",
+      "evidence_source_ids": [
+        "SRC-UNESCO-CINI-01058",
+        "SRC-KTB-YAKEGM-CINI"
+      ]
+    },
+    {
+      "claim_id": "CLM-CINI-002",
+      "statement": {
+        "tr": "Kaynaklarda anlatılan sıraltı üretim örneği; şekillendirme, astarlama, kurutma, ilk pişirim, desen aktarımı, elle kontur çizimi, boyama, sırlama ve ikinci pişirimi içerir.",
+        "en": "The underglaze example described in the sources includes forming, lining, drying, a first firing, pattern transfer, hand-drawn contours, painting, glazing and a second firing.",
+        "de": "Das in den Quellen beschriebene Unterglasur-Beispiel umfasst Formgebung, Engobieren, Trocknen, ersten Brand, Musterübertragung, von Hand gezeichnete Konturen, Bemalung, Glasieren und zweiten Brand."
+      },
+      "claim_status": "cross_checked",
+      "evidence_source_ids": [
+        "SRC-UNESCO-CINI-01058",
+        "SRC-KTB-YAKEGM-CINI",
+        "SRC-KTB-YALOVA-CINI"
+      ]
+    },
+    {
+      "claim_id": "CLM-CINI-003",
+      "statement": {
+        "tr": "Kültür ve Turizm Bakanlığının Yalova İl Kültür ve Turizm sayfası, tarif ettiği sıraltı örneğinin ikinci pişirim sıcaklığını 900–940°C olarak verir; bu değer bütün çini uygulamalarına genellenemez.",
+        "en": "The Ministry's Yalova Provincial Culture and Tourism page gives 900–940°C for the second firing in its underglaze example; this value cannot be generalised to every çini practice.",
+        "de": "Die Seite der Kultur- und Tourismusdirektion Yalova nennt 900–940°C für den zweiten Brand ihres Unterglasur-Beispiels; dieser Wert lässt sich nicht auf jede Çini-Praxis übertragen."
+      },
+      "claim_status": "source_recorded",
+      "evidence_source_ids": [
+        "SRC-KTB-YALOVA-CINI"
+      ]
+    },
+    {
+      "claim_id": "CLM-CINI-004",
+      "statement": {
+        "tr": "Kültür ve Turizm Bakanlığı minai, lüster, perdah ve sıraltını çini üretimiyle ilişkili teknik adları arasında sayar; tekniğin seçimi uygulamaya göre değişir.",
+        "en": "The Ministry lists minai, lüster, perdah and underglaze among techniques associated with çini-making; the technique used varies by practice.",
+        "de": "Das Ministerium nennt Minai, Lüster, Perdah und Unterglasur als mit der Çini-Herstellung verbundene Techniken; die verwendete Technik hängt von der jeweiligen Praxis ab."
+      },
+      "claim_status": "source_recorded",
+      "evidence_source_ids": [
+        "SRC-KTB-YAKEGM-CINI"
+      ]
+    },
+    {
+      "claim_id": "CLM-CINI-005",
+      "statement": {
+        "tr": "UNESCO, çini bilgisinin atölye, ev, halk eğitimi merkezi, meslek okulu ve üniversite gibi farklı ortamlarda paylaşıldığını; üretimde farklı görevlerin bulunduğunu kaydeder.",
+        "en": "UNESCO records the sharing of çini knowledge in workshops, homes, public education centres, vocational schools and universities, with different roles in production.",
+        "de": "Die UNESCO dokumentiert die Weitergabe von Çini-Wissen in Werkstätten, Privathaushalten, öffentlichen Bildungszentren, Berufsschulen und Universitäten sowie unterschiedliche Aufgaben in der Herstellung."
+      },
+      "claim_status": "cross_checked",
+      "evidence_source_ids": [
+        "SRC-UNESCO-CINI-01058"
+      ]
+    },
+    {
+      "claim_id": "CLM-CINI-006",
+      "statement": {
+        "tr": "Geleneksel Çini Ustalığı, 2016 yılında UNESCO İnsanlığın Somut Olmayan Kültürel Mirası Temsilî Listesi'ne kaydedilmiştir.",
+        "en": "Traditional craftsmanship of Çini-making was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2016.",
+        "de": "Das traditionelle Çini-Handwerk wurde 2016 in die Repräsentative Liste des immateriellen Kulturerbes der Menschheit der UNESCO aufgenommen."
+      },
+      "claim_status": "source_recorded",
+      "evidence_source_ids": [
+        "SRC-UNESCO-CINI-01058",
+        "SRC-UNESCO-CINI-DECISION"
+      ]
+    },
+    {
+      "claim_id": "CLM-CINI-007",
+      "statement": {
+        "tr": "UNESCO kaydı tek tek ustaları, atölyeleri, seramik nesneleri, ürün menşeini, malzeme güvenliğini veya satış yetkisini sertifikalandırmaz.",
+        "en": "The UNESCO inscription does not certify individual makers, workshops, ceramic objects, product provenance, material safety or permission to sell.",
+        "de": "Die UNESCO-Eintragung zertifiziert weder einzelne Hersteller noch Werkstätten, Keramikobjekte, Produktherkunft, Materialsicherheit oder Verkaufsberechtigungen."
+      },
+      "claim_status": "source_recorded",
+      "reviewer_note": {
+        "tr": "Bu, UNESCO kaydının kapsamından çıkarılan sınırlılık notudur; üretici ve ürün doğrulaması ayrı bir kanıt süreci gerektirir.",
+        "en": "This is a scope limitation derived from what the UNESCO entry recognises; maker and product verification require a separate evidence process.",
+        "de": "Dies ist eine Begrenzung des Geltungsbereichs der UNESCO-Eintragung; die Prüfung von Herstellern und Produkten erfordert ein gesondertes Nachweisverfahren."
+      },
+      "evidence_source_ids": [
+        "SRC-UNESCO-CINI-01058"
+      ]
+    },
+    {
+      "claim_id": "CLM-CINI-008",
+      "statement": {
+        "tr": "Bu dosyada güncel atölye reçeteleri, üretim süresi, ücret, kapasite, ürün fiyatı, stok ve satış izni doğrulanmış değildir.",
+        "en": "Current workshop recipes, production time, wages, capacity, product prices, stock and sales authorisation have not been verified in this dossier.",
+        "de": "Aktuelle Werkstattrezepturen, Produktionszeiten, Löhne, Kapazitäten, Produktpreise, Lagerbestände und Verkaufsgenehmigungen wurden in diesem Dossier nicht verifiziert."
+      },
+      "claim_status": "unverified",
+      "evidence_source_ids": []
+    }
+  ],
+  "fieldwork_questions": [
+    {
+      "id": "FWQ-01",
+      "tr": "Uygulayıcı hangi çini tekniğini ve hangi yerel terimleri kullanıyor; sıraltı, minai, lüster veya perdah ayrımı nasıl yapılıyor?",
+      "en": "Which çini technique and local terms does the practitioner use, and how are underglaze, minai, lüster or perdah distinguished?",
+      "de": "Welche Çini-Technik und lokalen Begriffe verwendet die praktizierende Person, und wie werden Unterglasur, Minai, Lüster oder Perdah unterschieden?"
+    },
+    {
+      "id": "FWQ-02",
+      "tr": "Kil gövdesi, astar ve katkıların kaynağı nedir; bileşim ve hazırlama bilgisi paylaşılabilir mi?",
+      "en": "Where do the clay body, slip and additives come from, and can their composition and preparation be documented?",
+      "de": "Woher stammen Tonmasse, Engobe und Zusätze, und lassen sich Zusammensetzung und Vorbereitung dokumentieren?"
+    },
+    {
+      "id": "FWQ-03",
+      "tr": "Desen kâğıda nasıl hazırlanıyor ve yüzeye aktarılıyor; delikli şablon, kömür tozu ve tahrir kullanımı nasıl değişiyor?",
+      "en": "How is the design prepared on paper and transferred to the surface; how do perforated patterns, charcoal dust and tahrir vary?",
+      "de": "Wie wird das Muster auf Papier vorbereitet und auf die Oberfläche übertragen; wie unterscheiden sich perforierte Vorlagen, Kohlenstaub und Tahrir?"
+    },
+    {
+      "id": "FWQ-04",
+      "tr": "Boyalar ve sır hangi malzemelerden oluşuyor; güncel güvenlik ve atık yönetimi uygulamaları neler?",
+      "en": "What are the paints and glaze made from, and what current safety and waste-management practices are used?",
+      "de": "Woraus bestehen Farben und Glasur, und welche heutigen Sicherheits- und Abfallpraktiken werden angewandt?"
+    },
+    {
+      "id": "FWQ-05",
+      "tr": "İlk ve ikinci pişirim nasıl planlanıyor; fırın eğrisi, sıcaklık, enerji tüketimi ve fire nasıl kaydediliyor?",
+      "en": "How are the first and second firings planned, and how are kiln curves, temperatures, energy use and defects recorded?",
+      "de": "Wie werden erster und zweiter Brand geplant, und wie werden Brennkurven, Temperaturen, Energieverbrauch und Fehler dokumentiert?"
+    },
+    {
+      "id": "FWQ-06",
+      "tr": "Bir ürünün hazırlık, şekillendirme, desen, boyama, sırlama ve fırınlama aşamalarında hangi kişiler hangi işleri yapıyor?",
+      "en": "Who performs which tasks across preparation, forming, patterning, painting, glazing and firing?",
+      "de": "Wer übernimmt welche Aufgaben bei Vorbereitung, Formgebung, Musterung, Bemalung, Glasieren und Brennen?"
+    },
+    {
+      "id": "FWQ-07",
+      "tr": "Usta-çırak aktarımında hangi beceriler önce öğretiliyor; öğrenme süresi, emek ve ücret nasıl belirleniyor?",
+      "en": "Which skills are taught first in apprenticeship, and how are learning time, labour and compensation determined?",
+      "de": "Welche Fähigkeiten werden in der Ausbildung zuerst vermittelt, und wie werden Lernzeit, Arbeit und Vergütung bestimmt?"
+    },
+    {
+      "id": "FWQ-08",
+      "tr": "Atölye adı, kişi adı, ürün fotoğrafı, desen ve süreç görüntüleri için ayrı ayrı hangi kullanım ve yayın izinleri veriliyor?",
+      "en": "What separate permissions are granted for the workshop name, personal names, product photographs, designs and process images?",
+      "de": "Welche gesonderten Nutzungs- und Veröffentlichungsrechte werden für Werkstattnamen, Personennamen, Produktfotos, Muster und Prozessbilder eingeräumt?"
+    }
+  ],
+  "labour_and_economy": {
+    "status": "not_collected",
+    "note": {
+      "tr": "Bu dosyada usta ücreti, ürün fiyatı, üretim kapasitesi, sipariş hacmi, hammadde maliyeti veya gelir iddiası yer almaz. Bunlar ancak açık rıza, tarih ve kaynakla sonraki saha çalışmasında belgelenebilir.",
+      "en": "This dossier contains no claims about maker wages, product prices, production capacity, order volume, raw-material costs or income. These can only be documented in later fieldwork with consent, a date and evidence.",
+      "de": "Dieses Dossier enthält keine Angaben zu Löhnen, Produktpreisen, Produktionskapazität, Auftragsvolumen, Rohstoffkosten oder Einkommen. Solche Angaben können nur in einer späteren Feldforschung mit Zustimmung, Datum und Belegen dokumentiert werden."
+    }
+  },
+  "media": [],
+  "consent": {
+    "identifiable_person_or_workshop_included": false,
+    "interview_consent": "not_applicable_no_interview",
+    "name_publication_consent": "not_applicable_no_person_named",
+    "image_or_audio_publication_consent": "not_applicable_no_media_reproduced",
+    "scope_and_withdrawal_explained": false,
+    "evidence_reference": null
+  },
+  "review": {
+    "review_status": "desk_research_sources_cross_checked",
+    "independent_field_verification": false,
+    "reviewer": "Anatolian Atlas editorial workflow",
+    "review_date": "2026-12-20",
+    "publication_approved": true,
+    "approval_scope": "Anonymous tradition-level summary of public sources only; no personal, workshop or product claims.",
+    "open_questions": [
+      "Complete a consent-led field observation with a practitioner before adding local or person-specific information."
+    ]
+  },
+  "source_register": [
+    {
+      "source_id": "SRC-UNESCO-CINI-01058",
+      "source_type": "unesco_intangible_heritage_entry",
+      "title": "Traditional craftsmanship of Çini-making (No. 01058)",
+      "author_or_publisher": "UNESCO Intangible Cultural Heritage",
+      "publication_or_inscription_date": "2016",
+      "url": "https://ich.unesco.org/en/RL/traditional-cini-making-01058",
+      "access_date": "2026-12-20",
+      "rights_status": "UNESCO entry; no images copied into this record",
+      "supports_claim_ids": [
+        "CLM-CINI-001",
+        "CLM-CINI-002",
+        "CLM-CINI-005",
+        "CLM-CINI-006",
+        "CLM-CINI-007"
+      ]
+    },
+    {
+      "source_id": "SRC-UNESCO-CINI-DECISION",
+      "source_type": "unesco_intergovernmental_committee_decision",
+      "title": "Decision 11.COM 10.B.34 — Traditional craftsmanship of Çini-making",
+      "author_or_publisher": "UNESCO Intergovernmental Committee",
+      "publication_or_inscription_date": "2016",
+      "url": "https://ich.unesco.org/en/decisions/11.COM/10.B.34",
+      "access_date": "2026-12-20",
+      "rights_status": "UNESCO decision; text paraphrased",
+      "supports_claim_ids": [
+        "CLM-CINI-006"
+      ]
+    },
+    {
+      "source_id": "SRC-KTB-YAKEGM-CINI",
+      "source_type": "government_cultural_heritage_inventory",
+      "title": "Geleneksel Çini Ustalığı",
+      "author_or_publisher": "Republic of Türkiye Ministry of Culture and Tourism, General Directorate of Living Heritage and Cultural Activities",
+      "publication_or_capture_date": null,
+      "url": "https://yakegm.ktb.gov.tr/TR-345131/geleneksel-cini-ustaligi.html",
+      "access_date": "2026-12-20",
+      "rights_status": "Official explanatory web page; paraphrased, no page images copied",
+      "supports_claim_ids": [
+        "CLM-CINI-001",
+        "CLM-CINI-002",
+        "CLM-CINI-004",
+        "CLM-CINI-005"
+      ]
+    },
+    {
+      "source_id": "SRC-KTB-YALOVA-CINI",
+      "source_type": "provincial_government_craft_description",
+      "title": "Çini",
+      "author_or_publisher": "Republic of Türkiye Ministry of Culture and Tourism, Yalova Provincial Directorate",
+      "publication_or_capture_date": null,
+      "url": "https://yalova.ktb.gov.tr/TR-183887/cini.html",
+      "access_date": "2026-12-20",
+      "rights_status": "Official explanatory web page; paraphrased, no page images copied",
+      "supports_claim_ids": [
+        "CLM-CINI-002",
+        "CLM-CINI-003"
+      ]
+    },
+    {
+      "source_id": "SRC-KTB-TRADITIONAL-CLAY",
+      "source_type": "government_cultural_arts_overview",
+      "title": "Traditional Arts Using Clay",
+      "author_or_publisher": "Republic of Türkiye Ministry of Culture and Tourism",
+      "publication_or_capture_date": null,
+      "url": "https://www.ktb.gov.tr/EN-98720/traditional-arts-using-clay.html",
+      "access_date": "2026-12-20",
+      "rights_status": "Official explanatory web page; historical context paraphrased",
+      "supports_claim_ids": [
+        "CLM-CINI-001"
+      ]
+    },
+    {
+      "source_id": "SRC-SMITHSONIAN-CINI-2010",
+      "source_type": "museum_research_exhibition",
+      "title": "Modern Islamic Ceramics: Çini Traditions of Turkey",
+      "author_or_publisher": "Smithsonian Center for Folklife and Cultural Heritage",
+      "publication_or_capture_date": "2010",
+      "url": "https://folklife.si.edu/online-exhibitions/modern-islamic-ceramics/smithsonian",
+      "access_date": "2026-12-20",
+      "rights_status": "Museum research page; paraphrased, no images copied",
+      "supports_claim_ids": [
+        "CLM-CINI-001"
+      ]
+    }
+  ],
+  "publication_note": {
+    "tr": "Bu dosya gerçek bir usta veya atölye portresi değildir. Kurumsal ve araştırma kaynaklarından oluşturulmuş, saha çalışmasına hazırlık niteliğinde anonim bir gelenek kaydıdır.",
+    "en": "This is not a profile of a real maker or workshop. It is an anonymous tradition-level baseline compiled from institutional and research sources before fieldwork.",
+    "de": "Dies ist kein Porträt einer realen herstellenden Person oder Werkstatt. Es handelt sich um eine anonyme, aus institutionellen und wissenschaftlichen Quellen zusammengestellte Grundlagenakte vor der Feldforschung."
+  }
+}

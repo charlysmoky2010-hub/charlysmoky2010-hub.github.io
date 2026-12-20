@@ -18,6 +18,10 @@ on:
       - "anatolian-atlas/field-record-ebru.html"
       - "anatolian-atlas/field-record-ebru-en.html"
       - "anatolian-atlas/field-record-ebru-de.html"
+      - "anatolian-atlas/field-records/AA-FIELD-CINI-001.json"
+      - "anatolian-atlas/field-record-cini.html"
+      - "anatolian-atlas/field-record-cini-en.html"
+      - "anatolian-atlas/field-record-cini-de.html"
       - "sitemap.xml"
       - "anatolian-atlas/heritage-register-data.json"
       - "anatolian-atlas/index.html"
@@ -184,6 +188,36 @@ jobs:
           print("PASS: Ebru pre-fieldwork record has 8 claims, 4 source records and 8 field questions")
           print("PASS: no field visit, maker or workshop verification is falsely claimed")
           print("PASS: TR/EN/DE record pages and sitemap")
+          cini = json.loads(Path("anatolian-atlas/field-records/AA-FIELD-CINI-001.json").read_text(encoding="utf-8"))
+          assert cini["schema"] == "anatolian-atlas-field-record-v1"
+          assert cini["record_id"] == "AA-FIELD-CINI-001"
+          assert cini["craft_family_id"] == "AA-C01"
+          assert len(cini["claims"]) == 8
+          assert len(cini["source_register"]) == 6
+          assert len(cini["fieldwork_questions"]) == 8
+          assert cini["evidence_limits"]["field_visit_completed"] is False
+          assert cini["evidence_limits"]["practitioner_interview_completed"] is False
+          assert cini["evidence_limits"]["workshop_verified"] is False
+          assert cini["evidence_limits"]["maker_verified"] is False
+          assert cini["evidence_limits"]["commercial_authorisation_verified"] is False
+          assert cini["review"]["independent_field_verification"] is False
+          for language, filename, badge in (
+              ("tr", "field-record-cini.html", "SAHA DOĞRULAMASI YOK"),
+              ("en", "field-record-cini-en.html", "NO FIELD VERIFICATION"),
+              ("de", "field-record-cini-de.html", "KEINE FELDVERIFIZIERUNG")
+          ):
+              cini_page = Path("anatolian-atlas/" + filename).read_text(encoding="utf-8")
+              assert f'<html lang="{language}">' in cini_page
+              assert "AA-FIELD-CINI-001" in cini_page
+              assert badge in cini_page
+              assert "field-records/AA-FIELD-CINI-001.json" in cini_page
+              assert filename in Path("sitemap.xml").read_text(encoding="utf-8")
+          catalogue = Path("anatolian-atlas/crafts.html").read_text(encoding="utf-8")
+          assert 'id="cini-record-link"' in catalogue
+          assert 'cini-record-link").textContent' in catalogue
+          print("PASS: Çini pre-fieldwork record has 8 claims, 6 sources and 8 field questions")
+          print("PASS: no field visit, maker or workshop verification is falsely claimed")
+          print("PASS: TR/EN/DE Çini pages, catalogue link and sitemap")
           assert "heritage-register.html" in Path("sitemap.xml").read_text(encoding="utf-8")
           print("PASS: 12 UNESCO entries are statically rendered in TR/EN/DE")
           print("PASS: filter script, home navigation and sitemap")
