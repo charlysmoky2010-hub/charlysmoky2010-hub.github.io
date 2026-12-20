@@ -26,6 +26,7 @@ const state = {
   worker: null, meta: null, groupIndices: [], stimuli: {},
   ready: false, paused: false, core: new PizenithBioNeuralCore({ seed: 144 }),
   cloudEnabled: false,
+  cloudOwnerId: null,
   cloudSessionId: createCloudSessionId(),
   cloudBatchIndex: 0,
   cloudBuffer: null,
@@ -86,9 +87,11 @@ async function enableCloudSync() {
       }
       session = signed.data.session;
     }
-    if (!session || session.user?.is_anonymous !== true) {
+    if (!session || session.user?.is_anonymous !== true || !session.user.id) {
       throw new Error("A separate anonymous technical session is required; the app will not use a personal account.");
     }
+    // Supabase-issued identity is sent as the row owner; RLS independently verifies it against auth.uid().
+    state.cloudOwnerId = session.user.id;
     state.cloudEnabled = true;
     button.textContent = "Cloud sync active";
     $("#cloud-pause").disabled = false;
@@ -126,6 +129,7 @@ function collectCloudSample(activity, record) {
   if (batch.tickCount >= 100) {
     const count = batch.tickCount;
     state.cloudQueue.push({
+      owner_user_id: state.cloudOwnerId,
       session_id: state.cloudSessionId,
       batch_index: batch.batchIndex,
       source_version: SOURCE_VERSION,
@@ -160,6 +164,9 @@ async function flushCloudQueue(force = false) {
   state.cloudLastAttemptAt = Date.now();
   try {
     const payload = state.cloudQueue[0];
+    if (!state.cloudOwnerId || payload.owner_user_id !== state.cloudOwnerId) {
+      throw new Error("Anonymous session owner mismatch; re-enable cloud sync before sending.");
+    }
     const { data: existing, error: lookupError } = await supabase
       .from("pizenith_signal_batches")
       .select("id")
@@ -195,6 +202,7 @@ async function flushCloudQueue(force = false) {
 
 function pauseCloudSync() {
   state.cloudEnabled = false;
+  state.cloudOwnerId = null;
   state.cloudBuffer = null;
   $("#cloud-enable").disabled = false;
   $("#cloud-enable").textContent = "Resume cloud sync";
