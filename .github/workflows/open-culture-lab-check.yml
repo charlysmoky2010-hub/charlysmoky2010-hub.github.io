@@ -1,9 +1,11 @@
-name: Open Culture Lab validation
+name: Anatolian Atlas content validation
 
 on:
   push:
     branches: [main]
     paths:
+      - "anatolian-atlas/crafts.html"
+      - "anatolian-atlas/crafts-data.json"
       - "anatolian-atlas/open-lab.html"
       - "anatolian-atlas/open-lab-en.html"
       - "anatolian-atlas/open-lab-de.html"
@@ -30,6 +32,44 @@ jobs:
         run: |
           node --check anatolian-atlas/open-lab.js
           node --check anatolian-atlas/open-lab-assistant.js
+
+      - name: Validate craft data and UNESCO scope
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("anatolian-atlas/crafts-data.json").read_text(encoding="utf-8"))
+          assert data["schema"] == "anatolian-atlas-multicraft-catalog-v1"
+          assert len(data["crafts"]) == 14, "Expected 14 craft families"
+          assert data["sourceAuditDate"] == "2026-12-20"
+          assert set(data["sourceAuditNote"]) == {"en", "de", "tr"}
+          records = [item for craft in data["crafts"] for item in craft.get("unesco", [])]
+          assert len(records) == 12, "Expected 12 UNESCO references"
+          for craft in data["crafts"]:
+              for language in ("en", "de", "tr"):
+                  assert craft["name"].get(language)
+                  assert craft["intro"].get(language)
+                  assert craft["note"].get(language)
+                  assert craft["proof"].get(language)
+              for item in craft.get("unesco", []):
+                  assert item["url"].startswith("https://ich.unesco.org/en/")
+                  assert set(item["scopeText"]) == {"en", "de", "tr"}
+                  assert all(item["scopeText"].get(language) for language in ("en", "de", "tr"))
+          by_key = {item["key"]: item for item in records}
+          assert by_key["unesco_ebru_2014"]["url"].endswith("/ebru-turkish-art-of-marbling-00644")
+          assert "/USL/" in by_key["unesco_ahlat_stone_2022"]["url"]
+          assert by_key["unesco_felt_2026"]["year"] == 2026
+          for country in ("Azerbaijan", "Iran", "Kazakhstan", "Kyrgyzstan", "Mongolia", "Tajikistan", "Türkiye", "Uzbekistan"):
+              assert country in by_key["unesco_felt_2026"]["scope"]
+          assert by_key["unesco_antep_isi_2025"]["url"].endswith("/antep-i-drawn-thread-embroidery-of-gaziantep-02294")
+          assert "not certify" in by_key["unesco_cini_2016"]["scope"]
+          print("PASS: 14 craft families")
+          print("PASS: 12 UNESCO references with EN/DE/TR scope notes")
+          print("PASS: 2026 felt record correctly represented as an eight-country inscription")
+          print("PASS: Ebru, Antep İşi and Ahlat source paths")
+          PY
+
       - name: Validate public integrations and licence guardrails
         run: |
           python - <<'PY'
