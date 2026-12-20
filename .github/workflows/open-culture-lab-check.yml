@@ -139,7 +139,8 @@ jobs:
               protocol = Path("anatolian-atlas/" + filename).read_text(encoding="utf-8")
               assert f'<html lang="{language}">' in protocol
               assert "field-record-template.json" in protocol
-              assert "publication" in protocol.lower() or "yayın" in protocol.lower()
+              consent_marker = {"tr": "izin", "en": "consent", "de": "zustimmung"}[language]
+              assert consent_marker in protocol.lower()
               assert "not_requested" not in protocol
               assert filename in Path("sitemap.xml").read_text(encoding="utf-8")
           assert "heritage-register.html" in Path("sitemap.xml").read_text(encoding="utf-8")
