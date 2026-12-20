@@ -45,6 +45,12 @@ jobs:
           assert "draft_requires_editorial_review" in core
           assert "editorial_review.publication_approved" in core and "!==false" in core
           assert "registry_changed:false" in core
+          assert "buildRegistryProposal" in core
+          assert "automatic_registry_ingestion:false" in core
+          assert "publication_approved:false" in core
+          assert "id_collision_check_required:true" in core
+          assert "primaryReviewerRef" in js and "independentReviewerRef" in js
+          assert "proposalBtn.disabled" in js
           assert "URL.createObjectURL" in js
           assert "fetch(" not in js and "XMLHttpRequest" not in js and "WebSocket" not in js
           assert "review-desk.html" in Path("anatolian-atlas/evidence-register.html").read_text(encoding="utf-8")
