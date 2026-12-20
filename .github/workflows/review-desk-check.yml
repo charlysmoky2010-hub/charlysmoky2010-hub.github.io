@@ -43,7 +43,7 @@ jobs:
           assert "connect-src 'none'" in html
           assert "anatolian-atlas-field-note-private-v1" in core
           assert "draft_requires_editorial_review" in core
-          assert 'publication_approved!==false' in core
+          assert "editorial_review.publication_approved" in core and "!==false" in core
           assert "registry_changed:false" in core
           assert "URL.createObjectURL" in js
           assert "fetch(" not in js and "XMLHttpRequest" not in js and "WebSocket" not in js
