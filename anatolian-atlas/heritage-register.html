@@ -150,6 +150,9 @@ function renderLabels(){
  select.value=value;
  $("clear").textContent=t.clear;text("audit-date",t.audit);text("disclaimer",t.disclaimer);
  text("footer-note",t.footer);text("back-crafts",t.backCrafts);text("back-lab",t.backLab);text("footer-crafts",t.footerCrafts);text("empty",t.empty);
+ $("back-crafts").href="./crafts.html?lang="+lang;
+ $("back-lab").href=lang==="en"?"./open-lab-en.html":lang==="de"?"./open-lab-de.html":"./open-lab.html";
+ $("footer-crafts").href="./crafts.html?lang="+lang;
 }
 function make(tag,cls,value){
  const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node;
