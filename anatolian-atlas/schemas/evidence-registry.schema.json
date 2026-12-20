@@ -1,0 +1,794 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://charlysmoky2010-hub.github.io/anatolian-atlas/schemas/evidence-registry.schema.json",
+  "title": "Anatolian Atlas Evidence Registry",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "updated_on",
+    "purpose",
+    "publication_rule",
+    "pipeline",
+    "craft_families",
+    "field_records",
+    "sources",
+    "maker_records",
+    "object_passports",
+    "relationships"
+  ],
+  "properties": {
+    "schema": {
+      "const": "anatolian-atlas-evidence-registry-v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "updated_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "purpose": {
+      "$ref": "#/$defs/i18n"
+    },
+    "publication_rule": {
+      "$ref": "#/$defs/i18n"
+    },
+    "pipeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "step",
+          "status",
+          "label",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "step": {
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "not_yet_documented",
+              "under_review",
+              "evidence_checked"
+            ]
+          },
+          "label": {
+            "$ref": "#/$defs/i18n"
+          },
+          "description": {
+            "$ref": "#/$defs/i18n"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "craft_families": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "field_record_id",
+          "status",
+          "claim_status_counts",
+          "claim_count",
+          "source_count",
+          "fieldwork_question_count",
+          "source_ids",
+          "maker_record_ids",
+          "object_passport_ids",
+          "next_required_evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/$defs/i18n"
+          },
+          "field_record_id": {
+            "type": "string"
+          },
+          "status": {
+            "const": "tradition_level_desk_research"
+          },
+          "claim_status_counts": {
+            "$ref": "#/$defs/counts"
+          },
+          "claim_count": {
+            "type": "integer"
+          },
+          "source_count": {
+            "type": "integer"
+          },
+          "fieldwork_question_count": {
+            "type": "integer"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maker_record_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "object_passport_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_required_evidence": {
+            "$ref": "#/$defs/i18nArray"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "field_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "page_routes",
+          "craft_family_id",
+          "title",
+          "status",
+          "record_type",
+          "claim_count",
+          "claim_status_counts",
+          "source_count",
+          "source_ids",
+          "fieldwork_question_count",
+          "evidence_limits"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "page_routes": {
+            "type": "object",
+            "required": [
+              "tr",
+              "en",
+              "de"
+            ],
+            "properties": {
+              "tr": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              },
+              "de": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "craft_family_id": {
+            "type": "string"
+          },
+          "title": {
+            "$ref": "#/$defs/i18n"
+          },
+          "status": {
+            "const": "public_desk_research_baseline"
+          },
+          "record_type": {
+            "type": "string"
+          },
+          "claim_count": {
+            "type": "integer"
+          },
+          "claim_status_counts": {
+            "$ref": "#/$defs/counts"
+          },
+          "source_count": {
+            "type": "integer"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fieldwork_question_count": {
+            "type": "integer"
+          },
+          "evidence_limits": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "source_type",
+          "url",
+          "linked_field_record_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "linked_field_record_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "maker_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/maker"
+      }
+    },
+    "object_passports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from_type",
+          "from_id",
+          "relation",
+          "to_type",
+          "to_id",
+          "evidence_status"
+        ],
+        "properties": {
+          "from_type": {
+            "enum": [
+              "craft_family",
+              "field_record",
+              "maker",
+              "object_passport"
+            ]
+          },
+          "from_id": {
+            "type": "string"
+          },
+          "relation": {
+            "enum": [
+              "documented_by",
+              "supported_by",
+              "practiced_by",
+              "made_by",
+              "makes",
+              "has_provenance_evidence"
+            ]
+          },
+          "to_type": {
+            "enum": [
+              "craft_family",
+              "field_record",
+              "source",
+              "maker",
+              "object_passport"
+            ]
+          },
+          "to_id": {
+            "type": "string"
+          },
+          "evidence_status": {
+            "enum": [
+              "source_recorded",
+              "practitioner_reported",
+              "cross_checked",
+              "expert_reviewed",
+              "unverified"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "i18n": {
+      "type": "object",
+      "required": [
+        "tr",
+        "en",
+        "de"
+      ],
+      "properties": {
+        "tr": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        },
+        "de": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "i18nArray": {
+      "type": "object",
+      "required": [
+        "tr",
+        "en",
+        "de"
+      ],
+      "properties": {
+        "tr": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "en": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "de": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "cross_checked": {
+          "type": "integer"
+        },
+        "source_recorded": {
+          "type": "integer"
+        },
+        "practitioner_reported": {
+          "type": "integer"
+        },
+        "expert_reviewed": {
+          "type": "integer"
+        },
+        "unverified": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "maker": {
+      "type": "object",
+      "required": [
+        "schema",
+        "maker_id",
+        "status",
+        "craft_family_ids",
+        "public_name",
+        "workshop_name",
+        "place",
+        "consent",
+        "practice",
+        "labour",
+        "source_ids",
+        "review"
+      ],
+      "properties": {
+        "schema": {
+          "const": "anatolian-atlas-maker-record-v1"
+        },
+        "maker_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft_private",
+            "consent_pending",
+            "consent_verified",
+            "field_verified",
+            "publication_reviewed"
+          ]
+        },
+        "craft_family_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "public_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workshop_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "place": {
+          "type": "object",
+          "properties": {
+            "region": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "district": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "precision": {
+              "enum": [
+                "region",
+                "district",
+                "not_public"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "consent": {
+          "type": "object",
+          "required": [
+            "scope_explained",
+            "withdrawal_explained",
+            "name_publication",
+            "workshop_publication",
+            "place_publication",
+            "interview_publication",
+            "image_publication",
+            "labour_publication"
+          ],
+          "properties": {
+            "scope_explained": {
+              "const": true
+            },
+            "withdrawal_explained": {
+              "const": true
+            },
+            "name_publication": {
+              "enum": [
+                "not_requested",
+                "granted",
+                "withdrawn"
+              ]
+            },
+            "workshop_publication": {
+              "enum": [
+                "not_requested",
+                "granted",
+                "withdrawn"
+              ]
+            },
+            "place_publication": {
+              "enum": [
+                "not_requested",
+                "granted",
+                "withdrawn"
+              ]
+            },
+            "interview_publication": {
+              "enum": [
+                "not_requested",
+                "granted",
+                "withdrawn"
+              ]
+            },
+            "image_publication": {
+              "enum": [
+                "not_requested",
+                "granted",
+                "withdrawn"
+              ]
+            },
+            "labour_publication": {
+              "enum": [
+                "not_requested",
+                "granted",
+                "withdrawn"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "practice": {
+          "type": "object",
+          "required": [
+            "roles",
+            "skills",
+            "learning_path"
+          ],
+          "properties": {
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "learning_path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "labour": {
+          "type": "object",
+          "required": [
+            "details_status"
+          ],
+          "properties": {
+            "details_status": {
+              "enum": [
+                "not_collected",
+                "consent_pending",
+                "consent_verified"
+              ]
+            },
+            "working_time": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "compensation_context": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "review_status",
+            "independent_cross_check",
+            "publication_approved"
+          ],
+          "properties": {
+            "review_status": {
+              "enum": [
+                "pending",
+                "in_review",
+                "approved_for_publication"
+              ]
+            },
+            "independent_cross_check": {
+              "type": "boolean"
+            },
+            "publication_approved": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "object": {
+      "type": "object",
+      "required": [
+        "schema",
+        "object_id",
+        "craft_family_id",
+        "maker_id",
+        "status",
+        "description",
+        "materials",
+        "process",
+        "provenance_claims",
+        "rights",
+        "commercial"
+      ],
+      "properties": {
+        "schema": {
+          "const": "anatolian-atlas-object-passport-v1"
+        },
+        "object_id": {
+          "type": "string"
+        },
+        "craft_family_id": {
+          "type": "string"
+        },
+        "maker_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "unverified",
+            "evidence_pending",
+            "provenance_checked",
+            "publication_reviewed"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "process": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance_claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim",
+              "status",
+              "evidence_ids"
+            ],
+            "properties": {
+              "claim": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "unverified",
+                  "source_recorded",
+                  "cross_checked",
+                  "expert_reviewed"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "rights": {
+          "type": "object",
+          "required": [
+            "image_rights",
+            "publication_permission"
+          ],
+          "properties": {
+            "image_rights": {
+              "enum": [
+                "not_requested",
+                "granted",
+                "withdrawn",
+                "not_applicable"
+              ]
+            },
+            "publication_permission": {
+              "enum": [
+                "not_requested",
+                "granted",
+                "withdrawn"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "commercial": {
+          "type": "object",
+          "required": [
+            "availability",
+            "sales_permission"
+          ],
+          "properties": {
+            "availability": {
+              "enum": [
+                "unknown",
+                "not_for_sale",
+                "available_verified"
+              ]
+            },
+            "sales_permission": {
+              "enum": [
+                "not_requested",
+                "granted",
+                "withdrawn"
+              ]
+            },
+            "price": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verified_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,464 @@
+{
+  "schema": "anatolian-atlas-evidence-registry-v1",
+  "version": 1,
+  "updated_on": "2026-12-20",
+  "purpose": {
+    "tr": "Zanaat pratiği, saha kaydı, üretici emeği, nesne ve menşe kanıtı arasındaki ilişkileri izlemek için açık veri ağı.",
+    "en": "An open evidence graph linking craft practice, field records, maker labour, objects and provenance evidence.",
+    "de": "Ein offener Nachweisgraph, der Handwerkspraxis, Felddatensätze, Herstellerarbeit, Objekte und Herkunftsnachweise verbindet."
+  },
+  "publication_rule": {
+    "tr": "Kaynaklı bir zanaat kaydı, belirli bir ustayı, atölyeyi veya nesneyi doğrulamaz. Kişi ve nesne düğümleri ancak ayrı kanıt ve kapsama uygun izinle eklenir.",
+    "en": "A source-led craft record does not verify a specific maker, workshop or object. Maker and object nodes are added only with separate evidence and scope-appropriate permission.",
+    "de": "Ein quellenbasierter Handwerksdatensatz bestätigt weder eine bestimmte Person noch Werkstatt oder Objekt. Hersteller- und Objektknoten werden nur mit gesonderten Nachweisen und einer dem Umfang entsprechenden Zustimmung ergänzt."
+  },
+  "pipeline": [
+    {
+      "id": "craft_family",
+      "step": 1,
+      "status": "active",
+      "label": {
+        "tr": "Zanaat ailesi",
+        "en": "Craft family",
+        "de": "Handwerksfamilie"
+      },
+      "description": {
+        "tr": "Kültürel gelenek ve teknik kapsamı",
+        "en": "Cultural tradition and technique scope",
+        "de": "Kulturelle Tradition und technischer Umfang"
+      }
+    },
+    {
+      "id": "field_record",
+      "step": 2,
+      "status": "active",
+      "label": {
+        "tr": "Kaynaklı saha dosyası",
+        "en": "Sourced field record",
+        "de": "Quellenbasierter Felddatensatz"
+      },
+      "description": {
+        "tr": "İddialar, kaynaklar, bilinmeyenler",
+        "en": "Claims, sources and unknowns",
+        "de": "Aussagen, Quellen und offene Fragen"
+      }
+    },
+    {
+      "id": "maker",
+      "step": 3,
+      "status": "not_yet_documented",
+      "label": {
+        "tr": "Üretici ve emek",
+        "en": "Maker and labour",
+        "de": "Hersteller und Arbeit"
+      },
+      "description": {
+        "tr": "Açık izinli kimlik, roller, beceriler ve çalışma koşulları",
+        "en": "Consented public identity, roles, skills and working conditions",
+        "de": "Freigegebene öffentliche Identität, Rollen, Fähigkeiten und Arbeitsbedingungen"
+      }
+    },
+    {
+      "id": "object",
+      "step": 4,
+      "status": "not_yet_documented",
+      "label": {
+        "tr": "Nesne kaydı",
+        "en": "Object passport",
+        "de": "Objektpass"
+      },
+      "description": {
+        "tr": "Tekil nesne, parti ve üretim süreci",
+        "en": "Individual object, batch and production process",
+        "de": "Einzelobjekt, Charge und Herstellungsprozess"
+      }
+    },
+    {
+      "id": "provenance",
+      "step": 5,
+      "status": "not_yet_documented",
+      "label": {
+        "tr": "Menşe ve hak kanıtı",
+        "en": "Provenance and rights evidence",
+        "de": "Herkunfts- und Rechtebelege"
+      },
+      "description": {
+        "tr": "Malzeme, üretim, kullanım ve ticari izinlerin kanıtı",
+        "en": "Evidence for material, production, use and commercial permission",
+        "de": "Nachweise zu Material, Herstellung, Nutzung und Verkaufsfreigabe"
+      }
+    }
+  ],
+  "craft_families": [
+    {
+      "id": "AA-C07",
+      "name": {
+        "tr": "Ebru ve kâğıt üzerinde mermerleme",
+        "en": "Ebru & paper marbling",
+        "de": "Ebru & Papiermarmorierung"
+      },
+      "field_record_id": "AA-FIELD-EBRU-001",
+      "status": "tradition_level_desk_research",
+      "claim_status_counts": {
+        "cross_checked": 5,
+        "source_recorded": 2,
+        "unverified": 1
+      },
+      "claim_count": 8,
+      "source_count": 4,
+      "fieldwork_question_count": 8,
+      "source_ids": [
+        "SRC-UNESCO-00644",
+        "SRC-KTB-YAKEGM-EBRU",
+        "SRC-KTB-ANTALYA-EBRU",
+        "SRC-TICARET-ENCYCLOPEDIA-2021"
+      ],
+      "maker_record_ids": [],
+      "object_passport_ids": [],
+      "next_required_evidence": {
+        "tr": [
+          "Uygulayıcı görüşmesi veya doğrudan saha gözlemi",
+          "İzin kapsamı ve geri çekme kaydı",
+          "Belirli üretici/atölye doğrulaması",
+          "Nesneye özgü menşe ve malzeme kanıtı"
+        ],
+        "en": [
+          "Practitioner interview or direct field observation",
+          "Documented consent scope and withdrawal route",
+          "Specific maker/workshop verification",
+          "Object-specific provenance and material evidence"
+        ],
+        "de": [
+          "Gespräch mit Praktizierenden oder direkte Feldbeobachtung",
+          "Dokumentierter Zustimmungsumfang und Widerrufsweg",
+          "Prüfung einer konkreten Person/Werkstatt",
+          "Objektbezogene Herkunfts- und Materialnachweise"
+        ]
+      }
+    },
+    {
+      "id": "AA-C01",
+      "name": {
+        "tr": "Çini ve seramik",
+        "en": "Çini painting & ceramics",
+        "de": "Çini-Malerei & Keramik"
+      },
+      "field_record_id": "AA-FIELD-CINI-001",
+      "status": "tradition_level_desk_research",
+      "claim_status_counts": {
+        "cross_checked": 3,
+        "source_recorded": 4,
+        "unverified": 1
+      },
+      "claim_count": 8,
+      "source_count": 6,
+      "fieldwork_question_count": 8,
+      "source_ids": [
+        "SRC-UNESCO-CINI-01058",
+        "SRC-UNESCO-CINI-DECISION",
+        "SRC-KTB-YAKEGM-CINI",
+        "SRC-KTB-YALOVA-CINI",
+        "SRC-KTB-TRADITIONAL-CLAY",
+        "SRC-SMITHSONIAN-CINI-2010"
+      ],
+      "maker_record_ids": [],
+      "object_passport_ids": [],
+      "next_required_evidence": {
+        "tr": [
+          "Uygulayıcı görüşmesi veya doğrudan saha gözlemi",
+          "İzin kapsamı ve geri çekme kaydı",
+          "Belirli üretici/atölye doğrulaması",
+          "Nesneye özgü menşe ve malzeme kanıtı"
+        ],
+        "en": [
+          "Practitioner interview or direct field observation",
+          "Documented consent scope and withdrawal route",
+          "Specific maker/workshop verification",
+          "Object-specific provenance and material evidence"
+        ],
+        "de": [
+          "Gespräch mit Praktizierenden oder direkte Feldbeobachtung",
+          "Dokumentierter Zustimmungsumfang und Widerrufsweg",
+          "Prüfung einer konkreten Person/Werkstatt",
+          "Objektbezogene Herkunfts- und Materialnachweise"
+        ]
+      }
+    }
+  ],
+  "field_records": [
+    {
+      "id": "AA-FIELD-EBRU-001",
+      "path": "field-records/AA-FIELD-EBRU-001.json",
+      "page_routes": {
+        "tr": "field-record-ebru.html",
+        "en": "field-record-ebru-en.html",
+        "de": "field-record-ebru-de.html"
+      },
+      "craft_family_id": "AA-C07",
+      "title": {
+        "tr": "Ebru geleneği — kaynak temelli ön saha dosyası",
+        "en": "Ebru tradition — source-led pre-fieldwork dossier",
+        "de": "Ebru-Tradition — quellenbasiertes Vor-Feldforschungsdossier"
+      },
+      "status": "public_desk_research_baseline",
+      "record_type": "tradition_level_pre_fieldwork_desk_research",
+      "claim_count": 8,
+      "claim_status_counts": {
+        "cross_checked": 5,
+        "source_recorded": 2,
+        "unverified": 1
+      },
+      "source_count": 4,
+      "source_ids": [
+        "SRC-UNESCO-00644",
+        "SRC-KTB-YAKEGM-EBRU",
+        "SRC-KTB-ANTALYA-EBRU",
+        "SRC-TICARET-ENCYCLOPEDIA-2021"
+      ],
+      "fieldwork_question_count": 8,
+      "evidence_limits": {
+        "field_visit_completed": false,
+        "practitioner_interview_completed": false,
+        "workshop_verified": false,
+        "maker_verified": false,
+        "specific_object_provenance_verified": false,
+        "product_stock_or_price_verified": false,
+        "commercial_authorisation_verified": false
+      }
+    },
+    {
+      "id": "AA-FIELD-CINI-001",
+      "path": "field-records/AA-FIELD-CINI-001.json",
+      "page_routes": {
+        "tr": "field-record-cini.html",
+        "en": "field-record-cini-en.html",
+        "de": "field-record-cini-de.html"
+      },
+      "craft_family_id": "AA-C01",
+      "title": {
+        "tr": "Çini zanaatı — kaynak temelli ön saha dosyası",
+        "en": "Çini-making tradition — source-led pre-fieldwork dossier",
+        "de": "Çini-Handwerk — quellenbasiertes Dossier vor der Feldforschung"
+      },
+      "status": "public_desk_research_baseline",
+      "record_type": "tradition_level_pre_fieldwork_desk_research",
+      "claim_count": 8,
+      "claim_status_counts": {
+        "cross_checked": 3,
+        "source_recorded": 4,
+        "unverified": 1
+      },
+      "source_count": 6,
+      "source_ids": [
+        "SRC-UNESCO-CINI-01058",
+        "SRC-UNESCO-CINI-DECISION",
+        "SRC-KTB-YAKEGM-CINI",
+        "SRC-KTB-YALOVA-CINI",
+        "SRC-KTB-TRADITIONAL-CLAY",
+        "SRC-SMITHSONIAN-CINI-2010"
+      ],
+      "fieldwork_question_count": 8,
+      "evidence_limits": {
+        "field_visit_completed": false,
+        "practitioner_interview_completed": false,
+        "workshop_verified": false,
+        "maker_verified": false,
+        "specific_object_provenance_verified": false,
+        "product_stock_or_price_verified": false,
+        "commercial_authorisation_verified": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-UNESCO-00644",
+      "title": "Ebru, Turkish art of marbling (No. 00644)",
+      "source_type": "unesco_intangible_heritage_entry",
+      "url": "https://ich.unesco.org/en/RL/ebru-turkish-art-of-marbling-00644",
+      "linked_field_record_ids": [
+        "AA-FIELD-EBRU-001"
+      ]
+    },
+    {
+      "id": "SRC-KTB-YAKEGM-EBRU",
+      "title": "Ebru: Turkish Art of Marbling",
+      "source_type": "government_cultural_heritage_inventory",
+      "url": "https://yakegm.ktb.gov.tr/TR-345124/ebru-turkish-art-of-marbling.html",
+      "linked_field_record_ids": [
+        "AA-FIELD-EBRU-001"
+      ]
+    },
+    {
+      "id": "SRC-KTB-ANTALYA-EBRU",
+      "title": "Ebru",
+      "source_type": "provincial_government_craft_description",
+      "url": "https://antalya.ktb.gov.tr/TR-67394/ebru.html",
+      "linked_field_record_ids": [
+        "AA-FIELD-EBRU-001"
+      ]
+    },
+    {
+      "id": "SRC-TICARET-ENCYCLOPEDIA-2021",
+      "title": "Ebru Sanatkârlığı / Marbling Craftsmanship",
+      "source_type": "government_published_academic_encyclopedia_chapter",
+      "url": "https://esnafkoop.ticaret.gov.tr/data/62307e0c13b8760724b36669/d14084deff1ab0b78b18b3ae96fd9cdc.pdf",
+      "linked_field_record_ids": [
+        "AA-FIELD-EBRU-001"
+      ]
+    },
+    {
+      "id": "SRC-UNESCO-CINI-01058",
+      "title": "Traditional craftsmanship of Çini-making (No. 01058)",
+      "source_type": "unesco_intangible_heritage_entry",
+      "url": "https://ich.unesco.org/en/RL/traditional-cini-making-01058",
+      "linked_field_record_ids": [
+        "AA-FIELD-CINI-001"
+      ]
+    },
+    {
+      "id": "SRC-UNESCO-CINI-DECISION",
+      "title": "Decision 11.COM 10.B.34 — Traditional craftsmanship of Çini-making",
+      "source_type": "unesco_intergovernmental_committee_decision",
+      "url": "https://ich.unesco.org/en/decisions/11.COM/10.B.34",
+      "linked_field_record_ids": [
+        "AA-FIELD-CINI-001"
+      ]
+    },
+    {
+      "id": "SRC-KTB-YAKEGM-CINI",
+      "title": "Geleneksel Çini Ustalığı",
+      "source_type": "government_cultural_heritage_inventory",
+      "url": "https://yakegm.ktb.gov.tr/TR-345131/geleneksel-cini-ustaligi.html",
+      "linked_field_record_ids": [
+        "AA-FIELD-CINI-001"
+      ]
+    },
+    {
+      "id": "SRC-KTB-YALOVA-CINI",
+      "title": "Çini",
+      "source_type": "provincial_government_craft_description",
+      "url": "https://yalova.ktb.gov.tr/TR-183887/cini.html",
+      "linked_field_record_ids": [
+        "AA-FIELD-CINI-001"
+      ]
+    },
+    {
+      "id": "SRC-KTB-TRADITIONAL-CLAY",
+      "title": "Traditional Arts Using Clay",
+      "source_type": "government_cultural_arts_overview",
+      "url": "https://www.ktb.gov.tr/EN-98720/traditional-arts-using-clay.html",
+      "linked_field_record_ids": [
+        "AA-FIELD-CINI-001"
+      ]
+    },
+    {
+      "id": "SRC-SMITHSONIAN-CINI-2010",
+      "title": "Modern Islamic Ceramics: Çini Traditions of Turkey",
+      "source_type": "museum_research_exhibition",
+      "url": "https://folklife.si.edu/online-exhibitions/modern-islamic-ceramics/smithsonian",
+      "linked_field_record_ids": [
+        "AA-FIELD-CINI-001"
+      ]
+    }
+  ],
+  "maker_records": [],
+  "object_passports": [],
+  "relationships": [
+    {
+      "from_type": "craft_family",
+      "from_id": "AA-C07",
+      "relation": "documented_by",
+      "to_type": "field_record",
+      "to_id": "AA-FIELD-EBRU-001",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "craft_family",
+      "from_id": "AA-C01",
+      "relation": "documented_by",
+      "to_type": "field_record",
+      "to_id": "AA-FIELD-CINI-001",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "field_record",
+      "from_id": "AA-FIELD-EBRU-001",
+      "relation": "supported_by",
+      "to_type": "source",
+      "to_id": "SRC-UNESCO-00644",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "field_record",
+      "from_id": "AA-FIELD-EBRU-001",
+      "relation": "supported_by",
+      "to_type": "source",
+      "to_id": "SRC-KTB-YAKEGM-EBRU",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "field_record",
+      "from_id": "AA-FIELD-EBRU-001",
+      "relation": "supported_by",
+      "to_type": "source",
+      "to_id": "SRC-KTB-ANTALYA-EBRU",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "field_record",
+      "from_id": "AA-FIELD-EBRU-001",
+      "relation": "supported_by",
+      "to_type": "source",
+      "to_id": "SRC-TICARET-ENCYCLOPEDIA-2021",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "field_record",
+      "from_id": "AA-FIELD-CINI-001",
+      "relation": "supported_by",
+      "to_type": "source",
+      "to_id": "SRC-UNESCO-CINI-01058",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "field_record",
+      "from_id": "AA-FIELD-CINI-001",
+      "relation": "supported_by",
+      "to_type": "source",
+      "to_id": "SRC-UNESCO-CINI-DECISION",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "field_record",
+      "from_id": "AA-FIELD-CINI-001",
+      "relation": "supported_by",
+      "to_type": "source",
+      "to_id": "SRC-KTB-YAKEGM-CINI",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "field_record",
+      "from_id": "AA-FIELD-CINI-001",
+      "relation": "supported_by",
+      "to_type": "source",
+      "to_id": "SRC-KTB-YALOVA-CINI",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "field_record",
+      "from_id": "AA-FIELD-CINI-001",
+      "relation": "supported_by",
+      "to_type": "source",
+      "to_id": "SRC-KTB-TRADITIONAL-CLAY",
+      "evidence_status": "source_recorded"
+    },
+    {
+      "from_type": "field_record",
+      "from_id": "AA-FIELD-CINI-001",
+      "relation": "supported_by",
+      "to_type": "source",
+      "to_id": "SRC-SMITHSONIAN-CINI-2010",
+      "evidence_status": "source_recorded"
+    }
+  ]
+}

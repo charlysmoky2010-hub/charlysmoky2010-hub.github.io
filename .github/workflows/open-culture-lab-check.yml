@@ -16,6 +16,11 @@ on:
       - "anatolian-atlas/field-record-template.json"
       - "anatolian-atlas/field-capture.html"
       - "anatolian-atlas/field-capture.js"
+      - "anatolian-atlas/evidence-register.html"
+      - "anatolian-atlas/evidence-registry.js"
+      - "anatolian-atlas/evidence-registry-data.json"
+      - "anatolian-atlas/schemas/evidence-registry.schema.json"
+      - "anatolian-atlas/EVIDENCE-MODEL.md"
       - "anatolian-atlas/field-records/AA-FIELD-EBRU-001.json"
       - "anatolian-atlas/field-record-ebru.html"
       - "anatolian-atlas/field-record-ebru-en.html"
@@ -57,6 +62,7 @@ jobs:
           node --check anatolian-atlas/open-lab-assistant.js
           node --check anatolian-atlas/heritage-register.js
           node --check anatolian-atlas/field-capture.js
+          node --check anatolian-atlas/evidence-registry.js
 
       - name: Validate craft data and UNESCO scope
         run: |
@@ -260,6 +266,73 @@ jobs:
           print("PASS: private note and permission-filtered public draft are separate")
           print("PASS: public draft never receives automatic publication approval")
           print("PASS: TR/EN/DE protocol, homepage navigation and sitemap")
+          PY
+
+      - name: Validate Atlas evidence graph and provenance model
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("anatolian-atlas")
+          registry = json.loads((root / "evidence-registry-data.json").read_text(encoding="utf-8"))
+          schema = json.loads((root / "schemas/evidence-registry.schema.json").read_text(encoding="utf-8"))
+          assert registry["schema"] == "anatolian-atlas-evidence-registry-v1"
+          assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+          assert schema["properties"]["schema"]["const"] == registry["schema"]
+          assert len(registry["craft_families"]) == 2
+          assert len(registry["field_records"]) == 2
+          assert len(registry["sources"]) == 10
+          assert registry["maker_records"] == [], "Do not invent maker records"
+          assert registry["object_passports"] == [], "Do not invent object passports"
+          records = {
+              "AA-FIELD-EBRU-001": json.loads((root / "field-records/AA-FIELD-EBRU-001.json").read_text(encoding="utf-8")),
+              "AA-FIELD-CINI-001": json.loads((root / "field-records/AA-FIELD-CINI-001.json").read_text(encoding="utf-8"))
+          }
+          for summary in registry["field_records"]:
+              source = records[summary["id"]]
+              assert summary["craft_family_id"] == source["craft_family_id"]
+              assert summary["claim_count"] == len(source["claims"])
+              assert summary["source_count"] == len(source["source_register"])
+              assert summary["fieldwork_question_count"] == len(source["fieldwork_questions"])
+              statuses = {}
+              for claim in source["claims"]:
+                  statuses[claim["claim_status"]] = statuses.get(claim["claim_status"], 0) + 1
+              assert summary["claim_status_counts"] == statuses
+              assert summary["source_ids"] == [x["source_id"] for x in source["source_register"]]
+              for key in ("field_visit_completed", "practitioner_interview_completed", "workshop_verified", "maker_verified", "specific_object_provenance_verified", "product_stock_or_price_verified", "commercial_authorisation_verified"):
+                  assert source["evidence_limits"][key] is False
+          nodes = {
+              "craft_family": {x["id"] for x in registry["craft_families"]},
+              "field_record": {x["id"] for x in registry["field_records"]},
+              "source": {x["id"] for x in registry["sources"]},
+              "maker": {x["maker_id"] for x in registry["maker_records"]},
+              "object_passport": {x["object_id"] for x in registry["object_passports"]}
+          }
+          for edge in registry["relationships"]:
+              assert edge["from_id"] in nodes[edge["from_type"]], f"Missing graph source node: {edge}"
+              assert edge["to_id"] in nodes[edge["to_type"]], f"Missing graph target node: {edge}"
+              assert edge["evidence_status"] != "unverified"
+          for craft in registry["craft_families"]:
+              assert craft["field_record_id"] in nodes["field_record"]
+              assert not craft["maker_record_ids"] and not craft["object_passport_ids"]
+          page = (root / "evidence-register.html").read_text(encoding="utf-8")
+          script = (root / "evidence-registry.js").read_text(encoding="utf-8")
+          assert '<html lang="tr">' in page and "evidence-registry.js" in page
+          assert "evidence-registry-data.json" in script
+          assert 'id="evidence-register-link"' in (root / "crafts.html").read_text(encoding="utf-8")
+          assert "evidenceRegistry:" in (root / "crafts.html").read_text(encoding="utf-8")
+          for filename in ("index.html","tr.html","de.html"):
+              assert "evidence-register.html?lang=" in (root / filename).read_text(encoding="utf-8")
+          assert "evidence-register.html?lang=tr" in Path("sitemap.xml").read_text(encoding="utf-8")
+          doc = (root / "EVIDENCE-MODEL.md").read_text(encoding="utf-8")
+          assert "Private notes" in doc or "Private field notes" in doc
+          assert "not automatically" in doc
+          print("PASS: Ebru and Çini graph summaries match source JSON")
+          print("PASS: all 12 graph relationships resolve to real nodes")
+          print("PASS: maker and object collections remain empty, not fabricated")
+          print("PASS: fieldwork, provenance and sales limits remain explicit")
+          print("PASS: evidence graph, catalogue and three homepages are linked")
+          print("PASS: maker/object model and safe publication process documented")
           PY
 
       - name: Validate public integrations and licence guardrails
