@@ -6,6 +6,7 @@ const base={
  craft:{family_id:"AA-C07",local_practice_name:null},
  place:{country:"Türkiye",region:null,district:null,permission:false},
  evidence:{basis:"public_source",observation_date:null,sources:[{title:"Source",url:"https://example.org/source",access_date:"2026-12-20"}]},
+ claims:[{claim_text:"This practice is described in the source.",source_indexes:[0],source_mapping_valid:true}],
  practice:null,practitioner:{public_name:null,workshop_name:null,interview_notes:null,direct_quotation:null},
  labour:null,object:{reference:null,description:null,provenance_evidence:null,stock_status:null,price:null},
  media:{photographs:[],audio_references:[]},
@@ -63,7 +64,15 @@ assert(proposal.object_passport_candidate.provenance_claims.every(x=>x.status===
 assert.equal(proposal.object_passport_candidate.commercial.availability,"unknown");
 assert.equal(proposal.object_passport_candidate.commercial.sales_permission,"not_requested");
 assert.equal(proposal.object_passport_candidate.commercial.price,null);
-assert.equal(proposal.proposed_source_references[0].linked_field_record_ids.length,0);
+assert.equal(proposal.field_record_candidate.schema,"anatolian-atlas-field-record-v1");
+assert.equal(proposal.field_record_candidate.review.review_status,"pending");
+assert.equal(proposal.field_record_candidate.review.publication_approved,false);
+assert.equal(proposal.field_record_candidate.claims[0].claim_status,"unverified");
+assert.deepEqual(proposal.field_record_candidate.claims[0].evidence_source_ids,[proposal.proposed_source_references[0].proposed_source_id]);
+assert.deepEqual(proposal.field_record_candidate.source_register[0].supports_claim_ids,[proposal.field_record_candidate.claims[0].claim_id]);
+assert.equal(proposal.proposed_source_references[0].linked_field_record_ids[0],proposal.field_record_candidate.record_id);
+assert.deepEqual(proposal.proposed_source_references[0].claim_mappings[0].claim_ids,[proposal.field_record_candidate.claims[0].claim_id]);
+assert.equal(proposal.proposed_source_references[0].mapping_status,"mapped");
 assert.equal(proposal.safety.automatic_registry_ingestion,false);
 assert(proposal.manual_integration_requirements.length>=6);
 console.log("PASS: registry proposal requires all checks, two distinct editors and explicit attestations");
