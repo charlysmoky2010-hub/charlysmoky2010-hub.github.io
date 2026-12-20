@@ -14,6 +14,8 @@ on:
       - "anatolian-atlas/fieldwork-protocol-en.html"
       - "anatolian-atlas/fieldwork-protocol-de.html"
       - "anatolian-atlas/field-record-template.json"
+      - "anatolian-atlas/field-capture.html"
+      - "anatolian-atlas/field-capture.js"
       - "anatolian-atlas/field-records/AA-FIELD-EBRU-001.json"
       - "anatolian-atlas/field-record-ebru.html"
       - "anatolian-atlas/field-record-ebru-en.html"
@@ -54,6 +56,7 @@ jobs:
           node --check anatolian-atlas/open-lab.js
           node --check anatolian-atlas/open-lab-assistant.js
           node --check anatolian-atlas/heritage-register.js
+          node --check anatolian-atlas/field-capture.js
 
       - name: Validate craft data and UNESCO scope
         run: |
@@ -222,6 +225,39 @@ jobs:
           print("PASS: 12 UNESCO entries are statically rendered in TR/EN/DE")
           print("PASS: filter script, home navigation and sitemap")
           print("PASS: three-language fieldwork protocol and consent-first blank record template")
+          PY
+
+      - name: Validate privacy-first field capture tool
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("anatolian-atlas/field-capture.html").read_text(encoding="utf-8")
+          js = Path("anatolian-atlas/field-capture.js").read_text(encoding="utf-8")
+          assert "connect-src 'none'" in html and "form-action 'none'" in html
+          assert 'src="./field-capture.js"' in html
+          assert "localStorage" not in js and "sessionStorage" not in js
+          assert "XMLHttpRequest" not in js and "sendBeacon" not in js
+          assert not re.search(r"\\bfetch\\s*\\(", js)
+          assert "anatolian-atlas-field-note-private-v1" in js
+          assert "anatolian-atlas-public-field-draft-v1" in js
+          assert "publication_approved:false" in js
+          for flag in ("scope","withdrawal","notesConsent","interviewConsent","nameConsent","workshopConsent","placeConsent","quoteConsent","imageConsent","audioConsent","labourConsent","provenanceConsent","commerceConsent"):
+              tag = re.search(r'<input type="checkbox" id="' + flag + r'"[^>]*>', html)
+              assert tag and "checked" not in tag.group(0), f"{flag} must default to false"
+          for forbidden in ("government_id","private_home_address","personal_phone","bank_details"):
+              assert forbidden not in html
+          for filename,link in (("fieldwork-protocol.html","field-capture.html?lang=tr"),("fieldwork-protocol-en.html","field-capture.html?lang=en"),("fieldwork-protocol-de.html","field-capture.html?lang=de")):
+              assert link in Path("anatolian-atlas/"+filename).read_text(encoding="utf-8")
+          for filename in ("index.html","tr.html","de.html"):
+              assert "field-capture.html?lang=" in Path("anatolian-atlas/"+filename).read_text(encoding="utf-8")
+          assert "field-capture.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          print("PASS: capture tool uses a restrictive no-network CSP")
+          print("PASS: no local/session storage or network submission APIs")
+          print("PASS: all publication permissions default to false")
+          print("PASS: private note and permission-filtered public draft are separate")
+          print("PASS: public draft never receives automatic publication approval")
+          print("PASS: TR/EN/DE protocol, homepage navigation and sitemap")
           PY
 
       - name: Validate public integrations and licence guardrails
