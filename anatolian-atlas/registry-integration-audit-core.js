@@ -203,7 +203,7 @@
         });
       }
       if(!isObject(fieldCandidate.review)||fieldCandidate.review.review_status!=="pending"||fieldCandidate.review.publication_approved!==false||fieldCandidate.review.independent_field_verification!==false)push(errors,"FIELD_RECORD_REVIEW_STATE","proposal.field_record_candidate.review","Field-record review must remain pending, unverified and not approved.");
-      if(!Array.isArray(fieldCandidate.evidence_limits)||isObject(fieldCandidate.evidence_limits)===false)push(errors,"FIELD_RECORD_EVIDENCE_LIMITS","proposal.field_record_candidate.evidence_limits","Evidence limits must be an explicit object.");
+      if(!isObject(fieldCandidate.evidence_limits))push(errors,"FIELD_RECORD_EVIDENCE_LIMITS","proposal.field_record_candidate.evidence_limits","Evidence limits must be an explicit object.");
       if(fieldCandidate.consent?.evidence_reference!==null)push(errors,"FIELD_RECORD_PRIVATE_CONSENT_REF","proposal.field_record_candidate.consent.evidence_reference","Private consent evidence references must not be copied into a public candidate.");
     }
     const maker=proposal.maker_record_candidate;
