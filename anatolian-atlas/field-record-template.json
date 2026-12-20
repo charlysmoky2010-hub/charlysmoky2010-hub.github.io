@@ -1,0 +1,113 @@
+{
+  "schema": "anatolian-atlas-field-record-template-v1",
+  "status": "draft",
+  "created_for": "Anatolian Atlas documentation workflow",
+  "data_minimisation": {
+    "principle": "Document the craft practice first. Add identifiable person or workshop details only after explicit, recorded consent.",
+    "forbidden_by_default": [
+      "government_id",
+      "private_home_address",
+      "personal_phone",
+      "personal_email",
+      "date_of_birth",
+      "bank_details",
+      "private_customer_data"
+    ],
+    "public_location_precision": "district_or_region_only_unless_a_public_workshop_address_is_explicitly_authorised"
+  },
+  "craft": {
+    "atlas_family_id": null,
+    "local_practice_name": null,
+    "language_or_variant": null,
+    "description": null
+  },
+  "place": {
+    "country": "Türkiye",
+    "province_or_region": null,
+    "district": null,
+    "location_status": "unverified",
+    "place_evidence_refs": []
+  },
+  "process": {
+    "steps": [],
+    "materials": [],
+    "tools": [],
+    "skills_and_decisions": [],
+    "seasonal_or_contextual_factors": null,
+    "time_and_labour_context": "not_recorded"
+  },
+  "labour_and_transmission": {
+    "roles_observed_or_reported": [],
+    "training_or_apprenticeship_path": null,
+    "knowledge_transfer_context": null,
+    "labour_conditions": "not_recorded",
+    "compensation_or_price_context": "not_recorded",
+    "publication_requires_consent": true
+  },
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "source_type": "primary_document | practitioner_account | interview | museum_record | scholarly_work | public_archive | other",
+      "title_or_description": null,
+      "author_or_publisher": null,
+      "publication_or_capture_date": null,
+      "url": null,
+      "access_date": null,
+      "licence_or_rights_status": "unknown",
+      "notes": null,
+      "supports_claim_ids": []
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-001",
+      "statement": null,
+      "claim_status": "unverified",
+      "evidence_source_ids": [],
+      "reviewer_note": null
+    }
+  ],
+  "media": [
+    {
+      "media_id": "MED-001",
+      "description": null,
+      "creator_or_rightsholder": null,
+      "source_url": null,
+      "licence_or_permission": "not_cleared",
+      "attribution_text": null,
+      "publication_consent": "not_requested"
+    }
+  ],
+  "consent": {
+    "identifiable_person_or_workshop_included": false,
+    "interview_consent": "not_requested",
+    "name_publication_consent": "not_requested",
+    "image_or_audio_publication_consent": "not_requested",
+    "scope_and_withdrawal_explained": false,
+    "evidence_reference": null
+  },
+  "review": {
+    "review_status": "draft",
+    "independent_cross_check": false,
+    "reviewer": null,
+    "review_date": null,
+    "open_questions": [],
+    "publication_approved": false
+  },
+  "publication_gate": [
+    "Every factual claim has a traceable source or is labelled as a reported account.",
+    "Place and provenance claims are not inferred from craft association alone.",
+    "Person and workshop identifiers are published only with explicit consent.",
+    "Every image/audio item has a documented rights basis and attribution.",
+    "Unknowns, disagreements and unverified claims remain visible.",
+    "No product, stock, price, sales permission or delivery claim is inferred from a heritage record."
+  ],
+  "allowed_claim_statuses": [
+    "unverified",
+    "source_recorded",
+    "practitioner_reported",
+    "cross_checked",
+    "expert_reviewed"
+  ],
+  "notes": "Blank reusable template only. It contains no real maker, workshop, interview or product data."
+}
