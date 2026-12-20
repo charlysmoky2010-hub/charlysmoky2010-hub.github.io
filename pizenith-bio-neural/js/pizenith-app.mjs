@@ -1,9 +1,9 @@
 import { PizenithBioNeuralCore, summarizeGroupSpikes } from "./pizenith-core.mjs";
 
 const SOURCE_COMMIT = "9191824d17871b7851645782d53d23f213ddb938";
-const SOURCE_ROOT = \`https://raw.githubusercontent.com/snedea/flybrain/\${SOURCE_COMMIT}\`;
-const META_URL = \`\${SOURCE_ROOT}/data/neuron_meta.json\`;
-const CONNECTOME_URL = \`\${SOURCE_ROOT}/data/connectome.bin.gz\`;
+const SOURCE_ROOT = "https://raw.githubusercontent.com/snedea/flybrain/" + SOURCE_COMMIT;
+const META_URL = SOURCE_ROOT + "/data/neuron_meta.json";
+const CONNECTOME_URL = SOURCE_ROOT + "/data/connectome.bin.gz";
 const $ = selector => document.querySelector(selector);
 const state = {
   worker: null, meta: null, groupIndices: [], stimuli: {},
@@ -28,7 +28,7 @@ function renderCore(record) {
   $("#phi-count").textContent = state.core.phiResonances;
   $("#brain-drive").textContent = (record.connectomeDrive * 100).toFixed(1) + "%";
   for (const region of ["sensory", "central", "drives", "motor"]) {
-    const value = (record[region] * 100);
+    const value = record[region] * 100;
     $("#region-" + region).textContent = value.toFixed(2) + "%";
     $("#bar-" + region).style.width = Math.min(100, value).toFixed(2) + "%";
   }
@@ -104,7 +104,9 @@ function handleWorkerMessage(event) {
   }
   if (data.type === "stats") {
     $("#worker-stats").textContent =
-      \`\${Number(data.firedNeurons || 0).toLocaleString()} firing · \${Number(data.activeNeurons || 0).toLocaleString()} active · \${Number(data.avgTickMs || 0).toFixed(2)} ms/tick\`;
+      Number(data.firedNeurons || 0).toLocaleString() + " firing · " +
+      Number(data.activeNeurons || 0).toLocaleString() + " active · " +
+      Number(data.avgTickMs || 0).toFixed(2) + " ms/tick";
     return;
   }
   if (data.type === "error") setStatus("Neural worker error: " + data.message, "error");
