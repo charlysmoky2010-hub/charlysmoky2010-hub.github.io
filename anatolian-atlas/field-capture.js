@@ -53,6 +53,7 @@ document.querySelectorAll("#craft option").forEach((option,index)=>{option.textC
 document.title="Anatolian Atlas — "+({tr:"Saha Kayıt Masası",en:"Field Capture Desk",de:"Feldnotiz-Werkbank"}[lang]);
 document.querySelectorAll("[data-i18n]").forEach(n=>{const k=n.dataset.i18n;if(T[k])n.textContent=T[k];});
 document.querySelectorAll("[data-lang]").forEach(n=>{if(n.dataset.lang===lang)n.setAttribute("aria-current","page");});
+const reviewDeskNav=document.getElementById("reviewDeskNav");if(reviewDeskNav){reviewDeskNav.textContent=lang==="tr"?"Taslak inceleme":lang==="de"?"Entwurfsprüfung":"Draft review";reviewDeskNav.href="./review-desk.html?lang="+lang;}
 const $=id=>document.getElementById(id), nodes=[...document.querySelectorAll("[data-field]")], status=$("status");
 const now=new Date(),date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-"),time=String(now.getHours()).padStart(2,"0")+String(now.getMinutes()).padStart(2,"0");
 $("recordId").value="AA-NOTE-"+date.replaceAll("-","")+"-"+time;$("recordDate").value=date;
