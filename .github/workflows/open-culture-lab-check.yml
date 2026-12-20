@@ -7,6 +7,10 @@ on:
       - "anatolian-atlas/crafts.html"
       - "anatolian-atlas/crafts-data.json"
       - "anatolian-atlas/heritage-register.html"
+      - "anatolian-atlas/heritage-register-en.html"
+      - "anatolian-atlas/heritage-register-de.html"
+      - "anatolian-atlas/heritage-register.js"
+      - "sitemap.xml"
       - "anatolian-atlas/heritage-register-data.json"
       - "anatolian-atlas/index.html"
       - "anatolian-atlas/de.html"
@@ -37,6 +41,7 @@ jobs:
         run: |
           node --check anatolian-atlas/open-lab.js
           node --check anatolian-atlas/open-lab-assistant.js
+          node --check anatolian-atlas/heritage-register.js
 
       - name: Validate craft data and UNESCO scope
         run: |
@@ -103,14 +108,27 @@ jobs:
                   assert record["scope"].get(language)
           assert sum(1 for r in data["records"] if r["kind"] == "urgent") == 1
           page = Path("anatolian-atlas/heritage-register.html").read_text(encoding="utf-8")
-          assert "heritage-register-data.json" in page
+          assert "reg-grid" in page and "heritage-register.js" in page
+          for language, filename in (("en", "heritage-register-en.html"), ("de", "heritage-register-de.html"), ("tr", "heritage-register.html")):
+              html = Path("anatolian-atlas/" + filename).read_text(encoding="utf-8")
+              assert f'<html lang="{language}">' in html
+              assert html.count('class="reg-card"') == 12
+              assert "heritage-register.js" in html
+          assert "heritage-register.js" in Path("anatolian-atlas/heritage-register.html").read_text(encoding="utf-8")
+          for record in data["records"]:
+              assert record["id"] in page
+              assert record["url"] in page
           assert all(x in page for x in ('data-lang="tr"','data-lang="en"','data-lang="de"'))
           for language in ("en", "de", "tr"):
               home = Path(f"anatolian-atlas/{'index.html' if language == 'en' else 'de.html' if language == 'de' else 'tr.html'}").read_text(encoding="utf-8")
-              assert f"heritage-register.html?lang={language}" in home
+              assert f'href="{("heritage-register-en.html" if language == "en" else "heritage-register-de.html" if language == "de" else "heritage-register.html")}"' in home
           print("PASS: 12 unique UNESCO heritage entries")
           print("PASS: TR/EN/DE titles, summaries and scope statements")
-          print("PASS: register linked from the three language homepages")
+                    assert "heritage-register-en.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          assert "heritage-register-de.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          assert "heritage-register.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          print("PASS: 12 UNESCO entries are statically rendered in TR/EN/DE")
+          print("PASS: filter script, home navigation and sitemap")
           PY
 
       - name: Validate public integrations and licence guardrails
