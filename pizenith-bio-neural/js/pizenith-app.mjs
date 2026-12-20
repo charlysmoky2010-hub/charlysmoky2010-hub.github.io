@@ -181,7 +181,10 @@ async function flushCloudQueue(force = false) {
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    setCloudStatus("Cloud write paused: " + message + ". The unsent batch remains in this page's memory.", "error");
+    setCloudStatus("Cloud write paused: " + message + ". The unsent batch remains in this page's memory; retry scheduled.", "error");
+    if (state.cloudEnabled && state.cloudQueue.length) {
+      setTimeout(() => { void flushCloudQueue(true); }, 9000);
+    }
   } finally {
     state.cloudSending = false;
   }
