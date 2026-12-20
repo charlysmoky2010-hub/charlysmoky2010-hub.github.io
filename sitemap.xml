@@ -77,4 +77,14 @@
   </url>
   <url><loc>https://charlysmoky2010-hub.github.io/anatolian-atlas/fieldwork-protocol-en.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://charlysmoky2010-hub.github.io/anatolian-atlas/fieldwork-protocol-de.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url>
+    <loc>https://charlysmoky2010-hub.github.io/anatolian-atlas/field-record-ebru.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/field-record-ebru.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/field-record-ebru-en.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/field-record-ebru-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/field-record-ebru-en.html"/>
+  </url>
+  <url><loc>https://charlysmoky2010-hub.github.io/anatolian-atlas/field-record-ebru-en.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://charlysmoky2010-hub.github.io/anatolian-atlas/field-record-ebru-de.html</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
