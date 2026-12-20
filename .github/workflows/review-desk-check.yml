@@ -1,0 +1,55 @@
+name: Anatolian Atlas editorial review desk checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "anatolian-atlas/review-desk.html"
+      - "anatolian-atlas/review-desk.js"
+      - "anatolian-atlas/review-desk-core.js"
+      - "anatolian-atlas/review-desk-tests.cjs"
+      - "anatolian-atlas/REVIEW-DESK.md"
+      - "anatolian-atlas/evidence-register.html"
+      - "anatolian-atlas/field-capture.html"
+      - "sitemap.xml"
+      - ".github/workflows/review-desk-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check anatolian-atlas/review-desk-core.js
+          node --check anatolian-atlas/review-desk.js
+      - name: Run review desk tests
+        run: node anatolian-atlas/review-desk-tests.cjs
+      - name: Check local-only and publication guardrails
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("anatolian-atlas/review-desk.html").read_text(encoding="utf-8")
+          js = Path("anatolian-atlas/review-desk.js").read_text(encoding="utf-8")
+          core = Path("anatolian-atlas/review-desk-core.js").read_text(encoding="utf-8")
+          doc = Path("anatolian-atlas/REVIEW-DESK.md").read_text(encoding="utf-8")
+          assert "connect-src 'none'" in html
+          assert "anatolian-atlas-field-note-private-v1" in core
+          assert "draft_requires_editorial_review" in core
+          assert 'publication_approved!==false' in core
+          assert "registry_changed:false" in core
+          assert "URL.createObjectURL" in js
+          assert "fetch(" not in js and "XMLHttpRequest" not in js and "WebSocket" not in js
+          assert "review-desk.html" in Path("anatolian-atlas/evidence-register.html").read_text(encoding="utf-8")
+          assert "review-desk.html" in Path("anatolian-atlas/field-capture.html").read_text(encoding="utf-8")
+          assert "review-desk.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          assert "never grants publication approval" in doc
+          print("PASS: review desk is local-only, private-note rejecting, linked and non-publishing")
+          PY
