@@ -86,6 +86,8 @@ jobs:
           assert "fetch(" not in audit_js and "XMLHttpRequest" not in audit_js and "WebSocket" not in audit_js
           assert "automatic_ingestion:false" in audit_core
           assert "FIELD_SOURCE_CLAIM_MISMATCH" in audit_core
+          assert "fieldRecordCandidate" in Path("anatolian-atlas/schemas/evidence-registry.schema.json").read_text(encoding="utf-8")
+          assert "SCHEMA_PATTERN" in audit_core and "SCHEMA_UNIQUE_ITEMS" in audit_core
           assert "FIELD_CLAIM_UNMAPPED" in audit_core
           assert "publication_approved:false" in audit_core and "registry_changed:false" in audit_core
           assert "registry-integration-audit.html" in Path("anatolian-atlas/review-desk.html").read_text(encoding="utf-8")
