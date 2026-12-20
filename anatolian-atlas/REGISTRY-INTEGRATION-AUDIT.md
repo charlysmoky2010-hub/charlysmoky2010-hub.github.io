@@ -18,7 +18,7 @@ This is a browser-only preflight tool between the editorial proposal package and
 - The supplied registry against the repository's actual JSON Schema, including required properties, value types, enums, dates, URI format and additional-property restrictions.
 - Existing registry ID uniqueness and graph references between craft families, field records, sources, makers, objects and relationships.
 - Candidate source, maker and object IDs against existing and proposed IDs.
-- A pending field-record candidate, its required record sections, unique claim IDs, pending review state and explicit evidence limits.
+- A pending field-record candidate validated against `$defs.fieldRecordCandidate` in the official registry schema, including the complete section structure, nested data types, date formats, ID patterns, allowed values and no-extra-property rules.
 - Source links to the field-record candidate and exact claim-level mappings in both directions: each claim lists its supporting proposed source IDs, and each source lists the exact claim IDs it is said to support.
 - Candidate source-register entries against the proposed source list, including matching IDs and claim mappings.
 - Maker source references, object-specific evidence references, unverified provenance status, null maker attribution, and conservative commercial defaults.
@@ -26,7 +26,7 @@ This is a browser-only preflight tool between the editorial proposal package and
 
 ## Remaining integration requirements
 
-The proposal builder now creates a full field-record candidate and maps user-entered claim rows to the numbered source entries in the same draft. A user-declared mapping is not treated as source verification: every claim remains `unverified` and a human editor must read the source and verify the exact statement. The auditor can detect missing or inconsistent mappings, but the live registry summary does not contain the complete claim-ID catalogue from every field-record JSON. A maintainer must therefore still check candidate field-record and claim IDs against the full repository files before integration.
+The proposal builder now creates a full field-record candidate and maps user-entered claim rows to the numbered source entries in the same draft. The preflight validates this candidate against the field-record JSON Schema definition bundled in `schemas/evidence-registry.schema.json`. A user-declared mapping is not treated as source verification: every claim remains `unverified` and a human editor must read the source and verify the exact statement. The auditor can detect missing or inconsistent mappings, but the live registry summary does not contain the complete claim-ID catalogue from every field-record JSON. A maintainer must therefore still check candidate field-record and claim IDs against the full repository files before integration.
 
 If a claim has no mapped source, the preflight reports a blocker. If a maker candidate is present, it still needs specific maker evidence rather than general craft sources. Object-specific provenance claims still need their own attributable evidence and remain `unverified`.
 
