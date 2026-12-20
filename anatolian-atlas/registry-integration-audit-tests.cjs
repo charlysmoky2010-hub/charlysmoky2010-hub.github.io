@@ -6,33 +6,58 @@ const Audit=globalThis.AtlasRegistryAudit;
 const registry=JSON.parse(fs.readFileSync(path.join(__dirname,"evidence-registry-data.json"),"utf8"));
 const schema=JSON.parse(fs.readFileSync(path.join(__dirname,"schemas/evidence-registry.schema.json"),"utf8"));
 const sourceId="SRC-AA-NOTE-TEST-01-01";
+const fieldId="AA-FIELD-DRAFT-AA-NOTE-TEST-01";
+const claimId="CLM-DRAFT-AA-NOTE-TEST-01-001";
 function proposal(){
+ const claim={claim_id:claimId,statement:{tr:"Test claim about a submitted craft practice.",en:"",de:""},claim_status:"unverified",evidence_source_ids:[]};
+ const source={source_id:sourceId,source_type:"fieldwork_reference_candidate",title:"Test source",author_or_publisher:null,publication_or_inscription_date:null,url:"https://example.org/source",access_date:"2026-12-20",rights_status:"pending_editorial_rights_check",supports_claim_ids:[]};
+ const fieldRecord={
+  schema:"anatolian-atlas-field-record-v1",record_id:fieldId,version:1,record_date:"2026-12-20",updated_date:"2026-12-20",
+  status:"draft_requires_editorial_review",record_type:"anonymous_submission_pre_fieldwork_draft",craft_family_id:"AA-C07",
+  title:{tr:"Saha kayıt taslağı",en:"Field record draft",de:"Felddatensatz-Entwurf"},
+  scope:{tr:"Unreviewed draft.",en:"Unreviewed draft.",de:"Ungeprüfter Entwurf."},
+  evidence_limits:{field_visit_completed:false,practitioner_interview_completed:false,workshop_verified:false,maker_verified:false,specific_object_provenance_verified:false,current_material_batch_verified:false,product_stock_or_price_verified:false,commercial_authorisation_verified:false,images_reproduced:false,statement:{tr:"Draft only",en:"Draft only",de:"Nur Entwurf"}},
+  craft:{local_practice_name:null,language_or_variant:null,description:{tr:"",en:"",de:""}},
+  place:{country:"Türkiye",province_or_region:null,district:null,location_status:"national_scope_only_no_local_site_verified",place_evidence_refs:[],note:{tr:"",en:"",de:""}},
+  documented_process_overview:{tr:[],en:[],de:[],caveat:{tr:"",en:"",de:""}},
+  materials_and_tools:[],technique_families_source_recorded:[],
+  labour_and_transmission:{transmission:{tr:"",en:"",de:""},roles_source_recorded:[],working_time:"not_recorded",compensation_or_price:"not_recorded",labour_conditions:"not_recorded",current_market_status:"not_researched",source_ids:[]},
+  historical_context:{tr:"",en:"",de:""},claims:[claim],fieldwork_questions:[],
+  labour_and_economy:{status:"not_collected",note:{tr:"",en:"",de:""}},media:[],
+  consent:{identifiable_person_or_workshop_included:false,interview_consent:"not_applicable_no_interview",name_publication_consent:"not_applicable_no_person_named",image_or_audio_publication_consent:"not_applicable_no_media_reproduced",scope_and_withdrawal_explained:true,evidence_reference:null},
+  review:{review_status:"pending",independent_field_verification:false,reviewer:null,review_date:null,publication_approved:false,approval_scope:"Draft only",open_questions:[]},
+  source_register:[source],
+  publication_note:{tr:"Not approved",en:"Not approved",de:"Nicht freigegeben"}
+ };
  return {
   schema:"anatolian-atlas-registry-change-proposal-v1",proposal_id:"AA-PROPOSAL-TEST",created_at:"2026-12-20T12:00:00.000Z",
   proposal_status:"ready_for_manual_registry_editor",
-  based_on:{draft_record_id:"AA-NOTE-TEST-01",craft_family_id:"AA-C07",evidence_basis:"public_source"},
+  based_on:{draft_record_id:"AA-NOTE-TEST-01",field_record_candidate_id:fieldId,craft_family_id:"AA-C07",evidence_basis:"public_source"},
   editorial_attestation:{primary_reviewer_reference:"ED-01",independent_reviewer_reference:"ED-02",independent_review_confirmed:true,authority_confirmed:true,checklist_ids:["check_1","check_2","check_3","check_4","check_5","check_6","check_7"],editorial_decision:"proposal_prepared_not_published"},
-  proposed_source_references:[{proposed_source_id:sourceId,title:"Test source",url:"https://example.org/source",access_date:"2026-12-20",proposed_source_type:"fieldwork_reference_candidate",linked_field_record_ids:[],mapping_status:"needs_claim_and_field_record_mapping"}],
+  field_record_candidate:fieldRecord,
+  proposed_source_references:[{proposed_source_id:sourceId,title:"Test source",url:"https://example.org/source",access_date:"2026-12-20",proposed_source_type:"fieldwork_reference_candidate",linked_field_record_ids:[fieldId],claim_mappings:[],mapping_status:"needs_claim_mapping"}],
   maker_record_candidate:null,object_passport_candidate:null,
   safety:{private_researcher_notes_included:false,consent_evidence_reference_included:false,automatic_registry_ingestion:false,automatic_publication:false,registry_changed:false,publication_approved:false,id_collision_check_required:true},
   manual_integration_requirements:["Create a field record and map each source to claims."]
  };
 }
+function mapFirstClaim(p){
+ p.field_record_candidate.claims[0].evidence_source_ids=[sourceId];
+ p.field_record_candidate.source_register[0].supports_claim_ids=[claimId];
+ p.proposed_source_references[0].claim_mappings=[{field_record_id:fieldId,claim_ids:[claimId]}];
+ p.proposed_source_references[0].mapping_status="mapped";
+ return p;
+}
 const original=JSON.stringify(registry);
 const invalid=Audit.audit(registry,proposal(),schema);
 assert.equal(invalid.status,"manual_mapping_required");
-assert(invalid.blockers.some(x=>x.code==="FIELD_RECORD_NOT_CREATED"));
-assert(invalid.blockers.some(x=>x.code==="SOURCE_FIELD_MAPPING_MISSING"));
+assert(invalid.blockers.some(x=>x.code==="FIELD_CLAIM_UNMAPPED"));
 assert(invalid.blockers.some(x=>x.code==="SOURCE_CLAIM_MAPPING_MISSING"));
 assert.equal(invalid.publication_approved,false);
 assert.equal(invalid.registry_changed,false);
 assert.equal(JSON.stringify(registry),original,"audit must not mutate supplied registry");
 
-const mapped=proposal();
-mapped.based_on.draft_record_id="AA-FIELD-EBRU-001";
-mapped.proposed_source_references[0].linked_field_record_ids=["AA-FIELD-EBRU-001"];
-mapped.proposed_source_references[0].claim_mappings=[{field_record_id:"AA-FIELD-EBRU-001",claim_ids:["EBRU-CLAIM-01"]}];
-mapped.proposed_source_references[0].mapping_status="mapped";
+const mapped=mapFirstClaim(proposal());
 let result=Audit.audit(registry,mapped,schema);
 assert.equal(result.status,"ready_for_manual_editor_review");
 assert.equal(result.errors.length,0);
@@ -41,12 +66,27 @@ const collision=proposal();collision.proposed_source_references[0].proposed_sour
 result=Audit.audit(registry,collision,schema);
 assert(result.errors.some(x=>x.code==="ID_COLLISION"),"existing IDs must block candidate reuse");
 
-const dangling=proposal();dangling.proposed_source_references[0].linked_field_record_ids=["AA-FIELD-MISSING"];
-dangling.proposed_source_references[0].claim_mappings=[{field_record_id:"AA-FIELD-MISSING",claim_ids:["C-1"]}];
+const dangling=proposal();
+dangling.proposed_source_references[0].linked_field_record_ids=["AA-FIELD-MISSING"];
+dangling.proposed_source_references[0].claim_mappings=[{field_record_id:"AA-FIELD-MISSING",claim_ids:[claimId]}];
 dangling.proposed_source_references[0].mapping_status="mapped";
 result=Audit.audit(registry,dangling,schema);
 assert(result.errors.some(x=>x.code==="SOURCE_FIELD_DANGLING"));
 assert(result.errors.some(x=>x.code==="CLAIM_FIELD_MISSING"));
+
+const noField=proposal();delete noField.field_record_candidate;
+result=Audit.audit(registry,noField,schema);
+assert(result.blockers.some(x=>x.code==="FIELD_RECORD_CANDIDATE_MISSING"));
+
+const tamperedMap=mapFirstClaim(proposal());
+tamperedMap.field_record_candidate.source_register[0].supports_claim_ids=[];
+result=Audit.audit(registry,tamperedMap,schema);
+assert(result.errors.some(x=>x.code==="FIELD_SOURCE_CLAIM_MISMATCH"),"candidate source register and claims must agree");
+
+const promoted=mapFirstClaim(proposal());
+promoted.field_record_candidate.claims[0].claim_status="cross_checked";
+result=Audit.audit(registry,promoted,schema);
+assert(result.errors.some(x=>x.code==="FIELD_CLAIM_PROMOTION"),"claims may not be promoted automatically");
 
 const noSourceMap=proposal();
 noSourceMap.maker_record_candidate={
@@ -59,11 +99,7 @@ noSourceMap.maker_record_candidate={
 result=Audit.audit(registry,noSourceMap,schema);
 assert(result.blockers.some(x=>x.code==="MAKER_SOURCE_MAPPING_MISSING"));
 
-const objectProposal=proposal();
-objectProposal.based_on.draft_record_id="AA-FIELD-EBRU-001";
-objectProposal.proposed_source_references[0].linked_field_record_ids=["AA-FIELD-EBRU-001"];
-objectProposal.proposed_source_references[0].claim_mappings=[{field_record_id:"AA-FIELD-EBRU-001",claim_ids:["EBRU-CLAIM-01"]}];
-objectProposal.proposed_source_references[0].mapping_status="mapped";
+const objectProposal=mapFirstClaim(proposal());
 objectProposal.object_passport_candidate={
  schema:"anatolian-atlas-object-passport-v1",object_id:"AA-OBJECT-TEST",craft_family_id:"AA-C07",maker_id:null,status:"evidence_pending",description:"Test object",
  materials:[],process:[],provenance_claims:[{claim:"Object-specific origin needs checking",status:"unverified",evidence_ids:[]}],
@@ -92,8 +128,9 @@ const report=Audit.report(Audit.audit(registry,proposal(),schema));
 assert.equal(report.decision,"not_approved");assert.equal(report.publication_approved,false);assert.equal(report.registry_changed,false);assert.equal(report.automatic_ingestion,false);
 assert(!JSON.stringify(report).includes("Test source"),"report must not copy draft or source free text");
 console.log("PASS: live registry matches the supplied JSON Schema and its graph references");
-console.log("PASS: missing field-record and claim mappings are blocked");
-console.log("PASS: ID collisions, dangling links and unsafe publication flags are blocked");
-console.log("PASS: maker/object candidates remain pending and maker attribution is not inferred");
-console.log("PASS: mapped proposal can pass preflight without changing or approving the live registry");
+console.log("PASS: proposed field record, claims and source mappings are checked in both directions");
+console.log("PASS: missing field-record and claim mappings, ID collisions and dangling links are blocked");
+console.log("PASS: claim promotion, unsafe publication flags and inferred object authorship are blocked");
+console.log("PASS: maker/object candidates remain pending and require independent evidence");
+console.log("PASS: fully mapped proposal passes preflight without changing or approving the live registry");
 console.log("PASS: audit report excludes source and draft free text");
