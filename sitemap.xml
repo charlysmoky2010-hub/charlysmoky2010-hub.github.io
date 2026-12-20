@@ -67,4 +67,14 @@
   </url>
   <url><loc>https://charlysmoky2010-hub.github.io/anatolian-atlas/heritage-register-en.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://charlysmoky2010-hub.github.io/anatolian-atlas/heritage-register-de.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url>
+    <loc>https://charlysmoky2010-hub.github.io/anatolian-atlas/fieldwork-protocol.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/fieldwork-protocol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/fieldwork-protocol-en.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/fieldwork-protocol-de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/fieldwork-protocol-en.html"/>
+  </url>
+  <url><loc>https://charlysmoky2010-hub.github.io/anatolian-atlas/fieldwork-protocol-en.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://charlysmoky2010-hub.github.io/anatolian-atlas/fieldwork-protocol-de.html</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
