@@ -30,6 +30,14 @@ The proposal builder now creates a full field-record candidate and maps user-ent
 
 If a claim has no mapped source, the preflight reports a blocker. If a maker candidate is present, it still needs specific maker evidence rather than general craft sources. Object-specific provenance claims still need their own attributable evidence and remain `unverified`.
 
+## Manual maintainer handoff
+
+After a clean preflight with zero errors and zero blockers, the page enables a separate manual integration handoff download. It contains the candidate field-record file, proposed source nodes, claim/source mappings and proposed field-record-to-source relationships. The proposed relationship evidence state remains unverified.
+
+The handoff is not a registry patch and is not applied. Its public_registry_changes section has apply: false, authorised: false, publication_approved: false, registry_changed: false and empty mutation arrays. The existing public registry field-record catalogue is reserved for published desk-research baselines; a draft candidate must not be added there while its status is draft_requires_editorial_review.
+
+The suggested file path is a maintainer handoff hint only. A maintainer must separately review all evidence, rights, consent, cultural framing, claim statuses and public-page preparation before deciding whether any public registry update is appropriate.
+
 ## Decision boundary
 
 A clean preflight means only “ready for manual editor review.” This tool does not add records to the registry. It does not approve publication, verify consent, prove identity, grant rights, authorise sales, or establish that a maker created a particular object. Maker review remains pending; object provenance claims remain unverified; commercial availability remains unknown. No patch is applied and no file is changed. An authorised maintainer must still prepare, review and commit any registry update.
