@@ -44,6 +44,9 @@ jobs:
           assert len(data["crafts"]) == 14, "Expected 14 craft families"
           assert data["sourceAuditDate"] == "2026-12-20"
           assert set(data["sourceAuditNote"]) == {"en", "de", "tr"}
+          page = Path("anatolian-atlas/crafts.html").read_text(encoding="utf-8")
+          assert 'id="source-audit-note"' in page
+          assert 'data?.sourceAuditNote?.[lang]' in page
           records = [item for craft in data["crafts"] for item in craft.get("unesco", [])]
           assert len(records) == 12, "Expected 12 UNESCO references"
           for craft in data["crafts"]:
