@@ -226,7 +226,7 @@ function renderLabels(){
   $("empty-state").textContent=t.noResults;
   $("truth-note").innerHTML="<strong>"+esc(t.truth.split(". ")[0])+".</strong> "+esc(t.truth.split(". ").slice(1).join(". "));
   $("discovery-link").textContent=t.discovery;$("trade-link").textContent=t.trade;$("coop-link").textContent=t.coop;
-  $("heritage-link").textContent=t.heritage;$("heritage-link").href="./heritage-register.html?lang="+lang;
+  $("heritage-link").textContent=t.heritage;$("heritage-link").href=lang==="en"?"./heritage-register-en.html":lang==="de"?"./heritage-register-de.html":"./heritage-register.html";
   setText("footer-note",t.footer);
 }
 function renderFilters(){
