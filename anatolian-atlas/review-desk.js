@@ -25,7 +25,7 @@ fileInput.addEventListener("change",()=>{
  reader.readAsText(file);
 });
 function render(){
- result=AtlasReviewCore.validateDraft(draft);results.hidden=false;results.replaceChildren();checksBox.replaceChildren();reportBtn.disabled=false;
+ result=AtlasReviewCore.validateDraft(draft);results.hidden=false;results.replaceChildren();checksBox.replaceChildren();reportBtn.disabled=result.blocked;
  if(result.privateFile){status.textContent=T.private;reportBtn.disabled=true;const p=document.createElement("p");p.className="blocked";p.textContent=T.private;results.append(p);return;}
  status.textContent=result.blocked?T.blocked:T.valid;
  const facts=document.createElement("section");facts.className="panel";
