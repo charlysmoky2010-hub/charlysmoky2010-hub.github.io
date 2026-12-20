@@ -30,11 +30,13 @@ After the structural checks pass, all seven editorial checklist items are marked
 
 The package is a manual integration aid, not a registry patch that can be applied automatically:
 
-- Proposed source references have provisional IDs and remain unmapped to field records and specific claims until an editor performs that mapping.
+- The package includes an `anatolian-atlas-field-record-v1` candidate with a separate draft ID, pending review state and explicit evidence limits. It is not inserted into the public register.
+- The field-capture desk accepts one claim per line in the format `Claim text | source numbers`. The source numbers refer to the non-empty source rows in the same draft. The proposal builder creates draft claim IDs and links those claims to provisional source IDs.
+- Proposed source references link to the new field-record candidate and carry the same claim mappings. A source/claim association is still a user-declared mapping, not proof that the source supports the claim; all candidate claims stay `unverified` until human source checking.
 - A maker candidate may be marked `consent_verified` when the selected public fields and their separate permissions are present. Its publication review remains `pending` and `publication_approved: false`.
 - An object candidate remains `evidence_pending`. Its provenance claims remain `unverified` and have no evidence IDs until claim-level source mapping is completed. Maker-to-object authorship is never inferred.
 - Commercial availability stays `unknown`; sales permission stays `not_requested`; no price is carried into the candidate.
-- Candidate IDs must be checked against the latest registry before manual integration.
+- Field-record, claim, source, maker and object candidate IDs must be checked against the latest registry and existing full field-record files before manual integration.
 
 The package records two reviewer references and the editor's attestation locally. It is not proof that the people named actually reviewed the work; reviewers must never be invented. The downloaded package contains only the consented public fields used for the proposed record and the references entered by the editors.
 
