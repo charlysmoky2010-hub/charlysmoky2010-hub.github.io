@@ -1,5 +1,6 @@
 const assert=require("node:assert/strict");
-const {validateDraft,report}=require("./review-desk-core.js");
+require("./review-desk-core.js");
+const {validateDraft,report}=globalThis.AtlasReviewCore;
 const base={
  schema:"anatolian-atlas-public-field-draft-v1",record_id:"AA-NOTE-20261220-0900",status:"draft_requires_editorial_review",
  craft:{family_id:"AA-C07",local_practice_name:null},
