@@ -14,6 +14,8 @@ on:
       - "anatolian-atlas/registry-integration-audit-core.js"
       - "anatolian-atlas/registry-integration-audit-tests.cjs"
       - "anatolian-atlas/REGISTRY-INTEGRATION-AUDIT.md"
+      - "anatolian-atlas/evidence-registry-data.json"
+      - "anatolian-atlas/schemas/evidence-registry.schema.json"
       - "anatolian-atlas/evidence-register.html"
       - "anatolian-atlas/field-capture.html"
       - "sitemap.xml"
