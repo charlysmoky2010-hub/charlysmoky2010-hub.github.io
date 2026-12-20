@@ -118,13 +118,13 @@ jobs:
           for record in data["records"]:
               assert record["id"] in page
               assert record["url"] in page
-          assert all(x in page for x in ('data-lang="tr"','data-lang="en"','data-lang="de"'))
+          assert all(x in page for x in ('href="heritage-register.html"', 'href="heritage-register-en.html"', 'href="heritage-register-de.html"'))
           for language in ("en", "de", "tr"):
               home = Path(f"anatolian-atlas/{'index.html' if language == 'en' else 'de.html' if language == 'de' else 'tr.html'}").read_text(encoding="utf-8")
               assert f'href="{("heritage-register-en.html" if language == "en" else "heritage-register-de.html" if language == "de" else "heritage-register.html")}"' in home
           print("PASS: 12 unique UNESCO heritage entries")
           print("PASS: TR/EN/DE titles, summaries and scope statements")
-                    assert "heritage-register-en.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          assert "heritage-register-en.html" in Path("sitemap.xml").read_text(encoding="utf-8")
           assert "heritage-register-de.html" in Path("sitemap.xml").read_text(encoding="utf-8")
           assert "heritage-register.html" in Path("sitemap.xml").read_text(encoding="utf-8")
           print("PASS: 12 UNESCO entries are statically rendered in TR/EN/DE")
