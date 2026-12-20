@@ -26,4 +26,6 @@ The reviewer must inspect free text for personal data and identifying details, v
 
 ## Publication boundary
 
+The review desk does not grant publication approval. There is no publish button and no automated ingestion path.
+
 The review report always records \`decision: not_approved\`, \`publication_approved: false\` and \`registry_changed: false\`. There is no publish button and no automated ingestion path. A separate authorised editorial decision and sanitized registry change would be required later.
