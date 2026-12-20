@@ -1,7 +1,8 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
-const Audit=require("./registry-integration-audit-core.js");
+require("./registry-integration-audit-core.js");
+const Audit=globalThis.AtlasRegistryAudit;
 const registry=JSON.parse(fs.readFileSync(path.join(__dirname,"evidence-registry-data.json"),"utf8"));
 const schema=JSON.parse(fs.readFileSync(path.join(__dirname,"schemas/evidence-registry.schema.json"),"utf8"));
 const sourceId="SRC-AA-NOTE-TEST-01-01";
