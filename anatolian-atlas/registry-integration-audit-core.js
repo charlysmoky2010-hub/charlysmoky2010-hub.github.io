@@ -1,0 +1,232 @@
+(function(root,factory){
+  const api=factory();
+  if(typeof module!=="undefined"&&module.exports) module.exports=api;
+  if(root) root.AtlasRegistryAudit=api;
+})(typeof globalThis!=="undefined"?globalThis:this,function(){
+  "use strict";
+  const isObject=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  const push=(list,code,path,message)=>list.push({code,path,message});
+  const getPointer=(root,pointer)=>pointer.split("/").slice(1).reduce((v,k)=>v&&v[k.replace(/~1/g,"/").replace(/~0/g,"~")],root);
+  function schemaIssues(value,schema,rootSchema,path,issues){
+    if(issues.length>=150)return;
+    if(schema.$ref){const target=getPointer(rootSchema,schema.$ref);if(!target){push(issues,"SCHEMA_REF",path,"Schema reference could not be resolved.");return;}schemaIssues(value,target,rootSchema,path,issues);return;}
+    if(schema.const!==undefined&&value!==schema.const)push(issues,"SCHEMA_CONST",path,"Value does not match the required constant.");
+    if(Array.isArray(schema.enum)&&!schema.enum.includes(value))push(issues,"SCHEMA_ENUM",path,"Value is outside the allowed values.");
+    if(schema.type){
+      const types=Array.isArray(schema.type)?schema.type:[schema.type];
+      const ok=types.some(t=>t==="null"?value===null:t==="object"?isObject(value):t==="array"?Array.isArray(value):t==="integer"?Number.isInteger(value):t==="number"?typeof value==="number"&&Number.isFinite(value):t==="string"?typeof value==="string":t==="boolean"?typeof value==="boolean":false);
+      if(!ok){push(issues,"SCHEMA_TYPE",path,"Value has the wrong data type.");return;}
+    }
+    if(schema.format==="date"&&typeof value==="string"){
+      const m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(value);
+      if(!m){push(issues,"SCHEMA_FORMAT_DATE",path,"Date must use YYYY-MM-DD.");}
+      else {const d=new Date(Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3])));if(d.getUTCFullYear()!==Number(m[1])||d.getUTCMonth()!==Number(m[2])-1||d.getUTCDate()!==Number(m[3]))push(issues,"SCHEMA_FORMAT_DATE",path,"Date is not a real calendar date.");}
+    }
+    if(schema.format==="uri"&&typeof value==="string"){try{const u=new URL(value);if(!u.protocol)throw new Error("uri");}catch{push(issues,"SCHEMA_FORMAT_URI",path,"Value must be an absolute URI.");}}
+    if(isObject(value)){
+      (schema.required||[]).forEach(k=>{if(!own(value,k))push(issues,"SCHEMA_REQUIRED",path+"."+k,"Required property is missing.");});
+      const props=schema.properties||{};
+      Object.keys(value).forEach(k=>{if(own(props,k))schemaIssues(value[k],props[k],rootSchema,path+"."+k,issues);else if(schema.additionalProperties===false)push(issues,"SCHEMA_EXTRA_PROPERTY",path+"."+k,"Property is not allowed by the registry schema.");});
+    }
+    if(Array.isArray(value)&&schema.items)value.forEach((v,i)=>schemaIssues(v,schema.items,rootSchema,path+"["+i+"]",issues));
+  }
+  const collectionTypes={
+    craft_family:"craft_families",field_record:"field_records",source:"sources",
+    maker:"maker_records",object_passport:"object_passports"
+  };
+  function idCatalog(registry){
+    const map=new Map();
+    Object.entries(collectionTypes).forEach(([type,key])=>(registry[key]||[]).forEach(item=>{if(item&&typeof item.id==="string")map.set(item.id,type);else if(item&&typeof item.maker_id==="string")map.set(item.maker_id,type);else if(item&&typeof item.object_id==="string")map.set(item.object_id,type);}));
+    return map;
+  }
+  function graphIssues(registry,issues){
+    const catalog=idCatalog(registry),seen=new Map();
+    Object.entries(collectionTypes).forEach(([type,key])=>(registry[key]||[]).forEach((item,i)=>{
+      const id=item&&(item.id||item.maker_id||item.object_id);
+      if(typeof id!=="string"||!id)return;
+      if(seen.has(id))push(issues,"DUPLICATE_REGISTRY_ID",key+"["+i+"]","Identifier is duplicated across registry records: "+id);
+      else seen.set(id,type);
+    }));
+    const ref=(id,type,path)=>{if(!catalog.has(id))push(issues,"DANGLING_REFERENCE",path,"Referenced ID does not exist: "+id);else if(type&&catalog.get(id)!==type)push(issues,"REFERENCE_TYPE",path,"Reference points to the wrong record type: "+id);};
+    (registry.craft_families||[]).forEach((x,i)=>{
+      ref(x.field_record_id,"field_record","craft_families["+i+"].field_record_id");
+      (x.source_ids||[]).forEach(id=>ref(id,"source","craft_families["+i+"].source_ids"));
+      (x.maker_record_ids||[]).forEach(id=>ref(id,"maker","craft_families["+i+"].maker_record_ids"));
+      (x.object_passport_ids||[]).forEach(id=>ref(id,"object_passport","craft_families["+i+"].object_passport_ids"));
+    });
+    (registry.field_records||[]).forEach((x,i)=>{
+      ref(x.craft_family_id,"craft_family","field_records["+i+"].craft_family_id");
+      (x.source_ids||[]).forEach(id=>ref(id,"source","field_records["+i+"].source_ids"));
+    });
+    (registry.sources||[]).forEach((x,i)=>(x.linked_field_record_ids||[]).forEach(id=>ref(id,"field_record","sources["+i+"].linked_field_record_ids")));
+    (registry.maker_records||[]).forEach((x,i)=>{
+      (x.craft_family_ids||[]).forEach(id=>ref(id,"craft_family","maker_records["+i+"].craft_family_ids"));
+      (x.source_ids||[]).forEach(id=>ref(id,"source","maker_records["+i+"].source_ids"));
+    });
+    (registry.object_passports||[]).forEach((x,i)=>{
+      ref(x.craft_family_id,"craft_family","object_passports["+i+"].craft_family_id");
+      if(x.maker_id!==null)ref(x.maker_id,"maker","object_passports["+i+"].maker_id");
+      (x.provenance_claims||[]).forEach((claim,j)=>(claim.evidence_ids||[]).forEach(id=>ref(id,"source","object_passports["+i+"].provenance_claims["+j+"].evidence_ids")));
+      ((x.commercial||{}).evidence_ids||[]).forEach(id=>ref(id,"source","object_passports["+i+"].commercial.evidence_ids"));
+    });
+    (registry.relationships||[]).forEach((x,i)=>{
+      const fromKey=collectionTypes[x.from_type],toKey=collectionTypes[x.to_type];
+      if(!fromKey)push(issues,"RELATIONSHIP_FROM_TYPE","relationships["+i+"].from_type","Unknown relationship source type.");
+      else ref(x.from_id,x.from_type,"relationships["+i+"].from_id");
+      if(x.to_type==="source")ref(x.to_id,"source","relationships["+i+"].to_id");
+      else if(toKey)ref(x.to_id,x.to_type,"relationships["+i+"].to_id");
+      else push(issues,"RELATIONSHIP_TO_TYPE","relationships["+i+"].to_type","Unknown relationship target type.");
+    });
+  }
+  const onlyKeys=(value,allowed,path,errors)=>{if(!isObject(value)){push(errors,"PROPOSAL_TYPE",path,"Expected an object.");return;}Object.keys(value).forEach(k=>{if(!allowed.includes(k))push(errors,"PROPOSAL_EXTRA_PROPERTY",path+"."+k,"Unexpected property.");});};
+  function audit(registry,proposal,registrySchema){
+    const errors=[],blockers=[],warnings=[];
+    if(!isObject(registry)){push(errors,"REGISTRY_OBJECT","registry","Registry JSON must be an object.");return result();}
+    if(!isObject(proposal)){push(errors,"PROPOSAL_OBJECT","proposal","Proposal JSON must be an object.");return result();}
+    if(!isObject(registrySchema)){push(errors,"SCHEMA_MISSING","schema","The official registry JSON Schema is required.");return result();}
+    schemaIssues(registry,registrySchema,registrySchema,"registry",errors);
+    if(!errors.some(x=>x.path.startsWith("registry")))graphIssues(registry,errors);
+    const catalog=idCatalog(registry);
+    const fieldIds=new Set((registry.field_records||[]).map(x=>x.id));
+    const craftIds=new Set((registry.craft_families||[]).map(x=>x.id));
+    const sourceIds=new Set((registry.sources||[]).map(x=>x.id));
+    const allIds=new Set(catalog.keys());
+    const allowedProposal=["schema","proposal_id","created_at","proposal_status","based_on","editorial_attestation","proposed_source_references","maker_record_candidate","object_passport_candidate","safety","manual_integration_requirements"];
+    onlyKeys(proposal,allowedProposal,"proposal",errors);
+    if(proposal.schema!=="anatolian-atlas-registry-change-proposal-v1")push(errors,"PROPOSAL_SCHEMA","proposal.schema","Unsupported registry proposal package.");
+    if(proposal.proposal_status!=="ready_for_manual_registry_editor")push(errors,"PROPOSAL_STATUS","proposal.proposal_status","Proposal is not marked for manual registry review.");
+    if(!isObject(proposal.based_on))push(errors,"BASED_ON","proposal.based_on","Proposal basis is missing.");
+    else{
+      if(typeof proposal.based_on.draft_record_id!=="string"||!proposal.based_on.draft_record_id.trim())push(errors,"DRAFT_ID","proposal.based_on.draft_record_id","Draft record code is required.");
+      if(typeof proposal.based_on.craft_family_id!=="string"||!craftIds.has(proposal.based_on.craft_family_id))push(errors,"CRAFT_FAMILY_MISSING","proposal.based_on.craft_family_id","Craft family does not exist in the supplied registry.");
+      if(proposal.based_on.draft_record_id&&!fieldIds.has(proposal.based_on.draft_record_id)&&!proposal.field_record_candidate)push(blockers,"FIELD_RECORD_NOT_CREATED","proposal.based_on.draft_record_id","The draft code is not a field-record ID in this registry, and the package contains no field-record candidate. Create and review a field record before integrating its sources.");
+    }
+    const att=proposal.editorial_attestation;
+    if(!isObject(att))push(errors,"ATTESTATION","proposal.editorial_attestation","Editorial attestations are missing.");
+    else{
+      const a=String(att.primary_reviewer_reference||"").trim(),b=String(att.independent_reviewer_reference||"").trim();
+      if(a.length<2||b.length<2||a.toLowerCase()===b.toLowerCase()||att.independent_review_confirmed!==true||att.authority_confirmed!==true)push(errors,"ATTESTATION_INVALID","proposal.editorial_attestation","Two distinct reviewer references and both attestations are required.");
+      if(att.editorial_decision!=="proposal_prepared_not_published")push(errors,"DECISION_INVALID","proposal.editorial_attestation.editorial_decision","Proposal must remain explicitly unpublished.");
+    }
+    const safety=proposal.safety;
+    const requiredFalse=["private_researcher_notes_included","consent_evidence_reference_included","automatic_registry_ingestion","automatic_publication","registry_changed","publication_approved"];
+    if(!isObject(safety))push(errors,"SAFETY_BLOCK","proposal.safety","Safety flags are missing.");
+    else{
+      requiredFalse.forEach(k=>{if(safety[k]!==false)push(errors,"SAFETY_FLAG","proposal.safety."+k,"Safety flag must remain false.");});
+      if(safety.id_collision_check_required!==true)push(errors,"COLLISION_FLAG","proposal.safety.id_collision_check_required","ID collision checking must be required.");
+    }
+    const proposedSources=Array.isArray(proposal.proposed_source_references)?proposal.proposed_source_references:[];
+    if(!Array.isArray(proposal.proposed_source_references))push(errors,"SOURCE_CANDIDATES","proposal.proposed_source_references","Proposed source references must be an array.");
+    const proposedSourceIds=new Set();
+    proposedSources.forEach((s,i)=>{
+      const p="proposal.proposed_source_references["+i+"]";
+      if(!isObject(s)){push(errors,"SOURCE_CANDIDATE_TYPE",p,"Source candidate must be an object.");return;}
+      const id=s.proposed_source_id;
+      if(typeof id!=="string"||!id.trim())push(errors,"SOURCE_CANDIDATE_ID",p+".proposed_source_id","Proposed source ID is missing.");
+      else{
+        if(allIds.has(id))push(errors,"ID_COLLISION",p+".proposed_source_id","Proposed ID already exists in the live registry: "+id);
+        if(proposedSourceIds.has(id))push(errors,"ID_COLLISION_PROPOSAL",p+".proposed_source_id","Proposed source ID is duplicated in this package: "+id);
+        proposedSourceIds.add(id);
+      }
+      if(typeof s.title!=="string"||!s.title.trim())push(errors,"SOURCE_TITLE",p+".title","Source title is required.");
+      try{const u=new URL(String(s.url||""));if(u.protocol!=="https:")throw new Error("https");}catch{push(errors,"SOURCE_URL",p+".url","Every proposed source must use a valid HTTPS URL.");}
+      if(!Array.isArray(s.linked_field_record_ids))push(errors,"SOURCE_FIELD_LINKS",p+".linked_field_record_ids","Field-record links must be an array.");
+      const links=Array.isArray(s.linked_field_record_ids)?s.linked_field_record_ids:[];
+      links.forEach((id,j)=>{if(!fieldIds.has(id))push(errors,"SOURCE_FIELD_DANGLING",p+".linked_field_record_ids["+j+"]","Source points to a field record absent from the current registry: "+id);});
+      const maps=Array.isArray(s.claim_mappings)?s.claim_mappings:[];
+      if(!links.length)push(blockers,"SOURCE_FIELD_MAPPING_MISSING",p+".linked_field_record_ids","Source is not linked to a verified field-record entry.");
+      if(!maps.length)push(blockers,"SOURCE_CLAIM_MAPPING_MISSING",p+".claim_mappings","Source has no exact claim-level mapping. Add reviewed field_record_id and claim_ids mappings.");
+      maps.forEach((m,j)=>{
+        const mp=p+".claim_mappings["+j+"]";
+        if(!isObject(m)){push(errors,"CLAIM_MAPPING_TYPE",mp,"Claim mapping must be an object.");return;}
+        if(!fieldIds.has(m.field_record_id))push(errors,"CLAIM_FIELD_MISSING",mp+".field_record_id","Claim mapping refers to a field record absent from the current registry.");
+        if(!links.includes(m.field_record_id))push(errors,"CLAIM_FIELD_UNLINKED",mp+".field_record_id","Claim mapping field record must also appear in linked_field_record_ids.");
+        if(!Array.isArray(m.claim_ids)||!m.claim_ids.length||m.claim_ids.some(x=>typeof x!=="string"||!x.trim()))push(errors,"CLAIM_IDS_MISSING",mp+".claim_ids","At least one exact claim ID is required.");
+      });
+      if(s.mapping_status!=="mapped"&&s.mapping_status!=="needs_claim_and_field_record_mapping")push(errors,"SOURCE_MAPPING_STATUS",p+".mapping_status","Unknown source mapping status.");
+      if(s.mapping_status==="mapped"&&(!links.length||!maps.length))push(errors,"SOURCE_MAPPING_INCOMPLETE",p+".mapping_status","A source cannot be marked mapped until field-record and claim mappings exist.");
+      if(s.mapping_status==="needs_claim_and_field_record_mapping"&&(links.length||maps.length))push(errors,"SOURCE_MAPPING_CONTRADICTION",p+".mapping_status","A source marked unmapped must not contain partial mappings.");
+    });
+    const maker=proposal.maker_record_candidate;
+    if(maker!==null&&maker!==undefined){
+      if(!isObject(maker))push(errors,"MAKER_CANDIDATE_TYPE","proposal.maker_record_candidate","Maker candidate must be an object or null.");
+      else{
+        const id=maker.maker_id;
+        if(typeof id!=="string"||!id.trim())push(errors,"MAKER_ID","proposal.maker_record_candidate.maker_id","Maker ID is missing.");
+        else if(allIds.has(id)||proposedSourceIds.has(id))push(errors,"ID_COLLISION","proposal.maker_record_candidate.maker_id","Maker ID collides with an existing or proposed record: "+id);
+        if(maker.review?.review_status!=="pending"||maker.review?.publication_approved!==false)push(errors,"MAKER_PUBLICATION_STATE","proposal.maker_record_candidate.review","Maker review must remain pending and publication approval false.");
+        const ids=Array.isArray(maker.source_ids)?maker.source_ids:[];
+        if(!ids.length)push(blockers,"MAKER_SOURCE_MAPPING_MISSING","proposal.maker_record_candidate.source_ids","Maker candidate has no mapped source references.");
+        ids.forEach((id,i)=>{if(!sourceIds.has(id)&&!proposedSourceIds.has(id))push(errors,"MAKER_SOURCE_DANGLING","proposal.maker_record_candidate.source_ids["+i+"]","Maker source ID is not in the live registry or this proposal.");});
+      }
+    }
+    const object=proposal.object_passport_candidate;
+    if(object!==null&&object!==undefined){
+      if(!isObject(object))push(errors,"OBJECT_CANDIDATE_TYPE","proposal.object_passport_candidate","Object candidate must be an object or null.");
+      else{
+        const id=object.object_id;
+        if(typeof id!=="string"||!id.trim())push(errors,"OBJECT_ID","proposal.object_passport_candidate.object_id","Object ID is missing.");
+        else if(allIds.has(id)||proposedSourceIds.has(id)||(maker&&maker.maker_id===id))push(errors,"ID_COLLISION","proposal.object_passport_candidate.object_id","Object ID collides with an existing or proposed record: "+id);
+        if(object.status!=="evidence_pending")push(errors,"OBJECT_STATUS","proposal.object_passport_candidate.status","Object must remain evidence_pending.");
+        if(object.maker_id!==null)push(errors,"OBJECT_AUTHORSHIP","proposal.object_passport_candidate.maker_id","Maker attribution must remain null until object-specific authorship is independently verified.");
+        if(!Array.isArray(object.provenance_claims))push(errors,"OBJECT_CLAIMS","proposal.object_passport_candidate.provenance_claims","Provenance claims must be an array.");
+        else object.provenance_claims.forEach((claim,i)=>{
+          const p="proposal.object_passport_candidate.provenance_claims["+i+"]";
+          if(claim.status!=="unverified")push(errors,"CLAIM_PROMOTION",p+".status","Provenance claims must remain unverified at this stage.");
+          const evidence=Array.isArray(claim.evidence_ids)?claim.evidence_ids:[];
+          if(!evidence.length)push(blockers,"OBJECT_EVIDENCE_MISSING",p+".evidence_ids","This object-specific claim has no mapped evidence source.");
+          evidence.forEach((sid,j)=>{if(!sourceIds.has(sid)&&!proposedSourceIds.has(sid))push(errors,"OBJECT_EVIDENCE_DANGLING",p+".evidence_ids["+j+"]","Claim evidence ID is not in the live registry or this proposal.");});
+        });
+        if(object.commercial?.availability!=="unknown"||object.commercial?.sales_permission!=="not_requested"||object.commercial?.price!==null)push(errors,"COMMERCE_UNVERIFIED","proposal.object_passport_candidate.commercial","Commercial availability must stay unknown, sales permission not requested, and price null.");
+        const commercialEvidence=Array.isArray(object.commercial?.evidence_ids)?object.commercial.evidence_ids:[];
+        commercialEvidence.forEach((sid,j)=>{if(!sourceIds.has(sid)&&!proposedSourceIds.has(sid))push(errors,"COMMERCE_EVIDENCE_DANGLING","proposal.object_passport_candidate.commercial.evidence_ids["+j+"]","Commercial evidence ID is not in the live registry or this proposal.");});
+      }
+    }
+    const projected=clone(registry);
+    proposedSources.forEach(s=>{if(s&&typeof s.proposed_source_id==="string"&&!allIds.has(s.proposed_source_id))projected.sources.push({id:s.proposed_source_id,title:s.title,source_type:s.proposed_source_type,url:s.url,linked_field_record_ids:Array.isArray(s.linked_field_record_ids)?s.linked_field_record_ids:[]});});
+    if(maker&&isObject(maker)&&!allIds.has(maker.maker_id))projected.maker_records.push(clone(maker));
+    if(object&&isObject(object)&&!allIds.has(object.object_id))projected.object_passports.push(clone(object));
+    const projectedSchemaErrors=[];schemaIssues(projected,registrySchema,registrySchema,"projected_registry",projectedSchemaErrors);
+    projectedSchemaErrors.forEach(x=>push(errors,"CANDIDATE_SCHEMA",x.path,x.message));
+    if(!projectedSchemaErrors.length)graphIssues(projected,errors);
+    if(!errors.length&&blockers.length)warnings.push("The package is structurally compatible, but the listed evidence and field-record blockers must be resolved before manual registry integration.");
+    warnings.push("This tool checks only the supplied registry JSON and package. It does not inspect full field-record claim text, private consent evidence, identity, rights, coercion or cultural context.");
+    warnings.push("A successful preflight is not publication approval. No file is changed and no package is uploaded or committed.");
+    const facts={
+      registryCraftFamilies:(registry.craft_families||[]).length,
+      registryFieldRecords:(registry.field_records||[]).length,
+      registrySources:(registry.sources||[]).length,
+      registryMakers:(registry.maker_records||[]).length,
+      registryObjects:(registry.object_passports||[]).length,
+      proposedSources:proposedSources.length,
+      proposedMaker:!!maker,
+      proposedObject:!!object,
+      errors:errors.length,blockers:blockers.length,warnings:warnings.length
+    };
+    return{
+      status:errors.length?"blocked":blockers.length?"manual_mapping_required":"ready_for_manual_editor_review",
+      errors,blockers,warnings,facts,
+      decision:"not_approved",publication_approved:false,registry_changed:false,automatic_ingestion:false
+    };
+    function result(){return{status:"blocked",errors,blockers,warnings,facts:{errors:errors.length,blockers:blockers.length,warnings:warnings.length},decision:"not_approved",publication_approved:false,registry_changed:false,automatic_ingestion:false};}
+  }
+  function report(auditResult){
+    const safeList=list=>(list||[]).map(x=>({code:String(x.code),path:String(x.path),message:String(x.message)}));
+    return{
+      schema:"anatolian-atlas-registry-integration-audit-report-v1",
+      created_at:new Date().toISOString(),
+      status:auditResult.status,
+      facts:auditResult.facts,
+      errors:safeList(auditResult.errors),
+      blockers:safeList(auditResult.blockers),
+      warnings:safeList(auditResult.warnings),
+      decision:"not_approved",
+      publication_approved:false,
+      registry_changed:false,
+      automatic_ingestion:false
+    };
+  }
+  return{audit,report,schemaIssues,graphIssues};
+});
