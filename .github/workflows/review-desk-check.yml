@@ -9,6 +9,11 @@ on:
       - "anatolian-atlas/review-desk-core.js"
       - "anatolian-atlas/review-desk-tests.cjs"
       - "anatolian-atlas/REVIEW-DESK.md"
+      - "anatolian-atlas/registry-integration-audit.html"
+      - "anatolian-atlas/registry-integration-audit.js"
+      - "anatolian-atlas/registry-integration-audit-core.js"
+      - "anatolian-atlas/registry-integration-audit-tests.cjs"
+      - "anatolian-atlas/REGISTRY-INTEGRATION-AUDIT.md"
       - "anatolian-atlas/evidence-register.html"
       - "anatolian-atlas/field-capture.html"
       - "sitemap.xml"
@@ -30,8 +35,12 @@ jobs:
         run: |
           node --check anatolian-atlas/review-desk-core.js
           node --check anatolian-atlas/review-desk.js
+          node --check anatolian-atlas/registry-integration-audit-core.js
+          node --check anatolian-atlas/registry-integration-audit.js
       - name: Run review desk tests
         run: node anatolian-atlas/review-desk-tests.cjs
+      - name: Run registry integration audit tests
+        run: node anatolian-atlas/registry-integration-audit-tests.cjs
       - name: Check local-only and publication guardrails
         run: |
           python - <<'PY'
@@ -57,5 +66,18 @@ jobs:
           assert "review-desk.html" in Path("anatolian-atlas/field-capture.html").read_text(encoding="utf-8")
           assert "review-desk.html" in Path("sitemap.xml").read_text(encoding="utf-8")
           assert "publication approval" in doc.lower() and "no publish button" in doc.lower()
-          print("PASS: review desk is local-only, private-note rejecting, linked and non-publishing")
+          audit_html = Path("anatolian-atlas/registry-integration-audit.html").read_text(encoding="utf-8")
+          audit_js = Path("anatolian-atlas/registry-integration-audit.js").read_text(encoding="utf-8")
+          audit_core = Path("anatolian-atlas/registry-integration-audit-core.js").read_text(encoding="utf-8")
+          audit_doc = Path("anatolian-atlas/REGISTRY-INTEGRATION-AUDIT.md").read_text(encoding="utf-8")
+          assert "connect-src" in audit_html and "none" in audit_html
+          assert "schemaInput" in audit_js and "readJson(schemaInput.files[0])" in audit_js
+          assert "new File(" not in audit_js
+          assert "fetch(" not in audit_js and "XMLHttpRequest" not in audit_js and "WebSocket" not in audit_js
+          assert "automatic_ingestion:false" in audit_core
+          assert "publication_approved:false" in audit_core and "registry_changed:false" in audit_core
+          assert "registry-integration-audit.html" in Path("anatolian-atlas/review-desk.html").read_text(encoding="utf-8")
+          assert "registry-integration-audit.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          assert "does not add records" in audit_doc.lower()
+          print("PASS: review and integration audit desks are local-only and non-publishing")
           PY
