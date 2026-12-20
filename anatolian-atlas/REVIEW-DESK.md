@@ -24,6 +24,20 @@ A structural pass means only that the file is eligible for human review. It does
 
 The reviewer must inspect free text for personal data and identifying details, verify claims against sources, confirm separate consent scope and withdrawal routes, check image/audio rights, substantiate object-specific provenance and commercial claims, assess cultural representation and obtain an independent second review.
 
+## Registry-change proposal package
+
+After the structural checks pass, all seven editorial checklist items are marked, two different editor references are entered, the independent-review attestation is confirmed and the submitter confirms their authority, the desk can download a separate `anatolian-atlas-registry-change-proposal-v1` JSON package.
+
+The package is a manual integration aid, not a registry patch that can be applied automatically:
+
+- Proposed source references have provisional IDs and remain unmapped to field records and specific claims until an editor performs that mapping.
+- A maker candidate may be marked `consent_verified` when the selected public fields and their separate permissions are present. Its publication review remains `pending` and `publication_approved: false`.
+- An object candidate remains `evidence_pending`. Its provenance claims remain `unverified` and have no evidence IDs until claim-level source mapping is completed. Maker-to-object authorship is never inferred.
+- Commercial availability stays `unknown`; sales permission stays `not_requested`; no price is carried into the candidate.
+- Candidate IDs must be checked against the latest registry before manual integration.
+
+The package records two reviewer references and the editor's attestation locally. It is not proof that the people named actually reviewed the work; reviewers must never be invented. The downloaded package contains only the consented public fields used for the proposed record and the references entered by the editors.
+
 ## Publication boundary
 
 The review desk does not grant publication approval. There is no publish button and no automated ingestion path.
