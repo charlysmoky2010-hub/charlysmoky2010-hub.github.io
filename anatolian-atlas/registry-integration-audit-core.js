@@ -26,6 +26,16 @@
       else {const d=new Date(Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3])));if(d.getUTCFullYear()!==Number(m[1])||d.getUTCMonth()!==Number(m[2])-1||d.getUTCDate()!==Number(m[3]))push(issues,"SCHEMA_FORMAT_DATE",path,"Date is not a real calendar date.");}
     }
     if(schema.format==="uri"&&typeof value==="string"){try{const u=new URL(value);if(!u.protocol)throw new Error("uri");}catch{push(issues,"SCHEMA_FORMAT_URI",path,"Value must be an absolute URI.");}}
+    if(typeof value==="string"){
+      if(Number.isInteger(schema.minLength)&&value.length<schema.minLength)push(issues,"SCHEMA_MIN_LENGTH",path,"String is shorter than the minimum length.");
+      if(Number.isInteger(schema.maxLength)&&value.length>schema.maxLength)push(issues,"SCHEMA_MAX_LENGTH",path,"String exceeds the maximum length.");
+      if(schema.pattern){try{if(!(new RegExp(schema.pattern)).test(value))push(issues,"SCHEMA_PATTERN",path,"String does not match the required pattern.");}catch{push(issues,"SCHEMA_PATTERN_INVALID",path,"Schema pattern could not be evaluated.");}}
+    }
+    if(Array.isArray(value)){
+      if(Number.isInteger(schema.minItems)&&value.length<schema.minItems)push(issues,"SCHEMA_MIN_ITEMS",path,"Array contains fewer items than required.");
+      if(Number.isInteger(schema.maxItems)&&value.length>schema.maxItems)push(issues,"SCHEMA_MAX_ITEMS",path,"Array contains more items than allowed.");
+      if(schema.uniqueItems&&new Set(value.map(x=>JSON.stringify(x))).size!==value.length)push(issues,"SCHEMA_UNIQUE_ITEMS",path,"Array contains duplicate items.");
+    }
     if(isObject(value)){
       (schema.required||[]).forEach(k=>{if(!own(value,k))push(issues,"SCHEMA_REQUIRED",path+"."+k,"Required property is missing.");});
       const props=schema.properties||{};
@@ -168,6 +178,13 @@
       const requiredFieldKeys=["schema","record_id","version","record_date","updated_date","status","record_type","craft_family_id","title","scope","evidence_limits","craft","place","documented_process_overview","materials_and_tools","technique_families_source_recorded","labour_and_transmission","historical_context","claims","fieldwork_questions","labour_and_economy","media","consent","review","source_register","publication_note"];
       requiredFieldKeys.forEach(key=>{if(!Object.prototype.hasOwnProperty.call(fieldCandidate,key))push(errors,"FIELD_RECORD_REQUIRED","proposal.field_record_candidate."+key,"Field-record candidate is missing a required record section.");});
       if(fieldCandidate.schema!=="anatolian-atlas-field-record-v1")push(errors,"FIELD_RECORD_SCHEMA","proposal.field_record_candidate.schema","Unsupported field-record candidate schema.");
+      const fieldRecordSchema=registrySchema.$defs&&registrySchema.$defs.fieldRecordCandidate;
+      if(!fieldRecordSchema)push(errors,"FIELD_RECORD_SCHEMA_MISSING","schema.$defs.fieldRecordCandidate","The selected official schema does not define the field-record candidate model.");
+      else{
+        const fieldSchemaErrors=[];
+        schemaIssues(fieldCandidate,fieldRecordSchema,registrySchema,"proposal.field_record_candidate",fieldSchemaErrors);
+        fieldSchemaErrors.forEach(x=>push(errors,"FIELD_RECORD_"+x.code,x.path,x.message));
+      }
       if(fieldCandidate.status!=="draft_requires_editorial_review")push(errors,"FIELD_RECORD_STATUS","proposal.field_record_candidate.status","Field-record candidate must remain a draft awaiting editorial review.");
       if(!Number.isInteger(fieldCandidate.version)||fieldCandidate.version!==1)push(errors,"FIELD_RECORD_VERSION","proposal.field_record_candidate.version","Field-record candidate version must be 1.");
       if(!Array.isArray(fieldCandidate.claims))push(errors,"FIELD_RECORD_CLAIMS","proposal.field_record_candidate.claims","Field-record claims must be an array.");
