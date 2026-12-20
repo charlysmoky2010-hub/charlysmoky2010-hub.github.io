@@ -149,6 +149,33 @@ assert.equal(built.field_record_candidate.claims[0].claim_status,"unverified");
 assert.equal(built.field_record_candidate.review.publication_approved,false);
 assert.equal(built.proposed_source_references[0].linked_field_record_ids[0],built.field_record_candidate.record_id);
 
+assert(schema.$defs&&schema.$defs.fieldRecordCandidate,"official schema must define the field-record candidate model");
+const extraField=structuredClone(built);
+extraField.field_record_candidate.unexpected_private_field="must be rejected";
+result=Audit.audit(registry,extraField,schema);
+assert(result.errors.some(x=>x.code==="FIELD_RECORD_SCHEMA_EXTRA_PROPERTY"),"extra field-record properties must fail the schema gate");
+
+const malformedDate=structuredClone(built);
+malformedDate.field_record_candidate.record_date="2026-02-31";
+result=Audit.audit(registry,malformedDate,schema);
+assert(result.errors.some(x=>x.code==="FIELD_RECORD_SCHEMA_FORMAT_DATE"),"impossible dates must fail the schema gate");
+
+const wrongType=structuredClone(built);
+wrongType.field_record_candidate.title.tr=42;
+result=Audit.audit(registry,wrongType,schema);
+assert(result.errors.some(x=>x.code==="FIELD_RECORD_SCHEMA_TYPE"),"wrong nested field types must fail the schema gate");
+
+const badClaimCode=structuredClone(built);
+badClaimCode.field_record_candidate.claims[0].claim_id="CLM-INVALID";
+result=Audit.audit(registry,badClaimCode,schema);
+assert(result.errors.some(x=>x.code==="FIELD_RECORD_SCHEMA_PATTERN"),"invalid claim IDs must fail the schema gate");
+
+const duplicateClaimEvidence=structuredClone(built);
+duplicateClaimEvidence.field_record_candidate.claims[0].evidence_source_ids.push(duplicateClaimEvidence.field_record_candidate.claims[0].evidence_source_ids[0]);
+result=Audit.audit(registry,duplicateClaimEvidence,schema);
+assert(result.errors.some(x=>x.code==="FIELD_RECORD_SCHEMA_UNIQUE_ITEMS"),"duplicate evidence references must fail the schema gate");
+
+
 const unmappedDraft=structuredClone(captureDraft);
 unmappedDraft.claims[0].source_indexes=[];
 const unmappedResult=Review.validateDraft(unmappedDraft);
@@ -163,6 +190,7 @@ assert.equal(report.decision,"not_approved");assert.equal(report.publication_app
 assert(!JSON.stringify(report).includes("Test source"),"report must not copy draft or source free text");
 console.log("PASS: live registry matches the supplied JSON Schema and its graph references");
 console.log("PASS: field-capture proposal builder output passes the audit when claims and sources are mapped");
+console.log("PASS: field-record schema blocks malformed dates, extra fields, wrong types and invalid IDs");
 console.log("PASS: source-free claims remain unverified and block manual registry integration");
 console.log("PASS: proposed field record, claims and source mappings are checked in both directions");
 console.log("PASS: missing field-record and claim mappings, ID collisions and dangling links are blocked");
