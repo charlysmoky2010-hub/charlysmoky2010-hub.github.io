@@ -28,4 +28,4 @@ The proposal builder currently exports source candidates without claim mappings 
 
 ## Decision boundary
 
-A clean preflight means only “ready for manual editor review.” It does not approve publication, verify consent, prove identity, grant rights, authorise sales, or establish that a maker created a particular object. Maker review remains pending; object provenance claims remain unverified; commercial availability remains unknown. No patch is applied and no file is changed. An authorised maintainer must still prepare, review and commit any registry update.
+A clean preflight means only “ready for manual editor review.” This tool does not add records to the registry. It does not approve publication, verify consent, prove identity, grant rights, authorise sales, or establish that a maker created a particular object. Maker review remains pending; object provenance claims remain unverified; commercial availability remains unknown. No patch is applied and no file is changed. An authorised maintainer must still prepare, review and commit any registry update.
