@@ -52,7 +52,7 @@ function mapFirstClaim(p){
 }
 const original=JSON.stringify(registry);
 const invalid=Audit.audit(registry,proposal(),schema);
-assert.equal(invalid.status,"manual_mapping_required");
+assert.equal(invalid.status,"manual_mapping_required",JSON.stringify(invalid.errors));
 assert(invalid.blockers.some(x=>x.code==="FIELD_CLAIM_UNMAPPED"));
 assert(invalid.blockers.some(x=>x.code==="SOURCE_CLAIM_MAPPING_MISSING"));
 assert.equal(invalid.publication_approved,false);
