@@ -241,6 +241,7 @@ jobs:
           assert "fetch(" not in js
           assert "anatolian-atlas-field-note-private-v1" in js
           assert "anatolian-atlas-public-field-draft-v1" in js
+          assert all(code in js for code in ("craftLabels={", "AA-C07 · Ebru (paper marbling)", "AA-C07 · Ebru (Papiermarmorierung)"))
           assert "publication_approved:false" in js
           for flag in ("scope","withdrawal","notesConsent","interviewConsent","nameConsent","workshopConsent","placeConsent","quoteConsent","imageConsent","audioConsent","labourConsent","provenanceConsent","commerceConsent"):
               tag = re.search(r'<input type="checkbox" id="' + flag + r'"[^>]*>', html)

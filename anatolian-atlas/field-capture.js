@@ -41,6 +41,12 @@ msgPrivate:"Private Feldnotiz heruntergeladen. Nicht in ein öffentliches Reposi
 const params=new URLSearchParams(location.search);
 const lang=["tr","en","de"].includes((params.get("lang")||"tr").toLowerCase())?(params.get("lang")||"tr").toLowerCase():"tr";
 const T=dict[lang];document.documentElement.lang=lang;
+const craftLabels={
+tr:["AA-C07 · Ebru","AA-C01 · Çini ve seramik","AA-C03 · Bakırcılık","AA-C04 · Telkari","AA-C05 · Halı ve dokuma","AA-C06 · İpek","AA-C08 · Ahşap ve sedef","AA-C09 · Taş işçiliği","AA-C10 · Cam","AA-C11 · Deri","AA-C12 · Nakış ve oyalar","AA-C13 · Keçe ve sepet","AA-C14 · Kitap ve müzik sanatları"],
+en:["AA-C07 · Ebru (paper marbling)","AA-C01 · Çini and ceramics","AA-C03 · Copperwork","AA-C04 · Telkari filigree","AA-C05 · Carpets and weaving","AA-C06 · Silk","AA-C08 · Wood and inlay","AA-C09 · Stonework","AA-C10 · Glasswork","AA-C11 · Leatherwork","AA-C12 · Embroidery and lace","AA-C13 · Felt and basketry","AA-C14 · Book and music arts"],
+de:["AA-C07 · Ebru (Papiermarmorierung)","AA-C01 · Çini und Keramik","AA-C03 · Kupferhandwerk","AA-C04 · Telkari-Filigran","AA-C05 · Teppiche und Weberei","AA-C06 · Seide","AA-C08 · Holz und Intarsien","AA-C09 · Steinhandwerk","AA-C10 · Glasverarbeitung","AA-C11 · Lederhandwerk","AA-C12 · Stickerei und Spitze","AA-C13 · Filz und Korbflechterei","AA-C14 · Buch- und Musikkünste"]
+};
+document.querySelectorAll("#craft option").forEach((option,index)=>{option.textContent=craftLabels[lang][index]||option.textContent;});
 document.title="Anatolian Atlas — "+({tr:"Saha Kayıt Masası",en:"Field Capture Desk",de:"Feldnotiz-Werkbank"}[lang]);
 document.querySelectorAll("[data-i18n]").forEach(n=>{const k=n.dataset.i18n;if(T[k])n.textContent=T[k];});
 document.querySelectorAll("[data-lang]").forEach(n=>{if(n.dataset.lang===lang)n.setAttribute("aria-current","page");});
