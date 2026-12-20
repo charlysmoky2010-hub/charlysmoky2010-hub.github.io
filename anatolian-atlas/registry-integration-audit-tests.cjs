@@ -2,7 +2,9 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
 require("./registry-integration-audit-core.js");
+require("./review-desk-core.js");
 const Audit=globalThis.AtlasRegistryAudit;
+const Review=globalThis.AtlasReviewCore;
 const registry=JSON.parse(fs.readFileSync(path.join(__dirname,"evidence-registry-data.json"),"utf8"));
 const schema=JSON.parse(fs.readFileSync(path.join(__dirname,"schemas/evidence-registry.schema.json"),"utf8"));
 const sourceId="SRC-AA-NOTE-TEST-01-01";
@@ -124,10 +126,44 @@ const badRegistry=JSON.parse(original);badRegistry.unexpected="not allowed";
 result=Audit.audit(badRegistry,proposal(),schema);
 assert(result.errors.some(x=>x.code==="SCHEMA_EXTRA_PROPERTY"));
 
+const allChecks=Array.from({length:7},(_,i)=>({id:"check_"+(i+1),checked:true}));
+const captureDraft={
+ schema:"anatolian-atlas-public-field-draft-v1",record_id:"AA-NOTE-AUDIT-INTEGRATION",created_at:"2026-12-20T12:00:00.000Z",
+ status:"draft_requires_editorial_review",craft:{family_id:"AA-C07",local_practice_name:"Ebru"},
+ place:{country:"Türkiye",region:null,district:null,permission:false},
+ evidence:{basis:"public_source",observation_date:null,sources:[{title:"Mapped source",url:"https://example.org/mapped",access_date:"2026-12-20"}]},
+ claims:[{claim_text:"This practice statement is linked to source one.",source_indexes:[0],source_mapping_valid:true}],
+ practice:null,practitioner:{public_name:null,workshop_name:null,interview_notes:null,direct_quotation:null},labour:null,
+ object:{reference:null,description:null,provenance_evidence:null,stock_status:null,price:null},
+ media:{photographs:[],audio_references:[]},
+ permissions_applied:{scope_and_withdrawal_explained:true,anonymous_field_notes:false,practitioner_account:false,name:false,workshop:false,place:false,quotation:false,photographs:false,audio:false,labour:false,provenance:false,commercial_information:false},
+ withheld_fields:[],private_researcher_notes_excluded:true,consent_evidence_reference_excluded:true,
+ editorial_review:{status:"pending",publication_approved:false,requires_source_rights_provenance_and_consent_check:true}
+};
+const captureResult=Review.validateDraft(captureDraft);
+assert.equal(captureResult.blocked,false,JSON.stringify(captureResult.errors));
+const built=Review.buildRegistryProposal(captureDraft,captureResult,allChecks,{primaryReviewerRef:"ED-01",independentReviewerRef:"ED-02",independentReviewConfirmed:true,authorityConfirmed:true});
+result=Audit.audit(registry,built,schema);
+assert.equal(result.status,"ready_for_manual_editor_review",JSON.stringify(result.errors.concat(result.blockers)));
+assert.equal(built.field_record_candidate.claims[0].claim_status,"unverified");
+assert.equal(built.field_record_candidate.review.publication_approved,false);
+assert.equal(built.proposed_source_references[0].linked_field_record_ids[0],built.field_record_candidate.record_id);
+
+const unmappedDraft=structuredClone(captureDraft);
+unmappedDraft.claims[0].source_indexes=[];
+const unmappedResult=Review.validateDraft(unmappedDraft);
+const unmappedBuilt=Review.buildRegistryProposal(unmappedDraft,unmappedResult,allChecks,{primaryReviewerRef:"ED-01",independentReviewerRef:"ED-02",independentReviewConfirmed:true,authorityConfirmed:true});
+result=Audit.audit(registry,unmappedBuilt,schema);
+assert.equal(result.status,"manual_mapping_required");
+assert(result.blockers.some(x=>x.code==="FIELD_CLAIM_UNMAPPED"));
+assert(result.blockers.some(x=>x.code==="SOURCE_CLAIM_MAPPING_MISSING"));
+
 const report=Audit.report(Audit.audit(registry,proposal(),schema));
 assert.equal(report.decision,"not_approved");assert.equal(report.publication_approved,false);assert.equal(report.registry_changed,false);assert.equal(report.automatic_ingestion,false);
 assert(!JSON.stringify(report).includes("Test source"),"report must not copy draft or source free text");
 console.log("PASS: live registry matches the supplied JSON Schema and its graph references");
+console.log("PASS: field-capture proposal builder output passes the audit when claims and sources are mapped");
+console.log("PASS: source-free claims remain unverified and block manual registry integration");
 console.log("PASS: proposed field record, claims and source mappings are checked in both directions");
 console.log("PASS: missing field-record and claim mappings, ID collisions and dangling links are blocked");
 console.log("PASS: claim promotion, unsafe publication flags and inferred object authorship are blocked");
