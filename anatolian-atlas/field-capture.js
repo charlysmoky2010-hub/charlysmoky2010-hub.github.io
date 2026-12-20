@@ -85,7 +85,7 @@ function publicDraft(){
   labour:ok("labourConsent")?{roles:split(f.roles),working_time:f.time||null,compensation_and_conditions:f.pay||null,learning_path:f.learning||null}:null,
   object:{reference:ok("provenanceConsent")?(f.objectRef||null):null,description:ok("provenanceConsent")?(f.objectDesc||null):null,provenance_evidence:ok("provenanceConsent")?(f.provenance||null):null,stock_status:ok("commerceConsent")?(f.stock||null):null,price:ok("commerceConsent")?(f.price||null):null},
   media:{photographs:images,audio_references:audio},
-  permissions_applied:{scope_and_withdrawal_explained:ready,anonymous_field_notes:notesOK,practitioner_account:ok("interviewConsent"),name:ok("nameConsent"),workshop:ok("workshopConsent"),place:ok("placeConsent"),quotation:ok("quoteConsent"),photographs:ok("imageConsent"),audio:ok("audioConsent"),labour:ok("labourConsent"),provenance:ok("provenanceConsent"),commercial_information:ok("commerceConsent)},
+  permissions_applied:{scope_and_withdrawal_explained:ready,anonymous_field_notes:notesOK,practitioner_account:ok("interviewConsent"),name:ok("nameConsent"),workshop:ok("workshopConsent"),place:ok("placeConsent"),quotation:ok("quoteConsent"),photographs:ok("imageConsent"),audio:ok("audioConsent"),labour:ok("labourConsent"),provenance:ok("provenanceConsent"),commercial_information:ok("commerceConsent")},
   withheld_fields:withheld,private_researcher_notes_excluded:true,consent_evidence_reference_excluded:true,
   editorial_review:{status:"pending",publication_approved:false,requires_source_rights_provenance_and_consent_check:true}
  };
