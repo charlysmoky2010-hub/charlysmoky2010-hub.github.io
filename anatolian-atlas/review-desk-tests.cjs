@@ -47,6 +47,7 @@ consented.permissions_applied.workshop=true;
 consented.permissions_applied.place=true;
 consented.permissions_applied.labour=true;
 consented.permissions_applied.provenance=true;
+consented.permissions_applied.commercial_information=true;
 consented.permissions_applied.scope_and_withdrawal_explained=true;
 consented.permissions_applied.anonymous_field_notes=true;
 consented.permissions_applied.practitioner_account=true;
