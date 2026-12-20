@@ -139,6 +139,13 @@ jobs:
               protocol = Path("anatolian-atlas/" + filename).read_text(encoding="utf-8")
               assert f'<html lang="{language}">' in protocol
               assert "field-record-template.json" in protocol
+              if language == "tr":
+                  assert "Bu, kontrollü araştırma sürecinde" in protocol
+              if language == "en":
+                  assert "A blank JSON record to copy and adapt" in protocol
+              if language == "de":
+                  assert "Eine leere JSON-Vorlage" in protocol
+              assert "JSON format, ready to copy" not in protocol
               consent_marker = {"tr": "izin", "en": "consent", "de": "zustimmung"}[language]
               assert consent_marker in protocol.lower()
               assert "not_requested" not in protocol
