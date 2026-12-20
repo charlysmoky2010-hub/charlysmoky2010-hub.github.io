@@ -10,6 +10,10 @@ on:
       - "anatolian-atlas/heritage-register-en.html"
       - "anatolian-atlas/heritage-register-de.html"
       - "anatolian-atlas/heritage-register.js"
+      - "anatolian-atlas/fieldwork-protocol.html"
+      - "anatolian-atlas/fieldwork-protocol-en.html"
+      - "anatolian-atlas/fieldwork-protocol-de.html"
+      - "anatolian-atlas/field-record-template.json"
       - "sitemap.xml"
       - "anatolian-atlas/heritage-register-data.json"
       - "anatolian-atlas/index.html"
@@ -126,9 +130,22 @@ jobs:
           print("PASS: TR/EN/DE titles, summaries and scope statements")
           assert "heritage-register-en.html" in Path("sitemap.xml").read_text(encoding="utf-8")
           assert "heritage-register-de.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          template = json.loads(Path("anatolian-atlas/field-record-template.json").read_text(encoding="utf-8"))
+          assert template["schema"] == "anatolian-atlas-field-record-template-v1"
+          assert template["status"] == "draft"
+          assert template["review"]["publication_approved"] is False
+          assert "government_id" in template["data_minimisation"]["forbidden_by_default"]
+          for language, filename in (("tr", "fieldwork-protocol.html"), ("en", "fieldwork-protocol-en.html"), ("de", "fieldwork-protocol-de.html")):
+              protocol = Path("anatolian-atlas/" + filename).read_text(encoding="utf-8")
+              assert f'<html lang="{language}">' in protocol
+              assert "field-record-template.json" in protocol
+              assert "publication" in protocol.lower() or "yayın" in protocol.lower()
+              assert "not_requested" not in protocol
+              assert filename in Path("sitemap.xml").read_text(encoding="utf-8")
           assert "heritage-register.html" in Path("sitemap.xml").read_text(encoding="utf-8")
           print("PASS: 12 UNESCO entries are statically rendered in TR/EN/DE")
           print("PASS: filter script, home navigation and sitemap")
+          print("PASS: three-language fieldwork protocol and consent-first blank record template")
           PY
 
       - name: Validate public integrations and licence guardrails
