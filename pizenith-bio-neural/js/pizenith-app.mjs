@@ -13,16 +13,8 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   }
 });
 function createCloudSessionId() {
-  try {
-    let id = sessionStorage.getItem("pizenith-cloud-session");
-    if (!id) {
-      id = crypto.randomUUID();
-      sessionStorage.setItem("pizenith-cloud-session", id);
-    }
-    return id;
-  } catch {
-    return crypto.randomUUID();
-  }
+  // A fresh run ID prevents tick-index collisions after reload or manual reset.
+  return crypto.randomUUID();
 }
 
 const SOURCE_COMMIT = "9191824d17871b7851645782d53d23f213ddb938";
@@ -168,12 +160,19 @@ async function flushCloudQueue(force = false) {
   state.cloudLastAttemptAt = Date.now();
   try {
     const payload = state.cloudQueue[0];
-    const { data, error } = await supabase
+    const { data: existing, error: lookupError } = await supabase
       .from("pizenith_signal_batches")
-      .insert(payload)
       .select("id")
-      .single();
-    if (error) throw error;
+      .eq("session_id", payload.session_id)
+      .eq("batch_index", payload.batch_index)
+      .maybeSingle();
+    if (lookupError) throw lookupError;
+    if (!existing) {
+      const { error: insertError } = await supabase
+        .from("pizenith_signal_batches")
+        .insert(payload);
+      if (insertError && insertError.code !== "23505") throw insertError;
+    }
     state.cloudQueue.shift();
     state.cloudInserted += 1;
     setCloudStatus(
@@ -334,6 +333,10 @@ $("#reset-button").addEventListener("click", () => {
   if (!state.ready) return;
   state.core = new PizenithBioNeuralCore({ seed: 144 });
   state.worker.postMessage({ type: "reset" });
+  // Reset the telemetry session too: tick counters restart at zero.
+  state.cloudSessionId = createCloudSessionId();
+  state.cloudBatchIndex = 0;
+  state.cloudBuffer = null;
   state.stimuli = {};
   updateStimulusButtons();
   buildStimulusMessage();
