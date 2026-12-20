@@ -141,6 +141,7 @@ body{background:var(--paper)}
         <a href="./trade.html" id="trade-link">Trade & aftercare status</a>
         <a href="./cooperative.html" id="coop-link">Digital cooperative pilot</a>
         <a href="./heritage-register.html?lang=en" id="heritage-link">UNESCO Heritage Register</a>
+        <a href="./fieldwork-protocol.html" id="fieldwork-link">Fieldwork documentation standard</a>
       </div>
     </div>
   </section>
@@ -166,7 +167,7 @@ const UI = {
     techniques:"Techniques",materials:"Materials",regions:"Regional references",known:"Existing Atlas place record",research:"Research focus · not verified",
     database:"Current Atlas record",unesco:"UNESCO intangible heritage references",unescoRL:"Representative List",unescoUSL:"Urgent Safeguarding List",evidence:"Evidence to collect before publication",noResults:"No craft families match this search. Try another word or clear the filters.",
     truth:"Evidence before commerce. Existing database fields are not proof that a verified maker, authentic product, available stock, seller permission or delivery route exists. Regions labelled “research focus” are investigation targets, not confirmed supplier locations.",
-    discovery:"Atlas Discovery / B2B research",trade:"Trade & aftercare status",coop:"Digital cooperative pilot",heritage:"UNESCO Heritage Register",
+    discovery:"Atlas Discovery / B2B research",trade:"Trade & aftercare status",coop:"Digital cooperative pilot",heritage:"UNESCO Heritage Register",fieldwork:"Fieldwork documentation standard",
     footer:"Craft descriptions are research summaries. A regional association is not a maker endorsement or a certificate of origin. No product becomes purchasable through this index."
   },
   de:{
@@ -179,7 +180,7 @@ const UI = {
     techniques:"Techniken",materials:"Materialien",regions:"Regionale Bezüge",known:"Bereits im Atlas erfasster Ort",research:"Recherchegebiet · nicht verifiziert",
     database:"Aktueller Atlas-Datensatz",unesco:"UNESCO-Referenzen zum immateriellen Kulturerbe",unescoRL:"Repräsentative Liste",unescoUSL:"Liste des dringend erhaltungsbedürftigen immateriellen Kulturerbes",evidence:"Vor Veröffentlichung zu sammelnde Nachweise",noResults:"Keine Handwerksfamilie passt zu dieser Suche. Ändere den Suchbegriff oder setze die Filter zurück.",
     truth:"Nachweise vor Handel. Vorhandene Datenbankfelder belegen weder einen geprüften Hersteller noch ein authentisches Produkt, Lagerbestand, Verkaufsberechtigung oder einen Lieferweg. Als „Recherchegebiet“ gekennzeichnete Regionen sind Untersuchungsziele und keine bestätigten Lieferantenstandorte.",
-    discovery:"Atlas Discovery / B2B-Recherche",trade:"Handel & After-Sales-Status",coop:"Digitaler Genossenschafts-Pilot",heritage:"UNESCO-Kulturerbe-Register",
+    discovery:"Atlas Discovery / B2B-Recherche",trade:"Handel & After-Sales-Status",coop:"Digitaler Genossenschafts-Pilot",heritage:"UNESCO-Kulturerbe-Register",fieldwork:"Feldforschungsstandard",
     footer:"Die Beschreibungen sind Recherche-Zusammenfassungen. Eine regionale Zuordnung ist weder eine Empfehlung eines Herstellers noch ein Herkunftszertifikat. Dieses Verzeichnis macht kein Produkt käuflich."
   },
   tr:{
@@ -192,7 +193,7 @@ const UI = {
     techniques:"Teknikler",materials:"Malzemeler",regions:"Bölgesel bağlantılar",known:"Atlas'ta mevcut yer kaydı",research:"Araştırma odağı · doğrulanmadı",
     database:"Mevcut Atlas kaydı",unesco:"UNESCO somut olmayan kültürel miras referansları",unescoRL:"Temsilî Liste",unescoUSL:"Acil Koruma Gerektiren Somut Olmayan Kültürel Miras Listesi",evidence:"Yayın öncesi toplanması gereken kanıtlar",noResults:"Aramayla eşleşen zanaat bulunamadı. Başka kelime dene veya filtreleri temizle.",
     truth:"Ticaretten önce kanıt. Mevcut veri tabanı alanları; doğrulanmış usta, özgün ürün, mevcut stok, satıcı izni veya teslimat yolu bulunduğunu kanıtlamaz. “Araştırma odağı” olarak işaretlenen bölgeler, doğrulanmış tedarikçi konumları değil araştırma hedefleridir.",
-    discovery:"Atlas Discovery / B2B araştırma",trade:"Ticaret ve satış sonrası durum",coop:"Dijital kooperatif pilotu",heritage:"UNESCO Kültürel Miras Sicili",
+    discovery:"Atlas Discovery / B2B araştırma",trade:"Ticaret ve satış sonrası durum",coop:"Dijital kooperatif pilotu",heritage:"UNESCO Kültürel Miras Sicili",fieldwork:"Saha Belgeleme Standardı",
     footer:"Zanaat açıklamaları araştırma özetidir. Bölgesel ilişkilendirme, usta onayı veya menşe sertifikası değildir. Bu katalog hiçbir ürünü satışa açmaz."
   }
 };
@@ -227,6 +228,7 @@ function renderLabels(){
   $("truth-note").innerHTML="<strong>"+esc(t.truth.split(". ")[0])+".</strong> "+esc(t.truth.split(". ").slice(1).join(". "));
   $("discovery-link").textContent=t.discovery;$("trade-link").textContent=t.trade;$("coop-link").textContent=t.coop;
   $("heritage-link").textContent=t.heritage;$("heritage-link").href=lang==="en"?"./heritage-register-en.html":lang==="de"?"./heritage-register-de.html":"./heritage-register.html";
+  $("fieldwork-link").textContent=t.fieldwork;$("fieldwork-link").href=lang==="en"?"./fieldwork-protocol-en.html":lang==="de"?"./fieldwork-protocol-de.html":"./fieldwork-protocol.html";
   setText("footer-note",t.footer);
 }
 function renderFilters(){
