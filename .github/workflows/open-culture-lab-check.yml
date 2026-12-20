@@ -238,7 +238,7 @@ jobs:
           assert 'src="./field-capture.js"' in html
           assert "localStorage" not in js and "sessionStorage" not in js
           assert "XMLHttpRequest" not in js and "sendBeacon" not in js
-          assert not re.search(r"\\bfetch\\s*\\(", js)
+          assert "fetch(" not in js
           assert "anatolian-atlas-field-note-private-v1" in js
           assert "anatolian-atlas-public-field-draft-v1" in js
           assert "publication_approved:false" in js
