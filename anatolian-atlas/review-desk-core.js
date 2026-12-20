@@ -82,5 +82,118 @@
       note:"This report records checks only. It does not publish, approve, ingest or alter the evidence registry."
     };
   }
-  return{validateDraft,report};
+
+  function buildRegistryProposal(d,result,checks,decision){
+    if(!d||!result||result.blocked||result.privateFile)throw new Error("Only a structurally valid anonymous public draft can be packaged.");
+    if(!Array.isArray(checks)||checks.length!==7||checks.some(x=>x.checked!==true))throw new Error("All seven human editorial checks must be completed.");
+    const primary=String(decision&&decision.primaryReviewerRef||"").trim();
+    const independent=String(decision&&decision.independentReviewerRef||"").trim();
+    if(primary.length<2||independent.length<2)throw new Error("Two reviewer references are required.");
+    if(primary.toLowerCase()===independent.toLowerCase())throw new Error("Primary and independent reviewer references must be different.");
+    if(decision.authorityConfirmed!==true||decision.independentReviewConfirmed!==true)throw new Error("Both editorial attestations must be explicitly confirmed.");
+    const p=d.permissions_applied||{},id=String(d.record_id),token=id.toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,42);
+    const sourceCandidates=(d.evidence.sources||[]).map((s,i)=>({
+      proposed_source_id:"SRC-"+token+"-"+String(i+1).padStart(2,"0"),
+      title:String(s.title).trim(),url:String(s.url).trim(),
+      access_date:s.access_date||null,
+      proposed_source_type:"fieldwork_reference_candidate",
+      linked_field_record_ids:[],
+      mapping_status:"needs_claim_and_field_record_mapping"
+    }));
+    const labour=d.labour||{},pr=d.practitioner||{},place=d.place||{},objData=d.object||{};
+    const makerPresent=!!(pr.public_name||pr.workshop_name||pr.interview_notes||has(labour.roles)||has(labour.working_time)||has(labour.compensation_and_conditions)||has(labour.learning_path));
+    let maker=null;
+    if(makerPresent){
+      const region=p.place===true&&has(place.region)?place.region:null;
+      const district=p.place===true&&has(place.district)?place.district:null;
+      maker={
+        schema:"anatolian-atlas-maker-record-v1",
+        maker_id:"AA-MAKER-"+token,
+        status:"consent_verified",
+        craft_family_ids:[d.craft.family_id],
+        public_name:p.name===true?pr.public_name||null:null,
+        workshop_name:p.workshop===true?pr.workshop_name||null:null,
+        place:{region,district,precision:district?"district":region?"region":"not_public"},
+        consent:{
+          scope_explained:p.scope_and_withdrawal_explained===true,
+          withdrawal_explained:p.scope_and_withdrawal_explained===true,
+          name_publication:p.name===true?"granted":"not_requested",
+          workshop_publication:p.workshop===true?"granted":"not_requested",
+          place_publication:p.place===true?"granted":"not_requested",
+          interview_publication:p.practitioner_account===true&&p.anonymous_field_notes===true?"granted":"not_requested",
+          image_publication:p.photographs===true?"granted":"not_requested",
+          labour_publication:p.labour===true?"granted":"not_requested"
+        },
+        practice:{
+          roles:p.labour===true&&Array.isArray(labour.roles)?labour.roles:[],
+          skills:[],
+          learning_path:p.labour===true?labour.learning_path||null:null
+        },
+        labour:{
+          details_status:p.labour===true?"consent_verified":"not_collected",
+          working_time:p.labour===true?labour.working_time||null:null,
+          compensation_context:p.labour===true?labour.compensation_and_conditions||null:null
+        },
+        source_ids:[],
+        review:{review_status:"pending",independent_cross_check:true,publication_approved:false}
+      };
+    }
+    const provenanceLines=String(objData.provenance_evidence||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    let objectCandidate=null;
+    if(p.provenance===true&&(has(objData.reference)||has(objData.description)||provenanceLines.length)){
+      objectCandidate={
+        schema:"anatolian-atlas-object-passport-v1",
+        object_id:"AA-OBJECT-"+token,
+        craft_family_id:d.craft.family_id,
+        maker_id:null,
+        status:"evidence_pending",
+        description:[objData.reference,objData.description].filter(Boolean).join(" — "),
+        materials:[],
+        process:[],
+        provenance_claims:provenanceLines.map(claim=>({claim,status:"unverified",evidence_ids:[]})),
+        rights:{
+          image_rights:p.photographs===true?"granted":"not_applicable",
+          publication_permission:"granted"
+        },
+        commercial:{availability:"unknown",sales_permission:"not_requested",price:null,currency:null,verified_at:null,evidence_ids:[]}
+      };
+    }
+    return{
+      schema:"anatolian-atlas-registry-change-proposal-v1",
+      proposal_id:"AA-PROPOSAL-"+token,
+      created_at:new Date().toISOString(),
+      proposal_status:"ready_for_manual_registry_editor",
+      based_on:{draft_record_id:id,craft_family_id:d.craft.family_id,evidence_basis:d.evidence.basis},
+      editorial_attestation:{
+        primary_reviewer_reference:primary,
+        independent_reviewer_reference:independent,
+        independent_review_confirmed:true,
+        authority_confirmed:true,
+        checklist_ids:checks.map(x=>x.id),
+        editorial_decision:"proposal_prepared_not_published"
+      },
+      proposed_source_references:sourceCandidates,
+      maker_record_candidate:maker,
+      object_passport_candidate:objectCandidate,
+      safety:{
+        private_researcher_notes_included:false,
+        consent_evidence_reference_included:false,
+        automatic_registry_ingestion:false,
+        automatic_publication:false,
+        registry_changed:false,
+        publication_approved:false,
+        id_collision_check_required:true
+      },
+      manual_integration_requirements:[
+        "Check candidate IDs against the latest registry before using them.",
+        "Create a field-record entry for this draft before linking proposed sources; do not attach fieldwork sources to an unrelated tradition-level record.",
+        "Map each source reference to the exact claim it supports and replace empty evidence_ids only after checking the source.",
+        "Do not promote the maker beyond consent_verified until identity, role and field evidence are separately verified.",
+        "Keep the object passport at evidence_pending until every object-specific provenance claim has attributable evidence.",
+        "Keep commercial availability unknown and sales permission not_requested unless separately verified and authorised.",
+        "A maintainer must manually review and commit any registry changes; this downloaded proposal does not modify the live registry."
+      ]
+    };
+  }
+  return{validateDraft,report,buildRegistryProposal};
 });
