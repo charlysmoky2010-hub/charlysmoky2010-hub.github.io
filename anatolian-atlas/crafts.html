@@ -160,7 +160,7 @@ const UI = {
     lead:"Explore 14 interconnected craft families through their materials, techniques, places and evidence requirements. This is a living research index — not an unverified product catalogue.",
     searchLabel:"Search crafts, materials, techniques or places",searchPlaceholder:"e.g. Telkari, copper, Avanos...",
     familyLabel:"Craft family",allFamilies:"All families",coverageLabel:"Atlas data coverage",allStatuses:"All statuses",
-    clear:"Clear filters",resultOne:"craft family",resultMany:"craft families",of:"of",snapshot:"Database snapshot: 15 December 2026 · not a live availability feed",
+    clear:"Clear filters",resultOne:"craft family",resultMany:"craft families",of:"of",snapshot:"Database snapshot: 15 December 2026 · UNESCO references checked: 20 December 2026 · not a live availability feed",
     techniques:"Techniques",materials:"Materials",regions:"Regional references",known:"Existing Atlas place record",research:"Research focus · not verified",
     database:"Current Atlas record",unesco:"UNESCO intangible heritage references",unescoRL:"Representative List",unescoUSL:"Urgent Safeguarding List",evidence:"Evidence to collect before publication",noResults:"No craft families match this search. Try another word or clear the filters.",
     truth:"Evidence before commerce. Existing database fields are not proof that a verified maker, authentic product, available stock, seller permission or delivery route exists. Regions labelled “research focus” are investigation targets, not confirmed supplier locations.",
@@ -173,7 +173,7 @@ const UI = {
     lead:"Entdecke 14 miteinander verbundene Handwerksfamilien anhand ihrer Materialien, Techniken, Orte und Nachweisanforderungen. Dies ist ein lebendiges Rechercheverzeichnis — kein ungeprüfter Produktkatalog.",
     searchLabel:"Handwerk, Materialien, Techniken oder Orte suchen",searchPlaceholder:"z. B. Telkari, Kupfer, Avanos...",
     familyLabel:"Handwerksfamilie",allFamilies:"Alle Familien",coverageLabel:"Datenstand im Atlas",allStatuses:"Alle Status",
-    clear:"Filter zurücksetzen",resultOne:"Handwerksfamilie",resultMany:"Handwerksfamilien",of:"von",snapshot:"Datenbankstand: 15. Dezember 2026 · kein Live-Verfügbarkeitsfeed",
+    clear:"Filter zurücksetzen",resultOne:"Handwerksfamilie",resultMany:"Handwerksfamilien",of:"von",snapshot:"Datenbankstand: 15. Dezember 2026 · UNESCO-Referenzen geprüft: 20. Dezember 2026 · keine Live-Verfügbarkeitsdaten",
     techniques:"Techniken",materials:"Materialien",regions:"Regionale Bezüge",known:"Bereits im Atlas erfasster Ort",research:"Recherchegebiet · nicht verifiziert",
     database:"Aktueller Atlas-Datensatz",unesco:"UNESCO-Referenzen zum immateriellen Kulturerbe",unescoRL:"Repräsentative Liste",unescoUSL:"Liste des dringend erhaltungsbedürftigen immateriellen Kulturerbes",evidence:"Vor Veröffentlichung zu sammelnde Nachweise",noResults:"Keine Handwerksfamilie passt zu dieser Suche. Ändere den Suchbegriff oder setze die Filter zurück.",
     truth:"Nachweise vor Handel. Vorhandene Datenbankfelder belegen weder einen geprüften Hersteller noch ein authentisches Produkt, Lagerbestand, Verkaufsberechtigung oder einen Lieferweg. Als „Recherchegebiet“ gekennzeichnete Regionen sind Untersuchungsziele und keine bestätigten Lieferantenstandorte.",
@@ -186,7 +186,7 @@ const UI = {
     lead:"14 zanaat ailesini malzemeleri, teknikleri, bölgeleri ve doğrulama gereklilikleri üzerinden keşfet. Bu, yaşayan bir araştırma kataloğudur; doğrulanmamış bir ürün mağazası değildir.",
     searchLabel:"Zanaat, malzeme, teknik veya bölge ara",searchPlaceholder:"Örn. Telkari, bakır, Avanos...",
     familyLabel:"Zanaat ailesi",allFamilies:"Bütün aileler",coverageLabel:"Atlas veri kapsamı",allStatuses:"Bütün durumlar",
-    clear:"Filtreleri temizle",resultOne:"zanaat ailesi",resultMany:"zanaat ailesi",of:"/",snapshot:"Veri tabanı görünümü: 15 Aralık 2026 · canlı stok bilgisi değildir",
+    clear:"Filtreleri temizle",resultOne:"zanaat ailesi",resultMany:"zanaat ailesi",of:"/",snapshot:"Veri tabanı görünümü: 15 Aralık 2026 · UNESCO kayıtları 20 Aralık 2026'da kontrol edildi · canlı stok bilgisi değildir",
     techniques:"Teknikler",materials:"Malzemeler",regions:"Bölgesel bağlantılar",known:"Atlas'ta mevcut yer kaydı",research:"Araştırma odağı · doğrulanmadı",
     database:"Mevcut Atlas kaydı",unesco:"UNESCO somut olmayan kültürel miras referansları",unescoRL:"Temsilî Liste",unescoUSL:"Acil Koruma Gerektiren Somut Olmayan Kültürel Miras Listesi",evidence:"Yayın öncesi toplanması gereken kanıtlar",noResults:"Aramayla eşleşen zanaat bulunamadı. Başka kelime dene veya filtreleri temizle.",
     truth:"Ticaretten önce kanıt. Mevcut veri tabanı alanları; doğrulanmış usta, özgün ürün, mevcut stok, satıcı izni veya teslimat yolu bulunduğunu kanıtlamaz. “Araştırma odağı” olarak işaretlenen bölgeler, doğrulanmış tedarikçi konumları değil araştırma hedefleridir.",
@@ -282,7 +282,7 @@ function renderCards(){
         const link=document.createElement("a");link.className="unesco-item";link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";
         const title=document.createElement("strong");title.textContent=source.title;
         const meta=document.createElement("small");meta.textContent=source.year+" · "+(source.list==="Representative List"?t.unescoRL:t.unescoUSL);
-        const scope=document.createElement("span");scope.className="unesco-scope";scope.textContent=source.scope;
+        const scope=document.createElement("span");scope.className="unesco-scope";scope.textContent=source.scopeText?.[lang]||source.scope||"";
         link.append(title,meta,scope);list.append(link);
       });
       section.append(kicker,list);card.append(section);
