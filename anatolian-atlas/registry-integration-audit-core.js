@@ -42,15 +42,15 @@
     Object.entries(collectionTypes).forEach(([type,key])=>asArray(registry[key]).forEach(item=>{if(item&&typeof item.id==="string")map.set(item.id,type);else if(item&&typeof item.maker_id==="string")map.set(item.maker_id,type);else if(item&&typeof item.object_id==="string")map.set(item.object_id,type);}));
     return map;
   }
-  function graphIssues(registry,issues){
-    const catalog=idCatalog(registry),seen=new Map();
+  function graphIssues(registry,issues,allowedPendingFieldIds){
+    const catalog=idCatalog(registry),seen=new Map(),pending=allowedPendingFieldIds||new Set();
     Object.entries(collectionTypes).forEach(([type,key])=>(registry[key]||[]).forEach((item,i)=>{
       const id=item&&(item.id||item.maker_id||item.object_id);
       if(typeof id!=="string"||!id)return;
       if(seen.has(id))push(issues,"DUPLICATE_REGISTRY_ID",key+"["+i+"]","Identifier is duplicated across registry records: "+id);
       else seen.set(id,type);
     }));
-    const ref=(id,type,path)=>{if(!catalog.has(id))push(issues,"DANGLING_REFERENCE",path,"Referenced ID does not exist: "+id);else if(type&&catalog.get(id)!==type)push(issues,"REFERENCE_TYPE",path,"Reference points to the wrong record type: "+id);};
+    const ref=(id,type,path)=>{if(type==="field_record"&&pending.has(id))return;if(!catalog.has(id))push(issues,"DANGLING_REFERENCE",path,"Referenced ID does not exist: "+id);else if(type&&catalog.get(id)!==type)push(issues,"REFERENCE_TYPE",path,"Reference points to the wrong record type: "+id);};
     asArray(registry.craft_families).forEach((x,i)=>{
       ref(x.field_record_id,"field_record","craft_families["+i+"].field_record_id");
       (x.source_ids||[]).forEach(id=>ref(id,"source","craft_families["+i+"].source_ids"));
@@ -96,7 +96,10 @@
     const craftIds=new Set(asArray(registry.craft_families).map(x=>x.id));
     const sourceIds=new Set(asArray(registry.sources).map(x=>x.id));
     const allIds=new Set(catalog.keys());
-    const allowedProposal=["schema","proposal_id","created_at","proposal_status","based_on","editorial_attestation","proposed_source_references","maker_record_candidate","object_passport_candidate","safety","manual_integration_requirements"];
+    const fieldCandidate=proposal.field_record_candidate;
+    const fieldCandidateId=isObject(fieldCandidate)?fieldCandidate.record_id:null;
+    const pendingFieldIds=new Set(typeof fieldCandidateId==="string"?[fieldCandidateId]:[]);
+    const allowedProposal=["schema","proposal_id","created_at","proposal_status","based_on","editorial_attestation","field_record_candidate","proposed_source_references","maker_record_candidate","object_passport_candidate","safety","manual_integration_requirements"];
     onlyKeys(proposal,allowedProposal,"proposal",errors);
     if(proposal.schema!=="anatolian-atlas-registry-change-proposal-v1")push(errors,"PROPOSAL_SCHEMA","proposal.schema","Unsupported registry proposal package.");
     if(proposal.proposal_status!=="ready_for_manual_registry_editor")push(errors,"PROPOSAL_STATUS","proposal.proposal_status","Proposal is not marked for manual registry review.");
@@ -104,7 +107,13 @@
     else{
       if(typeof proposal.based_on.draft_record_id!=="string"||!proposal.based_on.draft_record_id.trim())push(errors,"DRAFT_ID","proposal.based_on.draft_record_id","Draft record code is required.");
       if(typeof proposal.based_on.craft_family_id!=="string"||!craftIds.has(proposal.based_on.craft_family_id))push(errors,"CRAFT_FAMILY_MISSING","proposal.based_on.craft_family_id","Craft family does not exist in the supplied registry.");
-      if(proposal.based_on.draft_record_id&&!fieldIds.has(proposal.based_on.draft_record_id)&&!proposal.field_record_candidate)push(blockers,"FIELD_RECORD_NOT_CREATED","proposal.based_on.draft_record_id","The draft code is not a field-record ID in this registry, and the package contains no field-record candidate. Create and review a field record before integrating its sources.");
+      if(!isObject(fieldCandidate))push(blockers,"FIELD_RECORD_CANDIDATE_MISSING","proposal.field_record_candidate","A complete field-record candidate is required before source references can be attached.");
+      else{
+        if(typeof fieldCandidateId!=="string"||!fieldCandidateId.trim())push(errors,"FIELD_RECORD_ID","proposal.field_record_candidate.record_id","Field-record candidate ID is missing.");
+        else if(allIds.has(fieldCandidateId))push(errors,"ID_COLLISION","proposal.field_record_candidate.record_id","Field-record candidate ID already exists in the live registry: "+fieldCandidateId);
+        if(proposal.based_on.field_record_candidate_id!==fieldCandidateId)push(errors,"FIELD_RECORD_ID_MISMATCH","proposal.based_on.field_record_candidate_id","The proposal basis and field-record candidate IDs must match.");
+        if(fieldCandidate.craft_family_id!==proposal.based_on.craft_family_id)push(errors,"FIELD_RECORD_CRAFT_MISMATCH","proposal.field_record_candidate.craft_family_id","Candidate craft family must match the proposal basis.");
+      }
     }
     const att=proposal.editorial_attestation;
     if(!isObject(att))push(errors,"ATTESTATION","proposal.editorial_attestation","Editorial attestations are missing.");
@@ -123,6 +132,7 @@
     const proposedSources=Array.isArray(proposal.proposed_source_references)?proposal.proposed_source_references:[];
     if(!Array.isArray(proposal.proposed_source_references))push(errors,"SOURCE_CANDIDATES","proposal.proposed_source_references","Proposed source references must be an array.");
     const proposedSourceIds=new Set();
+    const candidateClaimIds=new Set();
     proposedSources.forEach((s,i)=>{
       const p="proposal.proposed_source_references["+i+"]";
       if(!isObject(s)){push(errors,"SOURCE_CANDIDATE_TYPE",p,"Source candidate must be an object.");return;}
@@ -137,28 +147,72 @@
       try{const u=new URL(String(s.url||""));if(u.protocol!=="https:")throw new Error("https");}catch{push(errors,"SOURCE_URL",p+".url","Every proposed source must use a valid HTTPS URL.");}
       if(!Array.isArray(s.linked_field_record_ids))push(errors,"SOURCE_FIELD_LINKS",p+".linked_field_record_ids","Field-record links must be an array.");
       const links=Array.isArray(s.linked_field_record_ids)?s.linked_field_record_ids:[];
-      links.forEach((id,j)=>{if(!fieldIds.has(id))push(errors,"SOURCE_FIELD_DANGLING",p+".linked_field_record_ids["+j+"]","Source points to a field record absent from the current registry: "+id);});
+      links.forEach((id,j)=>{if(!fieldIds.has(id)&&id!==fieldCandidateId)push(errors,"SOURCE_FIELD_DANGLING",p+".linked_field_record_ids["+j+"]","Source points to a field record absent from the current registry and proposal candidate: "+id);});
       const maps=Array.isArray(s.claim_mappings)?s.claim_mappings:[];
       if(!links.length)push(blockers,"SOURCE_FIELD_MAPPING_MISSING",p+".linked_field_record_ids","Source is not linked to a verified field-record entry.");
       if(!maps.length)push(blockers,"SOURCE_CLAIM_MAPPING_MISSING",p+".claim_mappings","Source has no exact claim-level mapping. Add reviewed field_record_id and claim_ids mappings.");
       maps.forEach((m,j)=>{
         const mp=p+".claim_mappings["+j+"]";
         if(!isObject(m)){push(errors,"CLAIM_MAPPING_TYPE",mp,"Claim mapping must be an object.");return;}
-        if(!fieldIds.has(m.field_record_id))push(errors,"CLAIM_FIELD_MISSING",mp+".field_record_id","Claim mapping refers to a field record absent from the current registry.");
+        if(!fieldIds.has(m.field_record_id)&&m.field_record_id!==fieldCandidateId)push(errors,"CLAIM_FIELD_MISSING",mp+".field_record_id","Claim mapping refers to a field record absent from the current registry and proposal candidate.");
         if(!links.includes(m.field_record_id))push(errors,"CLAIM_FIELD_UNLINKED",mp+".field_record_id","Claim mapping field record must also appear in linked_field_record_ids.");
         if(!Array.isArray(m.claim_ids)||!m.claim_ids.length||m.claim_ids.some(x=>typeof x!=="string"||!x.trim()))push(errors,"CLAIM_IDS_MISSING",mp+".claim_ids","At least one exact claim ID is required.");
+        else if(isObject(fieldCandidate)){m.claim_ids.forEach(id=>{if(!asArray(fieldCandidate.claims).some(claim=>claim&&claim.claim_id===id))push(errors,"CLAIM_ID_UNKNOWN",mp+".claim_ids","Claim ID is not present in the field-record candidate: "+id);});}
       });
-      if(s.mapping_status!=="mapped"&&s.mapping_status!=="needs_claim_and_field_record_mapping")push(errors,"SOURCE_MAPPING_STATUS",p+".mapping_status","Unknown source mapping status.");
+      if(!["mapped","needs_claim_mapping","needs_claim_and_field_record_mapping"].includes(s.mapping_status))push(errors,"SOURCE_MAPPING_STATUS",p+".mapping_status","Unknown source mapping status.");
       if(s.mapping_status==="mapped"&&(!links.length||!maps.length))push(errors,"SOURCE_MAPPING_INCOMPLETE",p+".mapping_status","A source cannot be marked mapped until field-record and claim mappings exist.");
-      if(s.mapping_status==="needs_claim_and_field_record_mapping"&&(links.length||maps.length))push(errors,"SOURCE_MAPPING_CONTRADICTION",p+".mapping_status","A source marked unmapped must not contain partial mappings.");
+      if(s.mapping_status==="needs_claim_mapping"&&(!links.length||maps.length))push(errors,"SOURCE_MAPPING_CONTRADICTION",p+".mapping_status","A source awaiting claim mapping must already link to a field record and contain no claim mappings.");
+      if(s.mapping_status==="needs_claim_and_field_record_mapping"&&(links.length||maps.length))push(errors,"SOURCE_MAPPING_CONTRADICTION",p+".mapping_status","A source marked fully unmapped must not contain partial mappings.");
     });
+    if(isObject(fieldCandidate)){
+      const requiredFieldKeys=["schema","record_id","version","record_date","updated_date","status","record_type","craft_family_id","title","scope","evidence_limits","craft","place","documented_process_overview","materials_and_tools","technique_families_source_recorded","labour_and_transmission","historical_context","claims","fieldwork_questions","labour_and_economy","media","consent","review","source_register","publication_note"];
+      requiredFieldKeys.forEach(key=>{if(!Object.prototype.hasOwnProperty.call(fieldCandidate,key))push(errors,"FIELD_RECORD_REQUIRED","proposal.field_record_candidate."+key,"Field-record candidate is missing a required record section.");});
+      if(fieldCandidate.schema!=="anatolian-atlas-field-record-v1")push(errors,"FIELD_RECORD_SCHEMA","proposal.field_record_candidate.schema","Unsupported field-record candidate schema.");
+      if(fieldCandidate.status!=="draft_requires_editorial_review")push(errors,"FIELD_RECORD_STATUS","proposal.field_record_candidate.status","Field-record candidate must remain a draft awaiting editorial review.");
+      if(!Number.isInteger(fieldCandidate.version)||fieldCandidate.version!==1)push(errors,"FIELD_RECORD_VERSION","proposal.field_record_candidate.version","Field-record candidate version must be 1.");
+      if(!Array.isArray(fieldCandidate.claims))push(errors,"FIELD_RECORD_CLAIMS","proposal.field_record_candidate.claims","Field-record claims must be an array.");
+      else{
+        fieldCandidate.claims.forEach((claim,i)=>{
+          const cp="proposal.field_record_candidate.claims["+i+"]";
+          if(!isObject(claim)){push(errors,"FIELD_CLAIM_TYPE",cp,"Field-record claim must be an object.");return;}
+          if(typeof claim.claim_id!=="string"||!claim.claim_id.trim())push(errors,"FIELD_CLAIM_ID",cp+".claim_id","Claim ID is required.");
+          else{
+            if(candidateClaimIds.has(claim.claim_id))push(errors,"FIELD_CLAIM_DUPLICATE",cp+".claim_id","Claim ID is duplicated in the candidate.");
+            candidateClaimIds.add(claim.claim_id);
+          }
+          if(!isObject(claim.statement)||typeof claim.statement.tr!=="string"||!claim.statement.tr.trim())push(errors,"FIELD_CLAIM_STATEMENT",cp+".statement.tr","A Turkish claim statement is required.");
+          if(claim.claim_status!=="unverified")push(errors,"FIELD_CLAIM_PROMOTION",cp+".claim_status","New claim statuses must remain unverified until independent editorial review.");
+          const evidence=Array.isArray(claim.evidence_source_ids)?claim.evidence_source_ids:[];
+          if(!evidence.length)push(blockers,"FIELD_CLAIM_UNMAPPED",cp+".evidence_source_ids","This claim has no mapped source reference.");
+          evidence.forEach((sourceId,j)=>{if(!proposedSourceIds.has(sourceId)&&!sourceIds.has(sourceId))push(errors,"FIELD_CLAIM_SOURCE_DANGLING",cp+".evidence_source_ids["+j+"]","Claim points to a source absent from the live registry and proposal.");});
+        });
+        if(fieldCandidate.claims.length===0)push(blockers,"FIELD_RECORD_NO_CLAIMS","proposal.field_record_candidate.claims","Add at least one concrete claim before creating a field record.");
+      }
+      if(!Array.isArray(fieldCandidate.source_register))push(errors,"FIELD_SOURCE_REGISTER","proposal.field_record_candidate.source_register","Field-record source register must be an array.");
+      else{
+        const candidateSources=new Map(fieldCandidate.source_register.filter(x=>isObject(x)).map(x=>[x.source_id,x]));
+        if(candidateSources.size!==proposedSources.length)push(errors,"FIELD_SOURCE_COUNT","proposal.field_record_candidate.source_register","Field-record source register must match the proposed source list.");
+        proposedSources.forEach((source,i)=>{
+          const entry=candidateSources.get(source.proposed_source_id);
+          if(!entry)push(errors,"FIELD_SOURCE_MISSING","proposal.field_record_candidate.source_register["+i+"]","Proposed source is missing from the field-record source register.");
+          else{
+            const expected=fieldCandidate.claims.filter(claim=>asArray(claim.evidence_source_ids).includes(source.proposed_source_id)).map(claim=>claim.claim_id).sort();
+            const actual=asArray(entry.supports_claim_ids).slice().sort();
+            if(JSON.stringify(expected)!==JSON.stringify(actual))push(errors,"FIELD_SOURCE_CLAIM_MISMATCH","proposal.field_record_candidate.source_register["+i+"].supports_claim_ids","Source register claim mapping does not match the candidate claims.");
+          }
+        });
+      }
+      if(!isObject(fieldCandidate.review)||fieldCandidate.review.review_status!=="pending"||fieldCandidate.review.publication_approved!==false||fieldCandidate.review.independent_field_verification!==false)push(errors,"FIELD_RECORD_REVIEW_STATE","proposal.field_record_candidate.review","Field-record review must remain pending, unverified and not approved.");
+      if(!Array.isArray(fieldCandidate.evidence_limits)||isObject(fieldCandidate.evidence_limits)===false)push(errors,"FIELD_RECORD_EVIDENCE_LIMITS","proposal.field_record_candidate.evidence_limits","Evidence limits must be an explicit object.");
+      if(fieldCandidate.consent?.evidence_reference!==null)push(errors,"FIELD_RECORD_PRIVATE_CONSENT_REF","proposal.field_record_candidate.consent.evidence_reference","Private consent evidence references must not be copied into a public candidate.");
+    }
     const maker=proposal.maker_record_candidate;
     if(maker!==null&&maker!==undefined){
       if(!isObject(maker))push(errors,"MAKER_CANDIDATE_TYPE","proposal.maker_record_candidate","Maker candidate must be an object or null.");
       else{
         const id=maker.maker_id;
         if(typeof id!=="string"||!id.trim())push(errors,"MAKER_ID","proposal.maker_record_candidate.maker_id","Maker ID is missing.");
-        else if(allIds.has(id)||proposedSourceIds.has(id))push(errors,"ID_COLLISION","proposal.maker_record_candidate.maker_id","Maker ID collides with an existing or proposed record: "+id);
+        else if(allIds.has(id)||proposedSourceIds.has(id)||id===fieldCandidateId)push(errors,"ID_COLLISION","proposal.maker_record_candidate.maker_id","Maker ID collides with an existing or proposed record: "+id);
         if(maker.review?.review_status!=="pending"||maker.review?.publication_approved!==false)push(errors,"MAKER_PUBLICATION_STATE","proposal.maker_record_candidate.review","Maker review must remain pending and publication approval false.");
         const ids=Array.isArray(maker.source_ids)?maker.source_ids:[];
         if(!ids.length)push(blockers,"MAKER_SOURCE_MAPPING_MISSING","proposal.maker_record_candidate.source_ids","Maker candidate has no mapped source references.");
@@ -171,7 +225,7 @@
       else{
         const id=object.object_id;
         if(typeof id!=="string"||!id.trim())push(errors,"OBJECT_ID","proposal.object_passport_candidate.object_id","Object ID is missing.");
-        else if(allIds.has(id)||proposedSourceIds.has(id)||(maker&&maker.maker_id===id))push(errors,"ID_COLLISION","proposal.object_passport_candidate.object_id","Object ID collides with an existing or proposed record: "+id);
+        else if(allIds.has(id)||proposedSourceIds.has(id)||id===fieldCandidateId||(maker&&maker.maker_id===id))push(errors,"ID_COLLISION","proposal.object_passport_candidate.object_id","Object ID collides with an existing or proposed record: "+id);
         if(object.status!=="evidence_pending")push(errors,"OBJECT_STATUS","proposal.object_passport_candidate.status","Object must remain evidence_pending.");
         if(object.maker_id!==null)push(errors,"OBJECT_AUTHORSHIP","proposal.object_passport_candidate.maker_id","Maker attribution must remain null until object-specific authorship is independently verified.");
         if(!Array.isArray(object.provenance_claims))push(errors,"OBJECT_CLAIMS","proposal.object_passport_candidate.provenance_claims","Provenance claims must be an array.");
@@ -194,7 +248,7 @@
     if(object&&isObject(object)&&!allIds.has(object.object_id))projected.object_passports.push(clone(object));
     const projectedSchemaErrors=[];schemaIssues(projected,registrySchema,registrySchema,"projected_registry",projectedSchemaErrors);
     projectedSchemaErrors.forEach(x=>push(errors,"CANDIDATE_SCHEMA",x.path,x.message));
-    if(!projectedSchemaErrors.length)graphIssues(projected,errors);
+    if(!projectedSchemaErrors.length)graphIssues(projected,errors,pendingFieldIds);
     if(!errors.length&&blockers.length)warnings.push("The package is structurally compatible, but the listed evidence and field-record blockers must be resolved before manual registry integration.");
     warnings.push("This tool checks only the supplied registry JSON and package. It does not inspect full field-record claim text, private consent evidence, identity, rights, coercion or cultural context.");
     warnings.push("A successful preflight is not publication approval. No file is changed and no package is uploaded or committed.");
@@ -205,6 +259,8 @@
       registryMakers:asArray(registry.maker_records).length,
       registryObjects:asArray(registry.object_passports).length,
       proposedSources:proposedSources.length,
+      proposedFieldRecord:!!fieldCandidate,
+      proposedClaims:asArray(fieldCandidate&&fieldCandidate.claims).length,
       proposedMaker:!!maker,
       proposedObject:!!object,
       errors:errors.length,blockers:blockers.length,warnings:warnings.length
