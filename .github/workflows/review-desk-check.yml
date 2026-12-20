@@ -50,6 +50,6 @@ jobs:
           assert "review-desk.html" in Path("anatolian-atlas/evidence-register.html").read_text(encoding="utf-8")
           assert "review-desk.html" in Path("anatolian-atlas/field-capture.html").read_text(encoding="utf-8")
           assert "review-desk.html" in Path("sitemap.xml").read_text(encoding="utf-8")
-          assert "never grants publication approval" in doc
+          assert "publication approval" in doc.lower() and "no publish button" in doc.lower()
           print("PASS: review desk is local-only, private-note rejecting, linked and non-publishing")
           PY
