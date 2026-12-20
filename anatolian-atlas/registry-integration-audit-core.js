@@ -305,5 +305,93 @@
       automatic_ingestion:false
     };
   }
-  return{audit,report,schemaIssues,graphIssues};
+  function buildHandoff(registry,proposal,auditResult){
+    if(!isObject(registry)||!isObject(proposal)||!isObject(auditResult))throw new Error("Registry, proposal and preflight result are required.");
+    if(auditResult.status!=="ready_for_manual_editor_review"||asArray(auditResult.errors).length||asArray(auditResult.blockers).length)throw new Error("A manual handoff can be prepared only after a clean preflight with no errors or blockers.");
+    const field=proposal.field_record_candidate;
+    if(!isObject(field))throw new Error("The field-record candidate is missing.");
+    const fieldId=field.record_id;
+    const sourceNodes=asArray(proposal.proposed_source_references).map(source=>({
+      id:source.proposed_source_id,
+      title:source.title,
+      source_type:source.proposed_source_type,
+      url:source.url,
+      linked_field_record_ids:asArray(source.linked_field_record_ids).slice()
+    }));
+    const relationshipCandidates=sourceNodes.map(source=>({
+      from_type:"field_record",
+      from_id:fieldId,
+      relation:"supported_by",
+      to_type:"source",
+      to_id:source.id,
+      evidence_status:"unverified"
+    }));
+    const claimSourceMappings=asArray(proposal.proposed_source_references).flatMap(source=>
+      asArray(source.claim_mappings).map(mapping=>({
+        source_id:source.proposed_source_id,
+        field_record_id:mapping.field_record_id,
+        claim_ids:asArray(mapping.claim_ids).slice()
+      }))
+    );
+    const candidateFiles={
+      field_record:{
+        suggested_repository_path:"field-records/drafts/"+fieldId+".json",
+        content:clone(field)
+      },
+      maker_record:proposal.maker_record_candidate?clone(proposal.maker_record_candidate):null,
+      object_passport:proposal.object_passport_candidate?clone(proposal.object_passport_candidate):null
+    };
+    return{
+      schema:"anatolian-atlas-registry-integration-handoff-v1",
+      handoff_id:"AA-HANDOFF-"+String(proposal.proposal_id||fieldId).replace(/[^A-Z0-9-]/gi,"-").toUpperCase(),
+      created_at:new Date().toISOString(),
+      handoff_status:"manual_maintainer_review_required",
+      preflight:{
+        status:auditResult.status,
+        errors:0,
+        blockers:0,
+        candidate_field_record_id:fieldId,
+        candidate_claim_count:asArray(field.claims).length,
+        source_count:sourceNodes.length,
+        based_on_registry_updated_on:registry.updated_on||null,
+        based_on_registry_version:registry.version??null
+      },
+      candidate_files:candidateFiles,
+      proposed_source_nodes:sourceNodes,
+      proposed_relationships:relationshipCandidates,
+      claim_source_mappings:claimSourceMappings,
+      public_registry_changes:{
+        apply:false,
+        authorised:false,
+        publication_approved:false,
+        registry_changed:false,
+        field_records:[],
+        sources:[],
+        relationships:[],
+        maker_records:[],
+        object_passports:[]
+      },
+      safety:{
+        private_researcher_notes_included:false,
+        consent_evidence_reference_included:false,
+        automatic_registry_ingestion:false,
+        automatic_publication:false,
+        automatic_commit:false,
+        publication_approved:false,
+        registry_changed:false
+      },
+      manual_maintainer_steps:[
+        "Re-fetch the latest registry and all full field-record JSON files; repeat the ID-collision check immediately before any manual change.",
+        "Review every claim against the actual source text. User-entered claim/source mapping is not proof; candidate claim statuses remain unverified.",
+        "Check source rights, dates, authorship, attribution, and whether each source genuinely supports each mapped claim.",
+        "Review field evidence, consent scope and withdrawal, personal-data minimisation, cultural framing, and independent editorial review.",
+        "Do not add this draft to the public field_records catalogue while its status is draft_requires_editorial_review. A separate authorised publication decision and public record/page preparation are required.",
+        "Only after those decisions, a maintainer may manually prepare corresponding registry source and relationship entries. Keep relationship evidence_status unverified until justified by review.",
+        "Do not infer maker-to-object authorship, object provenance, current stock, price, sales permission or income."
+      ],
+      decision:"not_approved",
+      automatic_ingestion:false
+    };
+  }
+  return{audit,report,buildHandoff,schemaIssues,graphIssues};
 });
