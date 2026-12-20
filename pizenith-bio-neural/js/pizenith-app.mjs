@@ -1,4 +1,29 @@
 import { PizenithBioNeuralCore, summarizeGroupSpikes } from "./pizenith-core.mjs";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.1";
+
+const SUPABASE_URL = "https://vlgibwclecuhnnrgycnx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AE6_88Ue_rI9s7kDpibajw_SnhMJJNL";
+const SOURCE_VERSION = "flybrain-fafb-v783@9191824d17871b7851645782d53d23f213ddb938";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: {
+    storageKey: "pizenith-bio-neural-auth",
+    autoRefreshToken: true,
+    persistSession: true,
+    detectSessionInUrl: false
+  }
+});
+function createCloudSessionId() {
+  try {
+    let id = sessionStorage.getItem("pizenith-cloud-session");
+    if (!id) {
+      id = crypto.randomUUID();
+      sessionStorage.setItem("pizenith-cloud-session", id);
+    }
+    return id;
+  } catch {
+    return crypto.randomUUID();
+  }
+}
 
 const SOURCE_COMMIT = "9191824d17871b7851645782d53d23f213ddb938";
 const SOURCE_ROOT = "https://raw.githubusercontent.com/snedea/flybrain/" + SOURCE_COMMIT;
@@ -7,7 +32,15 @@ const CONNECTOME_URL = SOURCE_ROOT + "/data/connectome.bin.gz";
 const $ = selector => document.querySelector(selector);
 const state = {
   worker: null, meta: null, groupIndices: [], stimuli: {},
-  ready: false, paused: false, core: new PizenithBioNeuralCore({ seed: 144 })
+  ready: false, paused: false, core: new PizenithBioNeuralCore({ seed: 144 }),
+  cloudEnabled: false,
+  cloudSessionId: createCloudSessionId(),
+  cloudBatchIndex: 0,
+  cloudBuffer: null,
+  cloudQueue: [],
+  cloudSending: false,
+  cloudLastAttemptAt: 0,
+  cloudInserted: 0
 };
 const stimulusGroups = {
   food: ["OLF_ORN_FOOD", "GUS_GRN_SWEET"],
@@ -37,6 +70,136 @@ function renderCore(record) {
     ? record.mutations.join(" + ")
     : record.symbol === "·" ? "No resonance this tick" : record.symbol + " resonance";
 }
+
+
+function setCloudStatus(message, kind = "") {
+  const el = $("#cloud-status");
+  if (!el) return;
+  el.textContent = message;
+  el.dataset.kind = kind;
+}
+
+async function enableCloudSync() {
+  const button = $("#cloud-enable");
+  button.disabled = true;
+  setCloudStatus("Creating a no-email anonymous technical session…");
+  try {
+    const current = await supabase.auth.getSession();
+    if (current.error) throw current.error;
+    let session = current.data.session;
+    if (!session) {
+      const signed = await supabase.auth.signInAnonymously();
+      if (signed.error) {
+        throw new Error("Anonymous sign-in is unavailable. Enable Anonymous Sign-Ins in the Supabase Auth provider settings, then retry. Details: " + signed.error.message);
+      }
+      session = signed.data.session;
+    }
+    if (!session || session.user?.is_anonymous !== true) {
+      throw new Error("A separate anonymous technical session is required; the app will not use a personal account.");
+    }
+    state.cloudEnabled = true;
+    button.textContent = "Cloud sync active";
+    $("#cloud-pause").disabled = false;
+    setCloudStatus("Connected · anonymous session · only 10-second aggregate signal batches are stored.", "ok");
+    if (state.cloudQueue.length) void flushCloudQueue(true);
+  } catch (error) {
+    state.cloudEnabled = false;
+    button.disabled = false;
+    setCloudStatus(error instanceof Error ? error.message : String(error), "error");
+  }
+}
+
+function collectCloudSample(activity, record) {
+  if (!state.cloudEnabled) return;
+  if (!state.cloudBuffer) {
+    state.cloudBuffer = {
+      batchIndex: state.cloudBatchIndex++,
+      tickStart: record.tick,
+      tickEnd: record.tick,
+      tickCount: 0,
+      sums: { sensory: 0, central: 0, drives: 0, motor: 0 },
+      driveSum: 0,
+      lastRecord: record
+    };
+  }
+  const batch = state.cloudBuffer;
+  batch.tickEnd = record.tick;
+  batch.tickCount += 1;
+  for (const key of ["sensory", "central", "drives", "motor"]) {
+    batch.sums[key] += Number(activity.regionMeans[key] || 0);
+  }
+  batch.driveSum += Number(activity.connectomeDrive || 0);
+  batch.lastRecord = record;
+
+  if (batch.tickCount >= 100) {
+    const count = batch.tickCount;
+    state.cloudQueue.push({
+      session_id: state.cloudSessionId,
+      batch_index: batch.batchIndex,
+      source_version: SOURCE_VERSION,
+      tick_start: batch.tickStart,
+      tick_end: batch.tickEnd,
+      tick_count: count,
+      region_activity: {
+        sensory: batch.sums.sensory / count,
+        central: batch.sums.central / count,
+        drives: batch.sums.drives / count,
+        motor: batch.sums.motor / count
+      },
+      connectome_drive: batch.driveSum / count,
+      pizenith_state: {
+        B: batch.lastRecord.B,
+        pi_resonances: state.core.piResonances,
+        phi_resonances: state.core.phiResonances,
+        last_symbol: batch.lastRecord.symbol
+      }
+    });
+    state.cloudBuffer = null;
+    setCloudStatus("Batch queued · waiting for secure database write…");
+    void flushCloudQueue();
+  }
+}
+
+async function flushCloudQueue(force = false) {
+  if (!state.cloudEnabled || state.cloudSending || state.cloudQueue.length === 0) return;
+  const wait = 8000 - (Date.now() - state.cloudLastAttemptAt);
+  if (!force && wait > 0) return;
+  state.cloudSending = true;
+  state.cloudLastAttemptAt = Date.now();
+  try {
+    const payload = state.cloudQueue[0];
+    const { data, error } = await supabase
+      .from("pizenith_signal_batches")
+      .insert(payload)
+      .select("id")
+      .single();
+    if (error) throw error;
+    state.cloudQueue.shift();
+    state.cloudInserted += 1;
+    setCloudStatus(
+      state.cloudInserted + " batch(es) stored · SOFIA queued · PHIANDO waiting for Sofia review.",
+      "ok"
+    );
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    setCloudStatus("Cloud write paused: " + message + ". The unsent batch remains in this page's memory.", "error");
+  } finally {
+    state.cloudSending = false;
+  }
+  if (state.cloudEnabled && state.cloudQueue.length) {
+    setTimeout(() => { void flushCloudQueue(true); }, 9000);
+  }
+}
+
+function pauseCloudSync() {
+  state.cloudEnabled = false;
+  state.cloudBuffer = null;
+  $("#cloud-enable").disabled = false;
+  $("#cloud-enable").textContent = "Resume cloud sync";
+  $("#cloud-pause").disabled = true;
+  setCloudStatus("Paused · no new signals are sent. Unsent batches remain in this page's memory.");
+}
+
 function makeGroupIndex(groupIds, groupCount) {
   const lists = Array.from({ length: groupCount }, () => []);
   for (let neuron = 0; neuron < groupIds.length; neuron += 1) {
@@ -74,7 +237,11 @@ function buildStimulusMessage() {
   });
 }
 function updateStimulusButtons() {
-  document.querySelectorAll("[data-stimulus]").forEach(button => {
+  $("#cloud-enable").addEventListener("click", enableCloudSync);
+$("#cloud-pause").addEventListener("click", pauseCloudSync);
+setCloudStatus("Off by default · enable only when you want aggregate neural telemetry stored in the cloud.");
+
+document.querySelectorAll("[data-stimulus]").forEach(button => {
     const active = Boolean(state.stimuli[button.dataset.stimulus]);
     button.setAttribute("aria-pressed", String(active));
     button.classList.toggle("active", active);
@@ -99,7 +266,9 @@ function handleWorkerMessage(event) {
   }
   if (data.type === "tick") {
     const activity = summarizeGroupSpikes(state.meta, data.groupSpikeCounts);
-    renderCore(state.core.step(activity));
+    const record = state.core.step(activity);
+    renderCore(record);
+    collectCloudSample(activity, record);
     return;
   }
   if (data.type === "stats") {
