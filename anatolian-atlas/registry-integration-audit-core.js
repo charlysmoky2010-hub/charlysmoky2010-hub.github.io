@@ -7,6 +7,7 @@
   const isObject=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const clone=v=>JSON.parse(JSON.stringify(v));
+  const asArray=v=>Array.isArray(v)?v:[];
   const push=(list,code,path,message)=>list.push({code,path,message});
   const getPointer=(root,pointer)=>pointer.split("/").slice(1).reduce((v,k)=>v&&v[k.replace(/~1/g,"/").replace(/~0/g,"~")],root);
   function schemaIssues(value,schema,rootSchema,path,issues){
@@ -38,7 +39,7 @@
   };
   function idCatalog(registry){
     const map=new Map();
-    Object.entries(collectionTypes).forEach(([type,key])=>(registry[key]||[]).forEach(item=>{if(item&&typeof item.id==="string")map.set(item.id,type);else if(item&&typeof item.maker_id==="string")map.set(item.maker_id,type);else if(item&&typeof item.object_id==="string")map.set(item.object_id,type);}));
+    Object.entries(collectionTypes).forEach(([type,key])=>asArray(registry[key]).forEach(item=>{if(item&&typeof item.id==="string")map.set(item.id,type);else if(item&&typeof item.maker_id==="string")map.set(item.maker_id,type);else if(item&&typeof item.object_id==="string")map.set(item.object_id,type);}));
     return map;
   }
   function graphIssues(registry,issues){
@@ -50,28 +51,28 @@
       else seen.set(id,type);
     }));
     const ref=(id,type,path)=>{if(!catalog.has(id))push(issues,"DANGLING_REFERENCE",path,"Referenced ID does not exist: "+id);else if(type&&catalog.get(id)!==type)push(issues,"REFERENCE_TYPE",path,"Reference points to the wrong record type: "+id);};
-    (registry.craft_families||[]).forEach((x,i)=>{
+    asArray(registry.craft_families).forEach((x,i)=>{
       ref(x.field_record_id,"field_record","craft_families["+i+"].field_record_id");
       (x.source_ids||[]).forEach(id=>ref(id,"source","craft_families["+i+"].source_ids"));
       (x.maker_record_ids||[]).forEach(id=>ref(id,"maker","craft_families["+i+"].maker_record_ids"));
       (x.object_passport_ids||[]).forEach(id=>ref(id,"object_passport","craft_families["+i+"].object_passport_ids"));
     });
-    (registry.field_records||[]).forEach((x,i)=>{
+    asArray(registry.field_records).forEach((x,i)=>{
       ref(x.craft_family_id,"craft_family","field_records["+i+"].craft_family_id");
       (x.source_ids||[]).forEach(id=>ref(id,"source","field_records["+i+"].source_ids"));
     });
-    (registry.sources||[]).forEach((x,i)=>(x.linked_field_record_ids||[]).forEach(id=>ref(id,"field_record","sources["+i+"].linked_field_record_ids")));
-    (registry.maker_records||[]).forEach((x,i)=>{
+    asArray(registry.sources).forEach((x,i)=>(x.linked_field_record_ids||[]).forEach(id=>ref(id,"field_record","sources["+i+"].linked_field_record_ids")));
+    asArray(registry.maker_records).forEach((x,i)=>{
       (x.craft_family_ids||[]).forEach(id=>ref(id,"craft_family","maker_records["+i+"].craft_family_ids"));
       (x.source_ids||[]).forEach(id=>ref(id,"source","maker_records["+i+"].source_ids"));
     });
-    (registry.object_passports||[]).forEach((x,i)=>{
+    asArray(registry.object_passports).forEach((x,i)=>{
       ref(x.craft_family_id,"craft_family","object_passports["+i+"].craft_family_id");
       if(x.maker_id!==null)ref(x.maker_id,"maker","object_passports["+i+"].maker_id");
       (x.provenance_claims||[]).forEach((claim,j)=>(claim.evidence_ids||[]).forEach(id=>ref(id,"source","object_passports["+i+"].provenance_claims["+j+"].evidence_ids")));
       ((x.commercial||{}).evidence_ids||[]).forEach(id=>ref(id,"source","object_passports["+i+"].commercial.evidence_ids"));
     });
-    (registry.relationships||[]).forEach((x,i)=>{
+    asArray(registry.relationships).forEach((x,i)=>{
       const fromKey=collectionTypes[x.from_type],toKey=collectionTypes[x.to_type];
       if(!fromKey)push(issues,"RELATIONSHIP_FROM_TYPE","relationships["+i+"].from_type","Unknown relationship source type.");
       else ref(x.from_id,x.from_type,"relationships["+i+"].from_id");
@@ -86,12 +87,14 @@
     if(!isObject(registry)){push(errors,"REGISTRY_OBJECT","registry","Registry JSON must be an object.");return result();}
     if(!isObject(proposal)){push(errors,"PROPOSAL_OBJECT","proposal","Proposal JSON must be an object.");return result();}
     if(!isObject(registrySchema)){push(errors,"SCHEMA_MISSING","schema","The official registry JSON Schema is required.");return result();}
-    schemaIssues(registry,registrySchema,registrySchema,"registry",errors);
-    if(!errors.some(x=>x.path.startsWith("registry")))graphIssues(registry,errors);
+    const baseSchemaErrors=[];
+    schemaIssues(registry,registrySchema,registrySchema,"registry",baseSchemaErrors);
+    if(baseSchemaErrors.length){baseSchemaErrors.forEach(x=>errors.push(x));return result();}
+    graphIssues(registry,errors);
     const catalog=idCatalog(registry);
-    const fieldIds=new Set((registry.field_records||[]).map(x=>x.id));
-    const craftIds=new Set((registry.craft_families||[]).map(x=>x.id));
-    const sourceIds=new Set((registry.sources||[]).map(x=>x.id));
+    const fieldIds=new Set(asArray(registry.field_records).map(x=>x.id));
+    const craftIds=new Set(asArray(registry.craft_families).map(x=>x.id));
+    const sourceIds=new Set(asArray(registry.sources).map(x=>x.id));
     const allIds=new Set(catalog.keys());
     const allowedProposal=["schema","proposal_id","created_at","proposal_status","based_on","editorial_attestation","proposed_source_references","maker_record_candidate","object_passport_candidate","safety","manual_integration_requirements"];
     onlyKeys(proposal,allowedProposal,"proposal",errors);
@@ -174,6 +177,7 @@
         if(!Array.isArray(object.provenance_claims))push(errors,"OBJECT_CLAIMS","proposal.object_passport_candidate.provenance_claims","Provenance claims must be an array.");
         else object.provenance_claims.forEach((claim,i)=>{
           const p="proposal.object_passport_candidate.provenance_claims["+i+"]";
+          if(!isObject(claim)){push(errors,"OBJECT_CLAIM_TYPE",p,"Provenance claim must be an object.");return;}
           if(claim.status!=="unverified")push(errors,"CLAIM_PROMOTION",p+".status","Provenance claims must remain unverified at this stage.");
           const evidence=Array.isArray(claim.evidence_ids)?claim.evidence_ids:[];
           if(!evidence.length)push(blockers,"OBJECT_EVIDENCE_MISSING",p+".evidence_ids","This object-specific claim has no mapped evidence source.");
@@ -195,11 +199,11 @@
     warnings.push("This tool checks only the supplied registry JSON and package. It does not inspect full field-record claim text, private consent evidence, identity, rights, coercion or cultural context.");
     warnings.push("A successful preflight is not publication approval. No file is changed and no package is uploaded or committed.");
     const facts={
-      registryCraftFamilies:(registry.craft_families||[]).length,
-      registryFieldRecords:(registry.field_records||[]).length,
-      registrySources:(registry.sources||[]).length,
-      registryMakers:(registry.maker_records||[]).length,
-      registryObjects:(registry.object_passports||[]).length,
+      registryCraftFamilies:asArray(registry.craft_families).length,
+      registryFieldRecords:asArray(registry.field_records).length,
+      registrySources:asArray(registry.sources).length,
+      registryMakers:asArray(registry.maker_records).length,
+      registryObjects:asArray(registry.object_passports).length,
       proposedSources:proposedSources.length,
       proposedMaker:!!maker,
       proposedObject:!!object,
