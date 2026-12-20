@@ -18,13 +18,17 @@ This is a browser-only preflight tool between the editorial proposal package and
 - The supplied registry against the repository's actual JSON Schema, including required properties, value types, enums, dates, URI format and additional-property restrictions.
 - Existing registry ID uniqueness and graph references between craft families, field records, sources, makers, objects and relationships.
 - Candidate source, maker and object IDs against existing and proposed IDs.
-- Source links to existing field records and the presence of exact claim-level mappings.
+- A pending field-record candidate, its required record sections, unique claim IDs, pending review state and explicit evidence limits.
+- Source links to the field-record candidate and exact claim-level mappings in both directions: each claim lists its supporting proposed source IDs, and each source lists the exact claim IDs it is said to support.
+- Candidate source-register entries against the proposed source list, including matching IDs and claim mappings.
 - Maker source references, object-specific evidence references, unverified provenance status, null maker attribution, and conservative commercial defaults.
 - The candidate maker/object records are projected into a copy of the supplied registry for schema validation. The original input object is never mutated.
 
-## Current integration gap
+## Remaining integration requirements
 
-The proposal builder currently exports source candidates without claim mappings and does not create a field-record candidate. Therefore a newly generated package is expected to report blockers until a separate field-record entry exists, each source is linked to that field record and exact claims, maker sources are mapped, and every object-specific provenance claim has attributable evidence. The registry summary does not contain the full claim catalogue; a human must verify claim IDs against the complete field-record JSON before proceeding.
+The proposal builder now creates a full field-record candidate and maps user-entered claim rows to the numbered source entries in the same draft. A user-declared mapping is not treated as source verification: every claim remains `unverified` and a human editor must read the source and verify the exact statement. The auditor can detect missing or inconsistent mappings, but the live registry summary does not contain the complete claim-ID catalogue from every field-record JSON. A maintainer must therefore still check candidate field-record and claim IDs against the full repository files before integration.
+
+If a claim has no mapped source, the preflight reports a blocker. If a maker candidate is present, it still needs specific maker evidence rather than general craft sources. Object-specific provenance claims still need their own attributable evidence and remain `unverified`.
 
 ## Decision boundary
 
