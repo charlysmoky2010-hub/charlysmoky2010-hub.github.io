@@ -12,6 +12,7 @@ $("catalogLink").textContent=lang==="tr"?"Zanaat kataloğu":lang==="de"?"Handwer
 $("catalogLink").href="./crafts.html?lang="+lang;
 $("captureLink").textContent=lang==="tr"?"Saha kayıt aracı":lang==="de"?"Werkzeug zur Felderfassung":"Field capture tool";
 $("captureLink").href="./field-capture.html?lang="+lang;
+$("reviewLink").textContent=lang==="tr"?"Taslak inceleme":lang==="de"?"Entwurfsprüfung":"Draft review";$("reviewLink").href="./review-desk.html?lang="+lang;
 $("openCapture").textContent=T.openCapture+" ↗";$("openCapture").href="./field-capture.html?lang="+lang;
 $("backCatalogue").textContent=lang==="tr"?"Zanaat kataloğuna dön":lang==="de"?"Zum Handwerkskatalog":"Return to craft catalogue";
 $("backCatalogue").href="./crafts.html?lang="+lang;
