@@ -1,0 +1,45 @@
+name: Publish Anatolian Atlas to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "anatolian-atlas/**"
+      - "sitemap.xml"
+      - ".github/workflows/atlas-pages-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the current main branch
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the static site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: "."
+
+      - name: Deploy the current site
+        id: deployment
+        uses: actions/deploy-pages@v4
