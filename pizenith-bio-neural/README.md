@@ -31,6 +31,31 @@ Open this folder through GitHub Pages after the feature branch is merged, or ser
 
 No package install or paid API is required.
 
+
+## Optional cloud signal sync
+
+Cloud sync is **off by default**. The browser only connects after the user presses **Enable cloud sync**.
+
+- Uses a Supabase anonymous Auth session; no email address or personal account is needed.
+- Sends one compact batch per 100 simulation ticks, not the raw per-neuron spike array or connectome.
+- The batch contains mean activity for sensory, central, drives and motor regions, a bounded connectome-drive score, and the latest Pizenith oscillator state.
+- A fresh session UUID is used for each browser run and after a manual Pizenith reset.
+- The client uses only the project's publishable key. The service-role key never enters browser code.
+- Database RLS limits inserts to the current anonymous owner and the pinned FlyWire source version. A database trigger validates ranges, limits writes to one batch per eight seconds, and fans out a technical observation plus two handoff records.
+- SOFIA is queued for a signal-quality review. PHIANDO stays blocked until that review is completed and explicitly released. Neither handoff is an autonomous external action.
+- Pending batches are kept in page memory only. Closing or reloading the browser can lose a batch that was not yet sent.
+
+### First-use setting
+
+The Supabase project must have **Authentication → Providers → Anonymous Sign-Ins** enabled. This app does not change Auth provider settings automatically. When the setting is disabled, the cloud panel reports that anonymous sign-in is unavailable; local simulation continues to work.
+
+The deployed database objects are:
+- `public.pizenith_signal_batches`
+- `public.pizenith_agent_handoffs`
+- `public.brain_observations` (existing shared observation ledger)
+
+No additional Edge Function or paid model call is required for this first-stage signal path. The current handoff rows are a governed queue; a worker that consumes SOFIA/PHIANDO tasks is a separate stage and is not claimed to be running.
+
 ## Limits
 
 - This is a simplified leaky integrate-and-fire simulation over a connectome-derived graph.
