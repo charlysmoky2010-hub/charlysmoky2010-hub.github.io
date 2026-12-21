@@ -217,14 +217,12 @@ async function runSofiaWorker() {
       }
     }
 
-    const priorPassed = reviewed.filter(item =>
+    const passed = reviewed.filter(item =>
       item.state === "completed" && item.result?.status === "passed"
     ).length;
-    const priorFailed = reviewed.filter(item =>
+    const failed = reviewed.filter(item =>
       item.state === "failed" || (item.state === "completed" && item.result?.status !== "passed")
     ).length;
-    const passed = priorPassed + passedNow;
-    const failed = priorFailed + failedNow;
 
     const passedReviews = reviewed.filter(item =>
       item.state === "completed" &&
