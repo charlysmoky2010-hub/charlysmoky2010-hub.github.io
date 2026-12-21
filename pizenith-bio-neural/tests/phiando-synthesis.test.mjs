@@ -5,6 +5,7 @@ import { verifyPhiandoSynthesis } from "../js/phiando-synthesis.mjs";
 const valid = {
   engine: "PHIANDO_RULES_V1",
   status: "completed",
+  external_actions_executed: false,
   release: { explicit_owner_approval: true, approved_by: "anonymous-owner" },
   provenance: { signal_batch_id: "batch-001", tick_count: 100 },
   sofia_review: { handoff_id: "sofia-001", engine: "SOFIA_RULES_V1", status: "passed" },
@@ -44,4 +45,10 @@ test("rejects missing provenance and non-completed synthesis", () => {
 test("rejects malformed or empty objects", () => {
   assert.equal(verifyPhiandoSynthesis(null, { signalBatchId: "batch-001" }), false);
   assert.equal(verifyPhiandoSynthesis([], { signalBatchId: "batch-001" }), false);
+});
+
+test("rejects a result that claims external actions were executed", () => {
+  const result = structuredClone(valid);
+  result.external_actions_executed = true;
+  assert.equal(verifyPhiandoSynthesis(result, { signalBatchId: "batch-001" }), false);
 });
