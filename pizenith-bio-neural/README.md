@@ -42,7 +42,8 @@ Cloud sync is **off by default**. The browser only connects after the user press
 - A fresh session UUID is used for each browser run and after a manual Pizenith reset.
 - The client uses only the project's publishable key. The service-role key never enters browser code.
 - Database RLS limits inserts to the current anonymous owner and the pinned FlyWire source version. A database trigger validates ranges, limits writes to one batch per eight seconds, and fans out a technical observation plus two handoff records.
-- SOFIA is queued for a signal-quality review. PHIANDO stays blocked until that review is completed and explicitly released. Neither handoff is an autonomous external action.
+- When cloud sync is enabled, a browser-side SOFIA Rules Engine reads only this anonymous owner’s SOFIA handoffs while the page is open. It checks the pinned source, exact 100-tick window, bounded region values and Pizenith state. A database trigger independently calculates and stores the canonical review result; the browser sends only the completion request.
+- SOFIA is a deterministic integrity checker, not a generative AI model or a biological interpretation engine. PHIANDO remains blocked; its synthesis worker has not been implemented.
 - Pending batches are kept in page memory only. Closing or reloading the browser can lose a batch that was not yet sent.
 
 ### First-use setting
@@ -54,7 +55,7 @@ The deployed database objects are:
 - `public.pizenith_agent_handoffs`
 - `public.brain_observations` (existing shared observation ledger)
 
-No additional Edge Function or paid model call is required for this first-stage signal path. The current handoff rows are a governed queue; a worker that consumes SOFIA/PHIANDO tasks is a separate stage and is not claimed to be running.
+No additional Edge Function or paid model call is required for this first-stage signal path. The SOFIA rules worker runs only in an open browser tab after explicit cloud opt-in; it is not an always-on server process. PHIANDO has no consumer worker yet.
 
 ## Limits
 
