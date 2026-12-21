@@ -55,7 +55,7 @@ The deployed database objects are:
 - `public.pizenith_agent_handoffs`
 - `public.brain_observations` (existing shared observation ledger)
 
-No additional Edge Function or paid model call is required for this first-stage signal path. The SOFIA rules worker runs only in an open browser tab after explicit cloud opt-in; it is not an always-on server process. PHIANDO has no consumer worker yet.
+No additional Edge Function or paid model call is required for this first-stage signal path. The SOFIA and PHIANDO controls run only in an open browser tab after explicit cloud opt-in; neither is an always-on server process. PHIANDO is a deterministic synthesis layer, not a generative AI model.
 
 ## Limits
 
