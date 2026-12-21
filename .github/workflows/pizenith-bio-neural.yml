@@ -27,7 +27,8 @@ jobs:
       - name: Syntax-check runtime files
         run: |
           node --check pizenith-bio-neural/js/pizenith-core.mjs
+          node --check pizenith-bio-neural/js/sofia-review.mjs
           node --check pizenith-bio-neural/js/pizenith-app.mjs
           node --check pizenith-bio-neural/js/sim-worker.js
-      - name: Run deterministic core tests
-        run: node --test pizenith-bio-neural/tests/pizenith-core.test.mjs
+      - name: Run deterministic runtime tests
+        run: node --test pizenith-bio-neural/tests/*.test.mjs
