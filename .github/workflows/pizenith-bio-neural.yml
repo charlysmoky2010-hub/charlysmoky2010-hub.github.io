@@ -28,6 +28,7 @@ jobs:
         run: |
           node --check pizenith-bio-neural/js/pizenith-core.mjs
           node --check pizenith-bio-neural/js/sofia-review.mjs
+          node --check pizenith-bio-neural/js/phiando-synthesis.mjs
           node --check pizenith-bio-neural/js/pizenith-app.mjs
           node --check pizenith-bio-neural/js/sim-worker.js
       - name: Run deterministic runtime tests
