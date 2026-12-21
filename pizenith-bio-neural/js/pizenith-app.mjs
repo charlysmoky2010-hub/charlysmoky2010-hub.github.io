@@ -1,4 +1,5 @@
 import { PizenithBioNeuralCore, summarizeGroupSpikes } from "./pizenith-core.mjs";
+import { reviewSignalBatch } from "./sofia-review.mjs";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.1";
 
 const SUPABASE_URL = "https://vlgibwclecuhnnrgycnx.supabase.co";
@@ -33,7 +34,8 @@ const state = {
   cloudQueue: [],
   cloudSending: false,
   cloudLastAttemptAt: 0,
-  cloudInserted: 0
+  cloudInserted: 0,
+  sofiaRunning: false
 };
 const stimulusGroups = {
   food: ["OLF_ORN_FOOD", "GUS_GRN_SWEET"],
@@ -96,6 +98,7 @@ async function enableCloudSync() {
     button.textContent = "Cloud sync active";
     $("#cloud-pause").disabled = false;
     setCloudStatus("Connected · anonymous session · only 10-second aggregate signal batches are stored.", "ok");
+    void runSofiaWorker();
     if (state.cloudQueue.length) void flushCloudQueue(true);
   } catch (error) {
     state.cloudEnabled = false;
@@ -156,6 +159,82 @@ function collectCloudSample(activity, record) {
   }
 }
 
+async function runSofiaWorker() {
+  if (!state.cloudEnabled || !state.cloudOwnerId || state.sofiaRunning) return;
+  state.sofiaRunning = true;
+  try {
+    const { data: handoffs, error: handoffError } = await supabase
+      .from("pizenith_agent_handoffs")
+      .select("id, signal_batch_id, state, result, created_at")
+      .eq("target_agent", "SOFIA")
+      .in("state", ["queued", "completed", "failed"])
+      .order("created_at", { ascending: false })
+      .limit(20);
+    if (handoffError) throw handoffError;
+
+    const pending = (handoffs || []).filter(item => item.state === "queued");
+    let passedNow = 0;
+    let failedNow = 0;
+
+    if (pending.length) {
+      const batchIds = [...new Set(pending.map(item => item.signal_batch_id))];
+      const { data: batches, error: batchError } = await supabase
+        .from("pizenith_signal_batches")
+        .select("id, source_version, tick_start, tick_end, tick_count, region_activity, connectome_drive, pizenith_state")
+        .in("id", batchIds);
+      if (batchError) throw batchError;
+
+      const batchesById = new Map((batches || []).map(batch => [batch.id, batch]));
+      for (const handoff of pending) {
+        if (!state.cloudEnabled) break;
+        const batch = batchesById.get(handoff.signal_batch_id);
+        if (!batch) throw new Error("SOFIA could not read its own source batch.");
+        const localReview = reviewSignalBatch(batch);
+
+        // Only the state transition is sent. The database trigger recomputes
+        // and stores the canonical result from the source batch itself.
+        const { data: processed, error: processError } = await supabase
+          .from("pizenith_agent_handoffs")
+          .update({ state: "completed" })
+          .eq("id", handoff.id)
+          .eq("state", "queued")
+          .select("id, state, result")
+          .maybeSingle();
+        if (processError) throw processError;
+        if (!processed) continue;
+        const databaseStatus = processed.result?.status;
+        if (processed.result?.engine !== "SOFIA_RULES_V1" || databaseStatus !== localReview.status) {
+          throw new Error("SOFIA local/database integrity checks did not agree.");
+        }
+        if (processed.state === "completed" && databaseStatus === "passed") passedNow += 1;
+        else failedNow += 1;
+      }
+    }
+
+    const priorPassed = (handoffs || []).filter(item =>
+      item.state === "completed" && item.result?.status === "passed"
+    ).length;
+    const priorFailed = (handoffs || []).filter(item =>
+      item.state === "failed" || (item.state === "completed" && item.result?.status !== "passed")
+    ).length;
+    const passed = priorPassed + passedNow;
+    const failed = priorFailed + failedNow;
+    if ((handoffs || []).length || pending.length) {
+      setCloudStatus(
+        state.cloudInserted + " batch(es) stored · SOFIA rules review: " +
+        (passed + failed) + " checked (" + passed + " passed, " + failed +
+        " flagged) · PHIANDO remains blocked.",
+        failed ? "error" : "ok"
+      );
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    setCloudStatus("SOFIA rules worker paused: " + message, "error");
+  } finally {
+    state.sofiaRunning = false;
+  }
+}
+
 async function flushCloudQueue(force = false) {
   if (!state.cloudEnabled || state.cloudSending || state.cloudQueue.length === 0) return;
   const wait = 8000 - (Date.now() - state.cloudLastAttemptAt);
@@ -182,10 +261,8 @@ async function flushCloudQueue(force = false) {
     }
     state.cloudQueue.shift();
     state.cloudInserted += 1;
-    setCloudStatus(
-      state.cloudInserted + " batch(es) stored · SOFIA queued · PHIANDO waiting for Sofia review.",
-      "ok"
-    );
+    setCloudStatus(state.cloudInserted + " batch(es) stored · starting SOFIA integrity review…", "ok");
+    void runSofiaWorker();
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     setCloudStatus("Cloud write paused: " + message + ". The unsent batch remains in this page's memory; retry scheduled.", "error");
@@ -247,16 +324,16 @@ function buildStimulusMessage() {
   });
 }
 function updateStimulusButtons() {
-  $("#cloud-enable").addEventListener("click", enableCloudSync);
-$("#cloud-pause").addEventListener("click", pauseCloudSync);
-setCloudStatus("Off by default · enable only when you want aggregate neural telemetry stored in the cloud.");
-
-document.querySelectorAll("[data-stimulus]").forEach(button => {
+  document.querySelectorAll("[data-stimulus]").forEach(button => {
     const active = Boolean(state.stimuli[button.dataset.stimulus]);
     button.setAttribute("aria-pressed", String(active));
     button.classList.toggle("active", active);
   });
 }
+$("#cloud-enable").addEventListener("click", enableCloudSync);
+$("#cloud-pause").addEventListener("click", pauseCloudSync);
+setCloudStatus("Off by default · enable only when you want aggregate neural telemetry stored in the cloud.");
+
 function handleWorkerMessage(event) {
   const data = event.data;
   if (data.type === "ready") {
