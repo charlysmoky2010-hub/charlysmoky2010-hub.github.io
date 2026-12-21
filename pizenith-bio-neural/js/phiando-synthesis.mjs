@@ -2,7 +2,7 @@
 // It does not create or alter the synthesis; it checks provenance and release gates.
 export function verifyPhiandoSynthesis(result, expected = {}) {
   if (!result || typeof result !== "object" || Array.isArray(result)) return false;
-  if (result.engine !== "PHIANDO_RULES_V1" || result.status !== "completed") return false;
+  if (result.engine !== "PHIANDO_RULES_V1" || result.status !== "completed" || result.external_actions_executed !== false) return false;
   if (result.release?.explicit_owner_approval !== true) return false;
   if (typeof result.release?.approved_by !== "string" || !result.release.approved_by) return false;
   if (result.provenance?.signal_batch_id !== expected.signalBatchId) return false;
