@@ -177,8 +177,6 @@ async function runSofiaWorker() {
 
     const reviewed = (handoffs || []).map(item => ({ ...item }));
     const pending = reviewed.filter(item => item.state === "queued");
-    let passedNow = 0;
-    let failedNow = 0;
 
     if (pending.length) {
       const batchIds = [...new Set(pending.map(item => item.signal_batch_id))];
@@ -212,8 +210,6 @@ async function runSofiaWorker() {
         }
         handoff.state = processed.state;
         handoff.result = processed.result;
-        if (processed.state === "completed" && databaseStatus === "passed") passedNow += 1;
-        else failedNow += 1;
       }
     }
 
