@@ -1,5 +1,6 @@
 import { PizenithBioNeuralCore, summarizeGroupSpikes } from "./pizenith-core.mjs";
 import { reviewSignalBatch } from "./sofia-review.mjs";
+import { verifyPhiandoSynthesis } from "./phiando-synthesis.mjs";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.1";
 
 const SUPABASE_URL = "https://vlgibwclecuhnnrgycnx.supabase.co";
@@ -35,7 +36,9 @@ const state = {
   cloudSending: false,
   cloudLastAttemptAt: 0,
   cloudInserted: 0,
-  sofiaRunning: false
+  sofiaRunning: false,
+  phiandoCandidate: null,
+  phiandoBusy: false
 };
 const stimulusGroups = {
   food: ["OLF_ORN_FOOD", "GUS_GRN_SWEET"],
@@ -172,7 +175,8 @@ async function runSofiaWorker() {
       .limit(20);
     if (handoffError) throw handoffError;
 
-    const pending = (handoffs || []).filter(item => item.state === "queued");
+    const reviewed = (handoffs || []).map(item => ({ ...item }));
+    const pending = reviewed.filter(item => item.state === "queued");
     let passedNow = 0;
     let failedNow = 0;
 
@@ -206,24 +210,74 @@ async function runSofiaWorker() {
         if (processed.result?.engine !== "SOFIA_RULES_V1" || databaseStatus !== localReview.status) {
           throw new Error("SOFIA local/database integrity checks did not agree.");
         }
+        handoff.state = processed.state;
+        handoff.result = processed.result;
         if (processed.state === "completed" && databaseStatus === "passed") passedNow += 1;
         else failedNow += 1;
       }
     }
 
-    const priorPassed = (handoffs || []).filter(item =>
+    const priorPassed = reviewed.filter(item =>
       item.state === "completed" && item.result?.status === "passed"
     ).length;
-    const priorFailed = (handoffs || []).filter(item =>
+    const priorFailed = reviewed.filter(item =>
       item.state === "failed" || (item.state === "completed" && item.result?.status !== "passed")
     ).length;
     const passed = priorPassed + passedNow;
     const failed = priorFailed + failedNow;
-    if ((handoffs || []).length || pending.length) {
+
+    const passedReviews = reviewed.filter(item =>
+      item.state === "completed" &&
+      item.result?.engine === "SOFIA_RULES_V1" &&
+      item.result?.status === "passed"
+    );
+    if (passedReviews.length) {
+      const passedBatchIds = [...new Set(passedReviews.map(item => item.signal_batch_id))];
+      const { data: phiandoRows, error: phiandoError } = await supabase
+        .from("pizenith_agent_handoffs")
+        .select("id, signal_batch_id, state, result, created_at")
+        .eq("target_agent", "PHIANDO")
+        .in("signal_batch_id", passedBatchIds)
+        .in("state", ["blocked", "completed", "failed"])
+        .order("created_at", { ascending: false });
+      if (phiandoError) throw phiandoError;
+
+      const blocked = (phiandoRows || []).filter(item => item.state === "blocked");
+      const completed = (phiandoRows || []).find(item => item.state === "completed");
+      if (blocked.length) {
+        state.phiandoCandidate = {
+          id: blocked[0].id,
+          signalBatchId: blocked[0].signal_batch_id
+        };
+        $("#phiando-release").disabled = !state.cloudEnabled;
+        $("#phiando-status").textContent =
+          "SOFIA passed. One batch is eligible. PHIANDO is still locked until you approve the release.";
+      } else if (completed) {
+        state.phiandoCandidate = null;
+        $("#phiando-release").disabled = true;
+        const summary = completed.result?.synthesis || {};
+        $("#phiando-status").textContent =
+          "PHIANDO synthesis completed · dominant region: " +
+          (summary.dominant_region || "not available") +
+          " · regional spread: " +
+          (Number.isFinite(Number(summary.regional_spread)) ? Number(summary.regional_spread).toFixed(4) : "not available") +
+          ". No external action was executed.";
+      } else {
+        state.phiandoCandidate = null;
+        $("#phiando-release").disabled = true;
+        $("#phiando-status").textContent = "SOFIA passed, but no releasable PHIANDO handoff was found.";
+      }
+    } else {
+      state.phiandoCandidate = null;
+      $("#phiando-release").disabled = true;
+      $("#phiando-status").textContent = "Waiting for a successful SOFIA review. PHIANDO remains blocked.";
+    }
+
+    if (reviewed.length || pending.length) {
       setCloudStatus(
         state.cloudInserted + " batch(es) stored · SOFIA rules review: " +
         (passed + failed) + " checked (" + passed + " passed, " + failed +
-        " flagged) · PHIANDO remains blocked.",
+        " flagged) · PHIANDO requires your explicit approval.",
         failed ? "error" : "ok"
       );
     }
@@ -232,6 +286,45 @@ async function runSofiaWorker() {
     setCloudStatus("SOFIA rules worker paused: " + message, "error");
   } finally {
     state.sofiaRunning = false;
+  }
+}
+
+async function releasePhiando() {
+  if (!state.cloudEnabled || !state.cloudOwnerId || !state.phiandoCandidate || state.phiandoBusy) return;
+  state.phiandoBusy = true;
+  const button = $("#phiando-release");
+  button.disabled = true;
+  $("#phiando-status").textContent = "Requesting explicit release; the database will re-check SOFIA before synthesis…";
+  try {
+    const candidate = state.phiandoCandidate;
+    const { data: released, error } = await supabase
+      .from("pizenith_agent_handoffs")
+      .update({ state: "queued" })
+      .eq("id", candidate.id)
+      .eq("signal_batch_id", candidate.signalBatchId)
+      .eq("target_agent", "PHIANDO")
+      .eq("state", "blocked")
+      .select("id, state, result")
+      .maybeSingle();
+    if (error) throw error;
+    if (!released) throw new Error("No blocked PHIANDO handoff could be released; SOFIA may have changed.");
+    if (!verifyPhiandoSynthesis(released.result, { signalBatchId: candidate.signalBatchId })) {
+      throw new Error("PHIANDO result did not pass the local provenance and approval checks.");
+    }
+    state.phiandoCandidate = null;
+    $("#phiando-status").textContent =
+      "PHIANDO synthesis completed · " +
+      released.result.synthesis.dominant_region +
+      " is the dominant region · spread " +
+      Number(released.result.synthesis.regional_spread).toFixed(4) +
+      ". Explicit release recorded; no external action was executed.";
+    setCloudStatus("PHIANDO_RULES_V1 completed after your explicit approval. No external action was executed.", "ok");
+    void runSofiaWorker();
+  } catch (error) {
+    $("#phiando-status").textContent = error instanceof Error ? error.message : String(error);
+    button.disabled = !state.cloudEnabled || !state.phiandoCandidate;
+  } finally {
+    state.phiandoBusy = false;
   }
 }
 
@@ -332,6 +425,7 @@ function updateStimulusButtons() {
 }
 $("#cloud-enable").addEventListener("click", enableCloudSync);
 $("#cloud-pause").addEventListener("click", pauseCloudSync);
+$("#phiando-release").addEventListener("click", releasePhiando);
 setCloudStatus("Off by default · enable only when you want aggregate neural telemetry stored in the cloud.");
 
 function handleWorkerMessage(event) {
