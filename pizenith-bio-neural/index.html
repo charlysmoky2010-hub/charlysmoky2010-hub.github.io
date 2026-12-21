@@ -46,6 +46,11 @@
       <div class="actions"><button id="cloud-enable">Enable cloud sync</button><button id="cloud-pause" disabled>Pause sync</button></div>
       <p class="note" id="cloud-status" role="status">Off by default · no neural signal is sent to the cloud.</p>
     </article>
+    <article class="card half"><h2>PHIANDO synthesis gate</h2>
+      <p class="note">A synthesis may be released only after SOFIA passes. No automatic release: your click authorizes this batch only. PHIANDO summarizes the four software regions and preserves the source and review trail.</p>
+      <div class="actions"><button id="phiando-release" disabled>Release latest passed batch to PHIANDO</button></div>
+      <p class="note" id="phiando-status" role="status">Waiting for a successful SOFIA review. PHIANDO remains blocked.</p>
+    </article>
     <article class="card half"><h2>Stimulate the virtual environment</h2>
       <div class="controls" id="stimulus-controls">
         <button data-stimulus="food" aria-pressed="false" disabled>Food / reward</button><button data-stimulus="danger" aria-pressed="false" disabled>Danger odor</button>
