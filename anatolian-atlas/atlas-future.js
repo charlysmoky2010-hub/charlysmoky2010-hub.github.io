@@ -18,7 +18,7 @@ ebru:{desc:"Ebru is an artwork or practice: establish whether an offered piece i
 textile:{desc:"A traditional weaving pattern is not a guarantee of where or how a textile was produced.",checks:["Ask about fibre, dimensions, dye and cleaning instructions.","Confirm handwoven, loom-made or mass-produced status.","Identify seller, workshop and care or return responsibilities."]},
 purposes:{gift:"A gift needs a written delivery window, suitable packaging and clear return terms.",interior:"For interiors, check weight, dimensions, installation and long-term care.",collector:"For collectors, provenance, unique/edition status and artist attribution matter.",trade:"For wholesale, require a realistic MOQ, production lead time, compliance and written trade terms."},
 dest:{de:"For delivery to Germany, check total landed price, shipping liability and applicable import or consumer rules.",eu:"For EU delivery, verify seller country, relevant taxes, product requirements and delivery obligations.",world:"For non-EU delivery, check customs restrictions, duties, insurance and local product rules."},
-intro:"The evidence we would require",unverified:"No supplier or purchasable object is independently verified on Anatolian Atlas. This checklist assesses questions, not a seller.",local:"All selections stay in your browser. Nothing is submitted until you use the separate enquiry form.",self:"Your own notes; not independently verified",selfProgress:"Evidence noted by you",fallback:"Interactive 3D is unavailable in this browser. The material archive and sourcing guide still work."
+intro:"The evidence we would require",unverified:"No supplier or purchasable object is independently verified on Anatolian Atlas. This checklist assesses questions, not a seller.",local:"Your choices stay in this browser. Enquiries are currently paused.",self:"Your own notes; not independently verified",selfProgress:"Evidence noted by you",fallback:"Interactive 3D is unavailable in this browser. The material archive and sourcing guide still work."
 },
 de:{
 iznik:{desc:"Ein traditionelles Motiv beweist nicht den Produktionsort İznik. Die konkrete Werkstatt und Verwendung des Stücks sollten geklärt sein.",checks:["Werkstattname und tatsächlichen Herstellungsort erfragen.","Fotos des konkreten Stücks, Maße und Glasurinformationen einholen.","Bei Lebensmittelkontakt die entsprechende Eignung nachweisen lassen."]},
@@ -27,8 +27,8 @@ ebru:{desc:"Bei Ebru muss geklärt sein, ob es um ein Original, einen Druck oder
 textile:{desc:"Ein traditionelles Muster belegt weder Herstellungsort noch Produktionsweise des Textils.",checks:["Fasern, Maße, Färbung und Pflegehinweise erfragen.","Handgewebte oder maschinelle Herstellung nachvollziehen.","Verkäufer, Werkstatt sowie Rückgabe und Pflege klären."]},
 purposes:{gift:"Für Geschenke Lieferfrist, sichere Verpackung und Rückgabe vereinbaren.",interior:"Für die Einrichtung Gewicht, Maße, Montage und Pflege klären.",collector:"Für eine Sammlung sind Provenienz, Edition und Urheberschaft entscheidend.",trade:"Im Großhandel MOQ, Herstellungsdauer, Konformität und schriftliche Konditionen klären."},
 dest:{de:"Für Deutschland Gesamtpreis, Transporthaftung, Einfuhr und Verbraucherrecht prüfen.",eu:"Für EU-Lieferungen Verkäuferland, Steuern, Produktrecht und Lieferpflichten prüfen.",world:"Bei Lieferungen außerhalb der EU Zoll, Einfuhrregeln, Versicherung und Produktvorschriften beachten."},
-intro:"Diese Nachweise benötigen wir",unverified:"Aktuell gibt es auf Anatolian Atlas keinen unabhängig bestätigten Lieferanten und kein nachgewiesen kaufbares Objekt. Dies ist eine Prüfliste, keine Händlerbewertung.",local:"Alle Eingaben bleiben im Browser. Erst das getrennte Anfrageformular kann Daten versenden.",self:"Deine Angaben; nicht unabhängig geprüft",selfProgress:"Von dir markierte Angaben",fallback:"Interaktives 3D ist in diesem Browser nicht verfügbar. Materialarchiv und Suchhilfe funktionieren weiterhin."
- ,
+intro:"Diese Nachweise benötigen wir",unverified:"Aktuell gibt es auf Anatolian Atlas keinen unabhängig bestätigten Lieferanten und kein nachgewiesen kaufbares Objekt. Dies ist eine Prüfliste, keine Händlerbewertung.",local:"Deine Auswahl bleibt im Browser. Derzeit werden keine Anfragen angenommen.",self:"Deine Angaben; nicht unabhängig geprüft",selfProgress:"Von dir markierte Angaben",fallback:"Interaktives 3D ist in diesem Browser nicht verfügbar. Materialarchiv und Suchhilfe funktionieren weiterhin."
+},
 tr:{
 iznik:{desc:"Geleneksel bir motif tek başına İznik kökenini kanıtlamaz. Belirli seramik parçayı kimin ürettiği ve hangi amaçla kullanıldığı ayrıca doğrulanmalıdır.",checks:["Atölyenin adını ve gerçek üretim yerini öğrenin.","Tam olarak sunulan eserin fotoğraflarını, ölçülerini ve sır bilgilerini isteyin.","Gıda ile temas edecekse uygunluk belgelerini talep edin."]},
 telkari:{desc:"İnce gümüş işçiliği, tek başına eserin gerçek Telkari tekniğiyle üretildiğini veya gümüş ayarını kanıtlamaz.",checks:["Metal bileşimini ve varsa damga/ayar bilgisini kontrol edin.","Belirli eserin fotoğraflarını ve atölye bilgisini isteyin.","Bakım, cilt teması ve gönderim koşullarını öğrenin."]},
@@ -36,7 +36,7 @@ ebru:{desc:"Ebru için sunulan çalışmanın özgün eser mi, baskı mı yoksa 
 textile:{desc:"Geleneksel bir dokuma deseni, tekstilin nerede ve nasıl üretildiğini tek başına kanıtlamaz.",checks:["Lif türü, ölçü, boya ve temizlik talimatlarını öğrenin.","El dokuması, tezgâh üretimi veya seri üretim ayrımını doğrulayın.","Satıcıyı, atölyeyi ve iade/bakım sorumluluklarını belirleyin."]},
 purposes:{gift:"Hediye için yazılı teslimat süresi, uygun paketleme ve açık iade koşulları isteyin.",interior:"Mekân kullanımı için ağırlık, ölçü, montaj ve uzun süreli bakım koşullarını kontrol edin.",collector:"Koleksiyon için köken belgeleri, özgünlük/edisyon durumu ve sanatçı atfı önemlidir.",trade:"Toptan alımda asgari sipariş miktarı, üretim süresi, uygunluk ve yazılı ticari koşulları isteyin."},
 dest:{de:"Almanya teslimatında toplam maliyeti, taşıma sorumluluğunu ve geçerli ithalat/tüketici kurallarını kontrol edin.",eu:"AB içi teslimatta satıcının ülkesini, vergileri, ürün gerekliliklerini ve teslimat yükümlülüklerini doğrulayın.",world:"AB dışı teslimatta gümrük kısıtlamalarını, vergileri, sigortayı ve yerel ürün kurallarını kontrol edin."},
-intro:"Gerekli olduğunu düşündüğümüz kanıtlar",unverified:"Anatolian Atlas üzerinde bağımsız olarak doğrulanmış bir tedarikçi veya satın alınabilir ürün bulunmuyor. Bu liste satıcı değerlendirmesi değil, sorulması gereken sorulardır.",local:"Seçimleriniz tarayıcınızda kalır. Ayrı talep formunu özellikle göndermediğiniz sürece hiçbir bilgi iletilmez.",self:"Kendi notlarınız; bağımsız olarak doğrulanmamıştır",selfProgress:"İşaretlediğiniz kanıtlar",fallback:"Bu tarayıcıda etkileşimli 3D kullanılamıyor. Malzeme arşivi ve araştırma rehberi çalışmaya devam ediyor."
+intro:"Gerekli olduğunu düşündüğümüz kanıtlar",unverified:"Anatolian Atlas üzerinde bağımsız olarak doğrulanmış bir tedarikçi veya satın alınabilir ürün bulunmuyor. Bu liste satıcı değerlendirmesi değil, sorulması gereken sorulardır.",local:"Seçimleriniz tarayıcınızda kalır. Şu an talep alınmıyor.",self:"Kendi notlarınız; bağımsız olarak doğrulanmamıştır",selfProgress:"İşaretlediğiniz kanıtlar",fallback:"Bu tarayıcıda etkileşimli 3D kullanılamıyor. Malzeme arşivi ve araştırma rehberi çalışmaya devam ediyor."
 }};
 const t=guide[language];
 const $=s=>document.querySelector(s);
@@ -246,3 +246,20 @@ viewer.classList.add("ready");requestDraw();
 }catch(e){unsupported();}
 })();
 })();
+
+// Let keyboard and pointer users close the directory without losing their place.
+const directory = document.querySelector(".atlas-menu");
+if (directory) {
+  document.addEventListener("click", event => {
+    if (!directory.contains(event.target) || event.target.closest("a")) directory.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && directory.open) {
+      directory.open = false;
+      directory.querySelector("summary").focus();
+    }
+  });
+  directory.addEventListener("focusout", event => {
+    if (event.relatedTarget && !directory.contains(event.relatedTarget)) directory.open = false;
+  });
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1119">
-<meta name="description" content="Explore 14 Anatolian craft families through materials, techniques, regional research and evidence-led sourcing. Ceramics, metalwork, textiles, Ebru, wood, stone, glass and more.">
+<meta name="description" content="Explore 14 Anatolian crafts through materials, techniques, regional research and evidence-led sourcing. Ceramics, metalwork, textiles, Ebru, wood, stone, glass and more.">
 <meta name="robots" content="index,follow">
 <title>Anatolian Atlas — A Living Museum of Material Intelligence</title>
 <link rel="canonical" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/">
@@ -17,24 +17,56 @@
 <meta property="og:description" content="Explore Anatolian craft through beautifully rendered 3D material studies and an evidence-led sourcing guide. İznik, Telkari, Ebru and weaving. No fabricated products.">
 <meta property="og:image" content="https://charlysmoky2010-hub.github.io/assets/ebru-2026/IMG_7882.webp">
 <meta property="og:url" content="https://charlysmoky2010-hub.github.io/anatolian-atlas/">
+<script>
+  const requested = new URLSearchParams(location.search).get("lang");
+  if (requested === "de" || requested === "tr") {
+    const localized = new URL(requested + ".html", location.href);
+    localized.hash = location.hash;
+    location.replace(localized.href);
+  }
+</script>
 <link rel="stylesheet" href="./atlas-future.css">
 <script type="module" src="./atlas-future.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anatolian Atlas — A Living Museum of Material Intelligence","url":"https://charlysmoky2010-hub.github.io/anatolian-atlas/","inLanguage":"en","description":"Explore Anatolian craft through beautifully rendered 3D material studies and an evidence-led sourcing guide. İznik, Telkari, Ebru and weaving. No fabricated products.","isAccessibleForFree":true,"about":["Anatolian crafts","Ceramics","Copperwork","Telkari filigree","Textiles","Silk","Ebru","Wood carving","Stonework","Glasswork","Leatherwork","Embroidery","Book arts","Provenance research","Digital heritage"]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap top-inner">
-<a class="wordmark" href="https://charlysmoky2010-hub.github.io/anatolian-atlas/"><span class="mark">A·</span> ANATOLIAN ATLAS</a>
+<a class="wordmark" href="./"><span class="mark">A·</span> ANATOLIAN ATLAS</a>
 <nav class="menu" aria-label="Main navigation">
-<a href="crafts.html">Craft index · 14 families</a><a href="#collection">The collection</a><a href="#intelligence">Material intelligence</a><a href="#method">How it works</a><a href="cooperative.html" style="color:#e1c192">Cooperative OS ↗</a><a href="discovery.html" style="color:#e1c192">Atlas Discovery ★</a><a href="trade.html" style="color:#e1c192">Trade OS ↗</a><a href="open-lab-en.html" style="color:#e1c192">Open Culture Lab ↗</a><a href="heritage-register-en.html" style="color:#e1c192">UNESCO Heritage Register ↗</a><a href="fieldwork-protocol-en.html" style="color:#e1c192">Fieldwork Protocol ↗</a><a href="field-capture.html?lang=en" style="color:#e1c192">Field capture tool ↗</a><a href="evidence-register.html?lang=en" style="color:#e1c192">Evidence & provenance graph ↗</a><a href="field-record-ebru-en.html" style="color:#e1c192">First Ebru field record ↗</a><a class="lang" href="de.html" lang="de" hreflang="de">Deutsch</a><a class="lang" href="tr.html" lang="tr" hreflang="tr">Türkçe</a>
+  <a class="nav-index" href="crafts.html?lang=en">Craft index</a>
+  <a class="nav-ebru" href="#ebru">Ebru on paper</a>
+  <details class="atlas-menu">
+    <summary>Explore</summary>
+    <div class="atlas-links">
+        <a href="#collection">The collection</a>
+        <a href="#intelligence">Material intelligence</a>
+        <a href="#method">How it works</a>
+        <a href="cooperative.html" style="color:#e1c192">Cooperative OS ↗</a>
+        <a href="discovery.html" style="color:#e1c192">Atlas Discovery ★</a>
+        <a href="trade.html" style="color:#e1c192">Trade OS ↗</a>
+        <a href="open-lab-en.html" style="color:#e1c192">Open Culture Lab ↗</a>
+        <a href="heritage-register-en.html" style="color:#e1c192">UNESCO Heritage Register ↗</a>
+        <a href="fieldwork-protocol-en.html" style="color:#e1c192">Fieldwork Protocol ↗</a>
+        <a href="field-capture.html?lang=en" style="color:#e1c192">Field capture tool ↗</a>
+        <a href="evidence-register.html?lang=en" style="color:#e1c192">Evidence & provenance graph ↗</a>
+        <a href="field-record-ebru-en.html" style="color:#e1c192">First Ebru field record ↗</a>
+        <a href="support.html?lang=en">About the project and collaboration</a>
+        <a href="intake-status.html?lang=en">Project status</a>
+    </div>
+  </details>
+  <a class="lang" href="de.html" lang="de" hreflang="de">Deutsch</a>
+  <a class="lang" href="tr.html" lang="tr" hreflang="tr">Türkçe</a>
 </nav></div></header>
 <main>
 <section class="hero" id="top">
 <div class="hero-copy">
-<div class="eyebrow">AN ATLAS OF MATERIAL INTELLIGENCE · VOL. 01</div>
+<div class="eyebrow">Anatolia · Art and craft</div>
 <h1>Matter<br><em>remembers.</em></h1><div class="hero-line"></div>
 <p class="hero-lead">A new way to encounter Anatolian craft. <strong>See the material. Understand the origin. Question the claim.</strong> A living cultural index at the threshold of responsible commerce.</p>
-<div class="hero-actions"><a class="action primary" href="crafts.html">Explore 14 craft families ↗</a><a class="action secondary" href="discovery.html">Atlas Discovery / B2B Research ↗</a><a class="action secondary" href="open-lab-en.html">Open Culture Lab / Free AI + open archive ↗</a></div><p style="color:#d6c7a6;font-size:12px;letter-spacing:.03em;max-width:520px;margin:15px 0 0">Explore a real free sourcing report and build your own evidence checklist. No purchase or login.</p><aside aria-label="Currently listed Anatolian Atlas artwork" style="margin:16px 0 0;max-width:560px;padding:14px 16px;border:1px solid rgba(213,179,104,.48);border-radius:12px;background:rgba(12,20,26,.82);line-height:1.6"><span style="color:#d6c7a6;font-size:11px;letter-spacing:.1em;font-weight:700">ANATOLIAN ATLAS · CURRENTLY LISTED ON KO-FI</span><br><a href="https://ko-fi.com/s/8f756c2778" target="_blank" rel="noopener noreferrer" style="color:#fff3d2;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px">Ebru Studies Vol. 1 — Six Turkish marbling artworks · €18+ ↗</a><br><span style="color:#c3cdca;font-size:12px">Digital reproductions as described by the Ko-fi seller. Checkout takes place on Ko-fi, not here; file delivery has not been independently checked.</span></aside>
-<p style="color:#f2ddbb;font-size:13px;max-width:540px;margin:16px 0 0"><a href="ink-water.html" style="color:#f2ddbb">Explore the INK &amp; WATER digital printable studio ↗</a><span style="color:#bfc8c5"> · Digital art, 18-page A4 &amp; US Letter PDFs · Check availability at Ko-fi</span></p>
+<div class="hero-actions">
+  <a class="action primary" href="crafts.html?lang=en">Explore 14 crafts ↗</a>
+  <a class="action secondary" href="#ebru">Ebruli &amp; Ebru Kafe ↓</a>
+</div>
 <div class="hero-caption upper"><b>Φ — 02 / 2026</b><span>One heritage. Many ways of seeing.</span></div>
 </div>
 <div class="viewer" id="viewer">
@@ -51,10 +83,34 @@
 </div>
 </section>
 <div class="ticker"><div class="wrap"><span><i>01</i>Anatolia / living practices</span><span><i>02</i>Material / evidence before commerce</span><span><i>03</i>Supply / not yet verified</span></div></div>
+<section class="atlas-studio" id="ebru" aria-labelledby="studio-heading">
+  <div class="wrap studio-layout">
+    <a class="studio-print" href="ebruli-artist-portfolio.html?lang=en">
+      <img src="../assets/ebru-2026/IMG_7889.webp" loading="lazy" decoding="async" alt="A red Ebru flower on a blue ground">
+    </a>
+    <div class="studio-copy">
+      <div class="upper">Ebruli · Su Lalesi</div>
+      <h2 class="serif" id="studio-heading">A flower on water</h2>
+      <p>What happens between a drop of colour landing on water and a sheet of paper lifting it away? Explore six photographs from the artist’s archive, then follow the process in the Atlas field notes.</p>
+      <div class="studio-links">
+        <a href="ebruli-artist-portfolio.html?lang=en">Six works from the archive ↗</a>
+        <a href="field-record-ebru-en.html">The Ebru field record ↗</a>
+        <a href="ebru-kafe.html?lang=en">Ebru Kafe · The travelling workshop ↗</a>
+      </div>
+      <p class="studio-note">Ebru Kafe is a travelling workshop in development. Dates and venues are still open. Bookings and payments are paused. <a href="intake-status.html?lang=en">Project status</a></p>
+      <a href="../projects/ebruli/?lang=en">Visit the artist’s studio ↗</a>
+    </div>
+  </div>
+  <div class="wrap studio-exercise">
+    <span class="upper">Ink &amp; Water</span>
+    <a href="free-wave-exercise.html?lang=en">Free 10-minute drawing studio · draw or print ↗</a>
+    <a href="ink-water.html">Edition 02 · 26 pages · Preview only ↗</a>
+  </div>
+</section>
 <section id="collection" class="ledger"><div class="wrap">
 <div class="section-top"><span class="upper index">01 / THE MATERIAL ARCHIVE</span><span class="upper">DIGITAL OBJECT / CRAFT STUDY</span></div>
 <h2 class="big-title serif">Four material studies.<br><em>One wider atlas.</em></h2>
-<p class="section-note">These interactive studies are an entry point into the Atlas’s wider 14-family craft index. They interpret material qualities through digital geometry; they are not attributed historical artefacts or retail products. <a href="crafts.html">Explore all craft families ↗</a></p>
+<p class="section-note">These interactive studies are an entry point into the Atlas’s wider index of 14 crafts in 11 families. They interpret material qualities through digital geometry; they are not attributed historical artefacts or retail products. <a href="crafts.html?lang=en">Explore all craft families ↗</a></p>
 <div class="collection" role="group" aria-label="Explore material studies">
 <div class="collection-item" data-collection="iznik" role="button" tabindex="0" aria-current="true">
 <span class="num">01</span><h3>İznik</h3><p><strong>Ceramic, cobalt, glaze</strong><span style="display:block;margin-top:6px">A ceramic form inspired by centuries of Ottoman decorative practice; not an attributed historical artefact.</span></p><span class="arrow" aria-hidden="true">↗</span>
@@ -100,12 +156,12 @@
 </div></section>
 <section class="closing" id="request"><div class="closing-photo" role="img" aria-label="Original Ebru artwork from Water Remembers archive"></div>
 <div class="closing-copy"><div class="eyebrow">THE HUMAN ORIGIN</div>
-<h2>Behind every<br><em>object, a hand.</em></h2><p>The original Ebru artwork shown here belongs to the Water Remembers archive. It is not a photograph of craft inventory offered for sale.</p><p class="disclaimer" role="status">The enquiry service is temporarily unavailable. Maker, sourcing and artist-commission requests cannot currently be submitted here. Please do not send identity documents, payment details or private customer information through other channels.</p><p style="margin-top:14px"><p class="disclaimer" role="status">Artist-led digital Ebru commission enquiries are also temporarily unavailable.</p></p><p style="font-size:12px;opacity:.85;max-width:600px">This commission enquiry link remains disabled while the public enquiry service is unavailable.</p></div></section>
+<h2>Behind every<br><em>object, a hand.</em></h2><p>The original Ebru artwork shown here belongs to the Water Remembers archive. It is not a photograph of craft inventory offered for sale.</p><p class="disclaimer" role="status">The enquiry service is temporarily unavailable. Maker, sourcing and artist-commission requests cannot currently be submitted here. Please do not send identity documents, payment details or private customer information through other channels.</p><a class="action secondary" href="support.html?lang=en">About the project and collaboration ↗</a></div></section>
 <section class="faq"><div class="wrap">
 <div class="eyebrow" style="color:#8b6a45">04 / STRAIGHT ANSWERS</div><h2 class="big-title serif" style="margin-top:16px">What is real here?</h2>
 <div class="faq-list"><details><summary>Can I buy these 3D objects?</summary><p>No. They are digitally constructed material studies, not scans of stocked products. Anatolian Atlas has not confirmed purchasable maker listings.</p></details><details><summary>Is the guide generative AI?</summary><p>No. It is a local, transparent, rules-based sourcing assistant. It does not fabricate merchants or send your selections to a server.</p></details><details><summary>Who produces and ships future craft orders?</summary><p>Any eventual purchase would be handled by a separately verified independent maker or merchant, subject to clear written terms. Anatolian Atlas does not warehouse products.</p></details><details><summary>Does the site earn commissions?</summary><p>Not currently. There are no verified affiliate partnerships, paid maker listings or commission-backed product recommendations. Any future sponsored content will be clearly identified after approval.</p></details><details><summary>What happens when I enquire?</summary><p>The enquiry service is currently unavailable, so no maker or commission request can be submitted. Do not send identity documents or payment details through other channels. Viewing this page and using the guide alone sends no personal sourcing selections.</p></details></div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><a href="https://charlysmoky2010-hub.github.io/anatolian-atlas/" class="wordmark"><span class="mark">A·</span> ANATOLIAN ATLAS</a>
+<footer class="footer"><div class="wrap"><a href="./" class="wordmark"><span class="mark">A·</span> ANATOLIAN ATLAS</a>
 <p class="footnote">Cultural research and procedural 3D do not establish merchant approval, origin certification or stock availability.</p>
 <div><a href="https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/phi-nexus-public?page=imprint&locale=en" rel="noopener noreferrer">Provider information (temporarily unavailable)</a><a href="https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/phi-nexus-public?page=privacy&locale=en" rel="noopener noreferrer">Privacy (temporarily unavailable)</a><a href="https://charlysmoky2010-hub.github.io/">Water Remembers ↗</a></div></div>
 </footer>

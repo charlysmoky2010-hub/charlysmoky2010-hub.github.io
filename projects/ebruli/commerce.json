@@ -1,7 +1,7 @@
 {
   "project": "EBRULI_SU_LALESI",
   "version": "3.0.0-real-archive",
-  "updated_at": "2026-10-23",
+  "updated_at": "2026-12-19",
   "live_url": "https://ebruli-su-lalesi-live.vercel.app",
   "default_language": "en",
   "languages": [
@@ -94,7 +94,7 @@
       "delivery": "instant_redirect_to_private_download_page",
       "status": "inactive",
       "payment_link_active": false,
-      "last_verified_at": "2026-10-23",
+      "last_verified_at": "2026-12-19",
       "status_note": "Stripe live-account read-only check: the historical payment link is inactive. Do not present as purchasable."
     },
     {
@@ -107,7 +107,7 @@
       "delivery": "manual_schedule_by_checkout_email",
       "status": "inactive",
       "payment_link_active": false,
-      "last_verified_at": "2026-10-23",
+      "last_verified_at": "2026-12-19",
       "status_note": "Stripe live-account read-only check: the historical payment link is inactive. Do not present as purchasable."
     },
     {
@@ -120,7 +120,7 @@
       "delivery": "manual_brief_and_delivery_by_checkout_email",
       "status": "inactive",
       "payment_link_active": false,
-      "last_verified_at": "2026-10-23",
+      "last_verified_at": "2026-12-19",
       "status_note": "Stripe live-account read-only check: the historical payment link is inactive. Do not present as purchasable."
     }
   ],
@@ -157,12 +157,14 @@
     "cerberrus_learning_allowed_from_documented_patterns": true
   },
   "commerce_verification": {
-    "checked_at": "2026-10-23",
-    "source": "Stripe live-account read-only lookup",
+    "checked_at": "2026-12-19",
+    "source": "Stripe live account read-only GET payment links list (active=true) plus individual retrieval of the three exact Ebruli links",
+    "scope": "all active payment links in the connected account and the three legacy Ebruli links listed in this file",
     "historical_checkout_links_active": 0,
-    "scope": "3 payment links listed in this file",
-    "note": "READY historical deployment metadata does not prove an active checkout, verified delivery, customers, or paid sales. A newer separate EBRULI commission link exists but the canonical merchant release remains fail-closed.",
-    "approved_nonbinding_inquiry": "https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/ebruli-store?locale=en",
-    "payment_collected_on_inquiry": false
+    "account_active_payment_links": 0,
+    "ebruli_active_payment_links": 0,
+    "nonbinding_inquiry_route_http_status": 402,
+    "nonbinding_inquiry_route_verified": false,
+    "note": "The three exact Ebruli page links are inactive. The connected Stripe account returned zero active payment links. The non-binding inquiry Edge Function fetch returned HTTP 402 in the same read-only review. Do not claim active checkout, live offers, verified inquiry intake, completed sales or revenue."
   }
 }
