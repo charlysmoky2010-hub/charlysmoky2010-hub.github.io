@@ -29,6 +29,11 @@
       if (!d || d.schema !== 'anatolian-atlas-sales-gate-v1' ||
           d.product_slug !== 'anatolian-atlas-ink-water-printable-studio-a4' ||
           d.state !== 'live' ||
+          d.edition !== '02' || d.page_count_per_edition !== 26 ||
+          d.guided_exercises !== 12 || d.digital_art_prints !== 6 ||
+          !Array.isArray(d.files_expected) || d.files_expected.length !== 2 ||
+          !d.files_expected.includes('Anatolian_Atlas_INK_AND_WATER_Edition02_A4.pdf') ||
+          !d.files_expected.includes('Anatolian_Atlas_INK_AND_WATER_Edition02_US_Letter.pdf') ||
           d.display_price_eur !== 8.90 || d.currency !== 'EUR' ||
           d.owner_release_approved !== true ||
           d.verified_paid_fulfillment !== true ||
