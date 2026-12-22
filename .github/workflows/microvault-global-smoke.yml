@@ -77,27 +77,65 @@ jobs:
               url, method="POST", data=payload,
               headers={"Content-Type": "application/json", "User-Agent": "MicroVault-Receipt-Canary/1.0"}
           )
-          try:
-              with urllib.request.urlopen(req, timeout=20) as response:
-                  status, body = response.status, response.read(8192)
-          except urllib.error.HTTPError as exc:
-              status, body = exc.code, exc.read(8192)
+          # Keep response bodies, redirect URLs and arbitrary header values out of CI logs.
+          def validate_denial(status, headers, body):
+              mime = headers.get("Content-Type", "").partition(";")[0].strip().lower()
+              if mime not in {"application/json", "application/problem+json", "text/plain", "text/html"}:
+                  mime = "other" if mime else "missing"
 
+              def fail(reason):
+                  raise SystemExit(
+                      f"FAIL: denial unverified http={status} type={mime} "
+                      f"bytes_read={len(body)} reason={reason}"
+                  )
+
+              if 300 <= status < 400:
+                  fail("redirect")
+              if len(body) > 8192:
+                  fail("response-too-large")
+              if not body.strip():
+                  fail("empty-body")
+              if body.lstrip().startswith(b"<"):
+                  fail("markup-instead-of-json")
+
+              def unique_fields(pairs):
+                  record = dict(pairs)
+                  if len(record) != len(pairs):
+                      fail("duplicate-json-key")
+                  return record
+
+              def reject_constant(_):
+                  fail("invalid-json")
+
+              try:
+                  data = json.loads(body, object_pairs_hook=unique_fields,
+                                    parse_constant=reject_constant)
+              except (ValueError, RecursionError):
+                  fail("invalid-json")
+              if not isinstance(data, dict):
+                  fail("non-object-json")
+              if status not in (400, 401, 403, 404, 422):
+                  fail("unexpected-status")
+              if data.get("paid") is not False:
+                  fail("missing-explicit-denial")
+              flags = ("eligible", "download_allowed", "entitled", "access_granted", "verified", "success")
+              if any(key in data and data[key] is not False for key in flags):
+                  fail("conflicting-or-invalid-flags")
+              print(f"PASS: explicit payment denial http={status} type={mime}")
+
+          # Check the original service response, never a redirect destination.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          opener = urllib.request.build_opener(NoRedirect)
           try:
-              data = json.loads(body)
-          except (ValueError, UnicodeDecodeError):
-              raise SystemExit("FAIL: payment verification returned non-JSON; denial unverified")
-          if not isinstance(data, dict):
-              raise SystemExit("FAIL: payment verification returned non-object JSON")
-          forbidden = ("eligible", "download_allowed", "entitled", "access_granted", "verified", "success")
-          # A server error, redirect, or missing explicit false is NOT a passing guard.
-          if (status not in (400, 401, 403, 404, 422)
-              or data.get("paid") is not False
-              or any(data.get(key) is True for key in forbidden)):
-              raise SystemExit(
-                  "FAIL: fake receipt denial is unverified; "
-                  + "http=" + str(status)
-                  + " paid=" + repr(data.get("paid"))
-              )
-          print("PASS: fabricated receipt denied without payment or digital delivery")
+              response = opener.open(req, timeout=20)
+          except urllib.error.HTTPError as exc:
+              response = exc
+          except (OSError, ValueError):
+              raise SystemExit("FAIL: denial unverified reason=connection-error") from None
+
+          with response:
+              validate_denial(response.status, response.headers, response.read(8193))
           PY
