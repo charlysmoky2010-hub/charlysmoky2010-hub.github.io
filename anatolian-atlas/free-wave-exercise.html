@@ -27,7 +27,10 @@ h1,h2{font:400 clamp(35px,6vw,59px)/1.06 Georgia,serif;letter-spacing:-.05em;mar
 .steps .num{color:var(--teal);font:600 12px system-ui,sans-serif;letter-spacing:.13em}
 .sheet{border:1px solid #abb7af;background:white;padding:14px;margin:8px 0}
 .sheetlabel{font:700 11px system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#4c6b6a;margin-bottom:9px}
-.drawarea{min-height:260px;position:relative;background:repeating-linear-gradient(180deg,#fff 0px,#fff 41px,#eaf0ee 42px)}
+.drawarea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-height:260px}
+.mood{border:1px solid #d5dad5;min-width:0;background:#fff}.mood span{display:block;color:#4c6b6a;font-weight:650;font-size:12px;padding:4px 8px;border-bottom:1px solid #e0e5e0}.mood canvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-action:none;cursor:crosshair;background:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.tools button,.tools select{font:600 12px system-ui,sans-serif;padding:7px 10px}.tools select{background:#fff;border:1px solid #abb7af;color:var(--ink)}.tools button:disabled{opacity:.5;cursor:default}
+.langs{display:flex;gap:7px;flex-wrap:wrap}.langs a{padding:5px 8px;border:1px solid #809097;border-radius:4px}.langs a[aria-current="true"]{background:#c9dcd7;color:var(--ink)}.navin{flex-wrap:wrap;padding:10px 0}
 .sample{width:100%;height:60px;display:block;margin:0 0 4px}.sample path{stroke:#59858d;stroke-width:2.3;fill:none;stroke-linecap:round}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.prompt{border-bottom:1px solid #949d98;height:54px;margin-top:12px;font-size:13px;color:#5b6c70}
 .btnbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:21px 0}
@@ -36,36 +39,87 @@ button,.btn{border:0;background:var(--ink);color:white;padding:12px 18px;font:70
 .footer{border-top:1px solid var(--line);margin-top:26px;padding-top:18px}
 .disclosure{font-size:11px;color:#636d6b}
 @page{size:A4;margin:12mm}
-@media print{body{background:white;color:#15273a}.nav,.btnbar,.no-print{display:none!important}.page{box-shadow:none;border:0;margin:0;padding:0;width:100%}.wrap{width:100%}.intro{font-size:13px}.steps{margin:13px 0;gap:10px}.steps p{font-size:10px}.steps strong{font-size:11px}.sheet{margin:4px 0}.drawarea{min-height:180px}.sample{height:42px}h1{font-size:40px;margin:8px 0 12px}.prompt{height:46px}.footer{margin-top:15px}.disclosure{font-size:9px}}
-@media(max-width:630px){.page{padding:25px 19px}.steps,.grid{grid-template-columns:1fr}.drawarea{min-height:220px}}
+@media print{body{background:white;color:#15273a}.nav,.btnbar,.no-print{display:none!important}.page{box-shadow:none;border:0;margin:0;padding:0;width:100%}.wrap{width:100%}.intro{font-size:13px}.steps{margin:13px 0;gap:10px}.steps p{font-size:10px}.steps strong{font-size:11px}.sheet{margin:4px 0}.drawarea{min-height:0;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}.mood canvas{aspect-ratio:3.8/1}.mood span{font-size:10px;padding:2px 6px}.sample{height:42px}h1{font-size:40px;margin:8px 0 12px}.prompt{height:46px}.footer{margin-top:15px}.disclosure{font-size:9px}}
+@media(max-width:630px){.page{padding:25px 19px}.steps,.grid{grid-template-columns:1fr}.drawarea{grid-template-columns:1fr;min-height:0}.mood canvas{aspect-ratio:3/1}}
+@media print{.drawarea{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mood canvas{aspect-ratio:3.8/1!important}.sheet{break-inside:avoid}.footer{break-inside:avoid}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="navin"><a class="brand" href="./">A· ANATOLIAN ATLAS</a><a href="ink-water.html">Explore INK &amp; WATER →</a></div></div>
+<div class="nav"><div class="navin"><a class="brand" href="./">A· ANATOLIAN ATLAS</a><nav class="langs" aria-label="Language"><a href="?lang=en" lang="en" data-lang="en">EN</a><a href="?lang=de" lang="de" data-lang="de">DE</a><a href="?lang=tr" lang="tr" data-lang="tr">TR</a></nav><a href="ink-water.html" id="nav-product" data-i18n="navProduct">Explore INK &amp; WATER →</a></div></div>
 <main class="wrap page">
-<div class="meta">Free printable creative exercise · Approx. 10 minutes · Adults / beginners</div>
-<h1>One Line,<br><em>Four Moods.</em></h1>
-<p class="intro">What changes when you draw the same flowing line in a different mood? Try a short abstract pattern study with only a pen or pencil. No traditional Ebru equipment is needed.</p>
+<div class="meta" data-i18n="meta">Free printable creative exercise · Approx. 10 minutes · Adults / beginners</div>
+<h1><span data-i18n="title1">One Line,</span><br><em data-i18n="title2">Four Moods.</em></h1>
+<p class="intro" data-i18n="intro">What changes when you draw the same flowing line in a different mood? Try a short abstract pattern study with only a pen or pencil. No traditional Ebru equipment is needed.</p>
 <div class="steps">
-<div><div class="num">01 · OBSERVE</div><strong>Choose a movement</strong><p>Look at the wave below. Notice the rise, fall and space between its turns.</p></div>
-<div><div class="num">02 · EXPLORE</div><strong>Draw four variations</strong><p>Repeat the movement as calm, energetic, playful and mysterious. Change speed, spacing or line weight.</p></div>
-<div><div class="num">03 · REFLECT</div><strong>Name your favourite</strong><p>Which version feels most expressive? Add one new line to reinforce that feeling.</p></div>
+<div><div class="num" data-i18n="s1">01 · OBSERVE</div><strong data-i18n="s1h">Choose a movement</strong><p data-i18n="s1p">Look at the wave below. Notice the rise, fall and space between its turns.</p></div>
+<div><div class="num" data-i18n="s2">02 · EXPLORE</div><strong data-i18n="s2h">Draw four variations</strong><p data-i18n="s2p">Repeat the movement as calm, energetic, playful and mysterious. Change speed, spacing or line weight.</p></div>
+<div><div class="num" data-i18n="s3">03 · REFLECT</div><strong data-i18n="s3h">Name your favourite</strong><p data-i18n="s3p">Which version feels most expressive? Add one new line to reinforce that feeling.</p></div>
 </div>
 <div class="sheet">
-<div class="sheetlabel">Reference shape · use as inspiration, not a tracing rule</div>
+<div class="sheetlabel" data-i18n="reference">Reference shape · use as inspiration, not a tracing rule</div>
 <svg class="sample" role="img" aria-label="Smooth flowing abstract wave reference line" viewBox="0 0 700 62" xmlns="http://www.w3.org/2000/svg">
 <path d="M8 36 C55 -4 101 2 150 38 S244 68 288 34 S386 -2 432 33 S529 69 582 32 S668 3 694 24"/>
 </svg>
-<div class="sheetlabel">Your drawing space · four moods</div>
-<div class="drawarea" aria-label="Blank ruled sketch area to fill in"></div>
+<div class="sheetlabel" data-i18n="drawTitle">Your drawing space · four moods</div>
+<p class="small no-print" data-i18n="drawHelp">Draw with a finger, mouse or pen, or print the empty boxes for pencil practice. Drawings stay on this page and disappear when you leave.</p>
+<noscript><p class="small no-print">Interactive drawing requires JavaScript. You can still print the blank worksheet from your browser menu.</p></noscript><div class="tools no-print"><label for="ink" data-i18n="ink">Ink colour</label><select id="ink"><option value="#365e66" data-i18n="teal">Teal</option><option value="#15273a" data-i18n="navy">Navy</option><option value="#9e553d" data-i18n="terracotta">Terracotta</option><option value="#705b38" data-i18n="ochre">Ochre</option></select><button type="button" id="undo" disabled data-i18n="undo">Undo last stroke</button><button type="button" id="clear" disabled data-i18n="clear">Clear drawings</button><span id="drawing-status" role="status" class="small"></span></div>
+<div class="drawarea" id="drawing-area">
+<div class="mood"><span id="calm" data-i18n="calm">Calm</span><canvas width="600" height="200" aria-labelledby="calm"></canvas></div>
+<div class="mood"><span id="energy" data-i18n="energy">Energetic</span><canvas width="600" height="200" aria-labelledby="energy"></canvas></div>
+<div class="mood"><span id="play" data-i18n="play">Playful</span><canvas width="600" height="200" aria-labelledby="play"></canvas></div>
+<div class="mood"><span id="mystery" data-i18n="mystery">Mysterious</span><canvas width="600" height="200" aria-labelledby="mystery"></canvas></div>
 </div>
-<div class="grid"><div><div class="sheetlabel">My favourite mood and why</div><div class="prompt"></div></div><div><div class="sheetlabel">One detail I will try next</div><div class="prompt"></div></div></div>
+</div>
+<div class="grid"><div><div class="sheetlabel" data-i18n="reflect1">My favourite mood and why</div><div class="prompt"></div></div><div><div class="sheetlabel" data-i18n="reflect2">One detail I will try next</div><div class="prompt"></div></div></div>
 <div class="footer">
-<strong>Ready for another creative session?</strong>
-<p class="small">Explore <a href="ink-water.html">INK &amp; WATER — Edition 02</a>: a 26-page printable creative workbook with twelve guided drawing studies and six original vector pattern plates. The same 26-page edition comes in A4 and US Letter sizes. Inspired by Turkish Ebru, Japanese Suminagashi, and Spanish papel de aguas. The planned price is €8.90; paid checkout is not available yet. Do not send a general Ko-fi tip expecting product delivery.</p>
-<div class="disclosure">Free original warm-up worksheet by Anatolian Atlas. Inspired by abstract water-marbling movement; not a traditional handmade Turkish Ebru lesson. Personal, non-commercial printing only. © Anatolian Atlas, 2026.</div>
+<strong data-i18n="next">Ready for another creative session?</strong>
+<p class="small" data-i18n="offer">INK &amp; WATER — Edition 02 includes 26 printable pages in A4 and US Letter, twelve guided drawing studies and six original vector pattern plates. Planned price: €8.90. Paid checkout is unavailable; do not send a tip expecting product delivery.</p>
+<div class="disclosure" data-i18n="disclosure">Free original warm-up worksheet by Anatolian Atlas. Inspired by abstract water-marbling movement; not a traditional handmade Turkish Ebru lesson. Personal, non-commercial printing only. © Anatolian Atlas, 2026.</div>
 </div>
-<div class="btnbar"><button type="button" onclick="window.print()">Print or save as PDF</button><a class="btn secondary" href="ink-water.html">Explore the 26-page workbook</a></div>
+<div class="btnbar"><button type="button" id="print" data-i18n="print">Print or save as PDF</button><a class="btn secondary" id="footer-product" href="ink-water.html" data-i18n="product">Explore the 26-page workbook</a></div>
 </main>
+<script>
+(function(){
+"use strict";
+const translations={"de":{"navProduct":"INK & WATER entdecken →","meta":"Kostenlose Kreativübung · ca. 10 Minuten · Erwachsene / Einsteiger","title1":"Eine Linie,","title2":"vier Stimmungen.","intro":"Was verändert sich, wenn du dieselbe fließende Linie in einer anderen Stimmung zeichnest? Probiere mit einem Stift eine kurze abstrakte Musterübung. Traditionelle Ebru-Ausrüstung ist nicht erforderlich.","s1":"01 · BEOBACHTEN","s1h":"Wähle eine Bewegung","s1p":"Sieh dir die Welle unten an. Achte auf Anstieg, Abfall und Abstand zwischen den Wendungen.","s2":"02 · ERKUNDEN","s2h":"Zeichne vier Varianten","s2p":"Wiederhole die Bewegung ruhig, energisch, verspielt und geheimnisvoll. Ändere Tempo, Abstand oder Linienstärke.","s3":"03 · REFLEKTIEREN","s3h":"Wähle deine Lieblingsvariante","s3p":"Welche Version wirkt besonders ausdrucksstark? Ergänze eine Linie, die das Gefühl verstärkt.","reference":"Referenzform · Inspiration, keine Vorlage zum Abpausen","drawTitle":"Dein Zeichenraum · vier Stimmungen","drawHelp":"Zeichne mit Finger, Maus oder Stift oder drucke die leeren Felder aus. Die Zeichnungen bleiben nur auf dieser Seite und verschwinden beim Verlassen.","ink":"Tintenfarbe","teal":"Petrol","navy":"Dunkelblau","terracotta":"Terrakotta","ochre":"Ocker","undo":"Letzten Strich rückgängig","clear":"Zeichnungen löschen","calm":"Ruhig","energy":"Energisch","play":"Verspielt","mystery":"Geheimnisvoll","reflect1":"Meine Lieblingsstimmung und warum","reflect2":"Ein Detail, das ich als Nächstes versuche","next":"Lust auf eine weitere kreative Übung?","offer":"INK & WATER – Ausgabe 02 enthält 26 Druckseiten in A4 und US Letter, zwölf angeleitete Zeichenübungen und sechs originale Vektormuster. Preisvorschlag: 8,90 €. Der Kauf ist noch nicht verfügbar; bitte kein Trinkgeld in Erwartung des Produkts senden.","disclosure":"Kostenlose Originalübung von Anatolian Atlas. Inspiriert von abstrakten Marmoriermustern; kein traditioneller Ebru-Technikkurs. Nur für den persönlichen, nicht kommerziellen Druck. © Anatolian Atlas, 2026.","print":"Drucken oder als PDF speichern","product":"26-seitiges Kreativheft entdecken","confirm":"Alle vier Zeichnungen löschen?","cleared":"Zeichnungen gelöscht.","undone":"Letzter Strich rückgängig gemacht.","title":"Kostenlose Zeichenübung – Eine Linie, vier Stimmungen | Anatolian Atlas"},"tr":{"navProduct":"INK & WATER'ı keşfet →","meta":"Ücretsiz yaratıcı çizim alıştırması · yaklaşık 10 dakika · yetişkinler / başlangıç","title1":"Bir çizgi,","title2":"dört duygu.","intro":"Aynı akıcı çizgiyi farklı bir duyguyla çizdiğinde ne değişir? Yalnızca bir kalemle kısa bir soyut desen çalışması dene. Geleneksel ebru malzemeleri gerekmez.","s1":"01 · GÖZLEMLE","s1h":"Bir hareket seç","s1p":"Aşağıdaki dalgaya bak. Yükselişi, inişi ve dönüşlerin arasındaki boşluğu fark et.","s2":"02 · KEŞFET","s2h":"Dört farklı yorum çiz","s2p":"Hareketi sakin, enerjik, neşeli ve gizemli biçimde tekrarla. Hızı, aralığı veya çizgi kalınlığını değiştir.","s3":"03 · DÜŞÜN","s3h":"En sevdiğin yorumu seç","s3p":"Hangisi duyguyu daha iyi ifade ediyor? Bu duyguyu güçlendiren bir çizgi ekle.","reference":"Örnek biçim · kopyalamak yerine ilham al","drawTitle":"Çizim alanın · dört duygu","drawHelp":"Parmakla, fareyle veya kalemle çiz ya da boş kutuları yazdır. Çizimlerin yalnızca bu sayfada kalır; ayrıldığında silinir.","ink":"Mürekkep rengi","teal":"Petrol yeşili","navy":"Lacivert","terracotta":"Kiremit","ochre":"Toprak sarısı","undo":"Son çizgiyi geri al","clear":"Çizimleri temizle","calm":"Sakin","energy":"Enerjik","play":"Neşeli","mystery":"Gizemli","reflect1":"En sevdiğim duygu ve nedeni","reflect2":"Bir sonraki denememde değiştireceğim ayrıntı","next":"Yeni bir yaratıcı çalışmaya hazır mısın?","offer":"INK & WATER – İkinci sayı, A4 ve US Letter biçimlerinde 26 sayfa, 12 yönlendirmeli çizim alıştırması ve altı özgün vektör desen içerir. Önerilen fiyat 8,90 €. Satın alma henüz açık değil; ürün teslimatı beklentisiyle bahşiş gönderme.","disclosure":"Anatolian Atlas'ın ücretsiz özgün ısınma alıştırması. Soyut su desenlerinden ilham alır; geleneksel el yapımı Türk ebru dersi değildir. Yalnızca kişisel, ticari olmayan yazdırma için. © Anatolian Atlas, 2026.","print":"Yazdır veya PDF olarak kaydet","product":"26 sayfalık çalışma kitabını keşfet","confirm":"Dört çizim alanı da temizlensin mi?","cleared":"Çizimler temizlendi.","undone":"Son çizgi geri alındı.","title":"Ücretsiz çizim alıştırması – Bir çizgi, dört duygu | Anatolian Atlas"}};
+const requested=new URLSearchParams(location.search).get("lang");
+const lang=Object.prototype.hasOwnProperty.call(translations,requested)?requested:"en";
+const t=translations[lang]||{};
+document.documentElement.lang=lang;
+if(t.title)document.title=t.title;
+for(const el of document.querySelectorAll("[data-i18n]"))if(t[el.dataset.i18n])el.textContent=t[el.dataset.i18n];
+for(const el of document.querySelectorAll("[data-lang]"))if(el.dataset.lang===lang)el.setAttribute("aria-current","true");
+for(const id of ["nav-product","footer-product"])document.getElementById(id).href="ink-water.html"+(lang==="en"?"":"#"+lang);
+document.querySelector(".brand").href=lang==="en"?"./":lang+".html";
+const boards=[...document.querySelectorAll("#drawing-area canvas")].map(canvas=>({canvas,ctx:canvas.getContext("2d"),strokes:[]}));
+const undo=document.getElementById("undo"),clear=document.getElementById("clear"),status=document.getElementById("drawing-status"),ink=document.getElementById("ink");
+const history=[];
+let active=null;
+function refresh(){undo.disabled=clear.disabled=history.length===0;}
+function point(canvas,e){const r=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(canvas.width,(e.clientX-r.left)*canvas.width/r.width)),y:Math.max(0,Math.min(canvas.height,(e.clientY-r.top)*canvas.height/r.height))};}
+function segment(ctx,a,b,color){ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=4;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();if(a.x===b.x&&a.y===b.y){ctx.arc(a.x,a.y,2,0,Math.PI*2);ctx.fill();}else{ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+function redraw(board){board.ctx.clearRect(0,0,board.canvas.width,board.canvas.height);for(const stroke of board.strokes){const points=stroke.points;segment(board.ctx,points[0],points[0],stroke.color);for(let i=1;i<points.length;i++)segment(board.ctx,points[i-1],points[i],stroke.color);}}
+function finish(e){if(!active||active.id!==e.pointerId)return;active=null;refresh();}
+for(const board of boards){
+if(!board.ctx)continue;
+board.canvas.addEventListener("pointerdown",e=>{
+  if(active||e.button!==0)return;
+  if(history.length>=300){status.textContent=lang==="de"?"Zeichenlimit erreicht. Mache Striche rückgängig oder lösche die Felder.":lang==="tr"?"Çizim sınırına ulaşıldı. Çizgileri geri al veya alanları temizle.":"Drawing limit reached. Undo strokes or clear the drawings.";return;}
+  e.preventDefault();const p=point(board.canvas,e);const stroke={color:ink.value,points:[p]};board.strokes.push(stroke);history.push(board);active={board,stroke,id:e.pointerId};
+  board.canvas.setPointerCapture(e.pointerId);segment(board.ctx,p,p,stroke.color);status.textContent="";refresh();
+});
+board.canvas.addEventListener("pointermove",e=>{
+  if(!active||active.id!==e.pointerId||active.board!==board)return;
+  const points=active.stroke.points;if(points.length>=2000)return;
+  e.preventDefault();let p=point(board.canvas,e);segment(board.ctx,points[points.length-1],p,active.stroke.color);points.push(p);
+});
+for(const event of ["pointerup","pointercancel","lostpointercapture"])board.canvas.addEventListener(event,finish);
+}
+undo.addEventListener("click",()=>{if(active||!history.length)return;const board=history.pop();board.strokes.pop();redraw(board);status.textContent=t.undone||"Last stroke undone.";refresh();});
+clear.addEventListener("click",()=>{if(active||!history.length||!window.confirm(t.confirm||"Clear all four drawings?"))return;history.length=0;for(const board of boards){board.strokes.length=0;if(board.ctx)redraw(board);}status.textContent=t.cleared||"Drawings cleared.";refresh();});
+document.getElementById("print").addEventListener("click",()=>window.print());
+refresh();
+}());
+</script>
 </body>
 </html>
