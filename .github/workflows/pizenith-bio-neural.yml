@@ -1,0 +1,35 @@
+name: Pizenith Bio-Neural Checks
+
+on:
+  push:
+    branches:
+      - feat/pizenith-flywire-bio-neural-01
+    paths:
+      - "pizenith-bio-neural/**"
+      - ".github/workflows/pizenith-bio-neural.yml"
+  pull_request:
+    paths:
+      - "pizenith-bio-neural/**"
+      - ".github/workflows/pizenith-bio-neural.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check runtime files
+        run: |
+          node --check pizenith-bio-neural/js/pizenith-core.mjs
+          node --check pizenith-bio-neural/js/sofia-review.mjs
+          node --check pizenith-bio-neural/js/phiando-synthesis.mjs
+          node --check pizenith-bio-neural/js/pizenith-app.mjs
+          node --check pizenith-bio-neural/js/sim-worker.js
+      - name: Run deterministic runtime tests
+        run: node --test pizenith-bio-neural/tests/*.test.mjs

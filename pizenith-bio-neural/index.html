@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d16"><title>Pizenith Bio-Neural 01</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d16;--line:#243248;--muted:#91a2bc;--text:#e7edf7;--cyan:#6be3d3;--gold:#edc76e;--red:#fa8b8b}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1a2e42 0%,var(--bg) 58%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{max-width:1120px;margin:0 auto;padding:32px 20px 56px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}
+    .eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-size:11px;font-weight:700}h1{font-size:clamp(28px,5vw,44px);line-height:1.04;margin:7px 0 10px}.lede{max-width:700px;color:var(--muted);margin:0}
+    .tag{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--gold);font-size:12px;white-space:nowrap}
+    .status{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0d1421;color:var(--muted);margin:18px 0 20px}.status[data-kind=ok]{color:var(--cyan);border-color:#27584f}.status[data-kind=error]{color:var(--red);border-color:#633b46}
+    .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#131e30,#0f1725);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+    .wide{grid-column:span 8}.side{grid-column:span 4}.half{grid-column:span 6}.full{grid-column:1/-1}.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 14px}
+    .hero-value{font-size:clamp(34px,6vw,58px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--gold)}.sub{font-size:13px;color:var(--muted)}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.metric{border-top:1px solid var(--line);padding-top:10px}.metric b{display:block;font-size:21px;font-variant-numeric:tabular-nums}.metric span{color:var(--muted);font-size:12px}
+    .brainbar{display:grid;grid-template-columns:84px 1fr 54px;gap:10px;align-items:center;margin:10px 0;color:var(--muted);font-size:13px}.track{height:8px;background:#26344a;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#4d9d9b,var(--cyan));border-radius:20px;transition:width .2s}.brainbar output{text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+    .controls{display:flex;flex-wrap:wrap;gap:9px}button{border:1px solid #33445d;background:#172337;color:var(--text);border-radius:10px;padding:10px 13px;font:inherit;cursor:pointer}button:hover{border-color:var(--cyan)}button.active,button[aria-pressed=true]{background:#163b3a;border-color:#3a9183;color:#b5fff1}button:disabled{opacity:.45;cursor:not-allowed}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.tape{min-height:44px;overflow-wrap:anywhere;letter-spacing:.12em;font-size:19px;color:var(--cyan);font-family:ui-monospace,SFMono-Regular,monospace}.note{font-size:12px;color:var(--muted);margin-top:14px}.fineprint{font-size:12px;color:#8594aa;margin-top:20px;border-top:1px solid var(--line);padding-top:15px}a{color:var(--cyan)}
+    @media(max-width:760px){header{display:block}.tag{display:inline-block;margin-top:15px}.wide,.side,.half{grid-column:1/-1}.metrics{grid-template-columns:repeat(2,1fr)}main{padding:24px 14px 40px}}
+  </style>
+</head>
+<body><main>
+  <header><div>
+    <div class="eyebrow">CERBERRUS · Research environment / 01</div>
+    <h1>PIZENITH <span style="color:var(--cyan)">BIO-NEURAL</span></h1>
+    <p class="lede">A connectome-driven signal layer joined to the original Pizenith V3 oscillator. FlyWire-derived neural activity becomes the live input to Pizenith’s dynamics.</p>
+  </div><div class="tag">EXPERIMENTAL · SOFTWARE MODEL</div></header>
+  <div id="status" class="status" role="status">Initializing research runtime…</div>
+  <section class="grid">
+    <article class="card wide"><h2>Pizenith inner dynamics</h2><div class="hero-value" id="pizenith-b">1.61803</div><div class="sub">State variable B · PI / PHI resonance oscillator</div>
+      <div class="metrics"><div class="metric"><b id="pizenith-tick">0</b><span>Neural ticks</span></div><div class="metric"><b id="brain-drive">0.0%</b><span>Connectome drive</span></div><div class="metric"><b id="pi-count">0</b><span>π resonances</span></div><div class="metric"><b id="phi-count">0</b><span>Φ resonances</span></div></div>
+    </article>
+    <article class="card side"><h2>Connectome source</h2><div class="hero-value" id="neuron-count">—</div><div class="sub">neurons · FlyWire FAFB v783</div>
+      <div class="metrics" style="grid-template-columns:1fr 1fr"><div class="metric"><b id="edge-count">—</b><span>Directed edges</span></div><div class="metric"><b id="group-count">—</b><span>Functional groups</span></div></div><p class="note" id="worker-stats">Waiting for neural worker…</p>
+    </article>
+    <article class="card half"><h2>Biological activity channels</h2>
+      <div class="brainbar"><span>Sensory</span><div class="track"><div class="fill" id="bar-sensory"></div></div><output id="region-sensory">0%</output></div>
+      <div class="brainbar"><span>Central</span><div class="track"><div class="fill" id="bar-central"></div></div><output id="region-central">0%</output></div>
+      <div class="brainbar"><span>Drives</span><div class="track"><div class="fill" id="bar-drives"></div></div><output id="region-drives">0%</output></div>
+      <div class="brainbar"><span>Motor</span><div class="track"><div class="fill" id="bar-motor"></div></div><output id="region-motor">0%</output></div>
+      <p class="note">Bars represent observed firing fractions in available groups, not a measure of consciousness.</p>
+    </article>
+    <article class="card half"><h2>Cloud signal bridge</h2>
+      <p class="note">Off by default. When enabled, this sends only 100-tick aggregate activity summaries using a no-email anonymous session. Raw neuron spike arrays never leave this browser.</p>
+      <div class="actions"><button id="cloud-enable">Enable cloud sync</button><button id="cloud-pause" disabled>Pause sync</button></div>
+      <p class="note" id="cloud-status" role="status">Off by default · no neural signal is sent to the cloud.</p>
+    </article>
+    <article class="card half"><h2>PHIANDO synthesis gate</h2>
+      <p class="note">A synthesis may be released only after SOFIA passes. No automatic release: your click authorizes this batch only. PHIANDO summarizes the four software regions and preserves the source and review trail.</p>
+      <div class="actions"><button id="phiando-release" disabled>Release latest passed batch to PHIANDO</button></div>
+      <p class="note" id="phiando-status" role="status">Waiting for a successful SOFIA review. PHIANDO remains blocked.</p>
+    </article>
+    <article class="card half"><h2>Stimulate the virtual environment</h2>
+      <div class="controls" id="stimulus-controls">
+        <button data-stimulus="food" aria-pressed="false" disabled>Food / reward</button><button data-stimulus="danger" aria-pressed="false" disabled>Danger odor</button>
+        <button data-stimulus="touch" aria-pressed="false" disabled>Touch</button><button data-stimulus="wind" aria-pressed="false" disabled>Wind</button>
+        <button data-stimulus="light" aria-pressed="false" disabled>Light</button><button data-stimulus="warm" aria-pressed="false" disabled>Warm</button><button data-stimulus="cool" aria-pressed="false" disabled>Cool</button>
+      </div>
+      <div class="actions"><button id="pause-button" disabled>Pause</button><button id="reset-button">Reset Pizenith</button><button id="retry-button" hidden>Retry loading</button></div>
+      <p class="note">Inputs stimulate FlyWire neuron groups. The worker’s spike counts are aggregated and passed into Pizenith on each neural tick.</p>
+    </article>
+    <article class="card full"><h2>Resonance tape</h2><div class="tape" id="tape">····················</div><div class="sub">Last event: <span id="last-event">Waiting for first neural tick</span></div></article>
+  </section>
+  <p class="fineprint">Research use only. The FlyBrain LIF worker is vendored under its MIT license; connectome data is attributed to FlyWire FAFB v783 and its published source. This is a computational simulation, not an uploaded biological brain, a complete animal emulation, or evidence of sentience. Sources: <a href="https://codex.flywire.ai/" target="_blank" rel="noreferrer">FlyWire Codex</a> · <a href="https://github.com/snedea/flybrain" target="_blank" rel="noreferrer">FlyBrain simulator</a> · <a href="https://doi.org/10.1038/s41586-024-07558-y" target="_blank" rel="noreferrer">Dorkenwald et al. (2024)</a></p>
+</main><script type="module" src="./js/pizenith-app.mjs"></script></body></html>
