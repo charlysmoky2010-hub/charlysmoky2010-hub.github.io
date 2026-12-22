@@ -107,5 +107,45 @@ class ConnectedPages(unittest.TestCase):
             self.assertNotIn("application-form", page.values("form", "id"))
 
 
+    def test_interactive_multilingual_worksheet(self):
+        path = ATLAS / "free-wave-exercise.html"
+        page = Page(path)
+        self.assertEqual(len(page.values("canvas", "aria-labelledby")), 4)
+        self.assertEqual(set(page.values("a", "data-lang")), {"en", "de", "tr"})
+        self.assertNotIn("form", [tag for tag, _ in page.tags])
+        subprocess.run(["node", "-e", r"""
+const assert = require("node:assert/strict");
+const fs = require("node:fs"), vm = require("node:vm");
+const html = fs.readFileSync(process.argv[1], "utf8");
+const script = html.match(/<script>([\s\S]+?)<\/script>/)[1];
+assert.ok(!/\b(?:fetch|localStorage|sessionStorage|XMLHttpRequest)\b/.test(script));
+function run(lang) {
+ const node = (dataset={}) => ({dataset,disabled:false,textContent:"",attrs:{},events:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,v){this.events[k]=v}});
+ const keys = [...html.matchAll(/data-i18n="([^"]+)"/g)].map(m=>m[1]);
+ const translated=keys.map(i18n=>node({i18n}));
+ const links=["en","de","tr"].map(lang=>node({lang}));
+ const ids = Object.fromEntries(["nav-product","footer-product","undo","clear","drawing-status","ink","print"].map(id=>[id,node()]));
+ ids.ink.value="#365e66";
+ const boards=Array.from({length:4},()=>{const c=node();let marks=0;const ctx={beginPath(){},arc(){},fill(){marks++},moveTo(){},lineTo(){},stroke(){marks++},clearRect(){marks=0}};return Object.assign(c,{width:600,height:200,getContext:()=>ctx,getBoundingClientRect:()=>({left:0,top:0,width:300,height:100}),setPointerCapture(){},marks:()=>marks})});
+ const brand=node();const doc={documentElement:{},title:"",getElementById:id=>ids[id],querySelector:()=>brand,querySelectorAll:s=>s==="[data-i18n]"?translated:s==="[data-lang]"?links:boards};
+ let prints=0;
+ vm.runInNewContext(script,{document:doc,location:{search:"?lang="+lang},URLSearchParams,window:{confirm:()=>true,print:()=>prints++}});
+ assert.equal(doc.documentElement.lang,lang);
+ assert.equal(links.filter(l=>l.attrs["aria-current"]==="true").length,1);
+ if(lang!=="en")assert.ok(translated.every(n=>n.textContent.length>0),"all translation keys must be covered");
+ assert.equal(ids["nav-product"].href,"ink-water.html"+(lang==="en"?"":"#"+lang));
+ function draw(b,id){const e={button:0,pointerId:id,clientX:10,clientY:20,preventDefault(){}};b.events.pointerdown(e);b.events.pointermove({...e,clientX:30});b.events.pointerup(e)}
+ assert.equal(ids.undo.disabled,true);
+ draw(boards[0],1); draw(boards[1],2);
+ assert.ok(boards[0].marks()>0&&boards[1].marks()>0);
+ ids.undo.events.click();assert.equal(boards[1].marks(),0);assert.ok(boards[0].marks()>0);
+ ids.clear.events.click();assert.equal(boards[0].marks(),0);assert.equal(ids.undo.disabled,true);
+ ids.print.events.click();assert.equal(prints,1);
+}
+for (const lang of ["en","de","tr"]) run(lang);
+console.log("EN/DE/TR translations, four drawing boards, undo, clear and print handler verified.");
+""", str(path)], check=True)
+
+
 if __name__ == "__main__":
     unittest.main()
