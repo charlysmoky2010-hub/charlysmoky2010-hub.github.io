@@ -56,3 +56,17 @@ Legal cooperative registration, governing articles, membership contracts, a form
 
 ### First commercial proof gate
 A genuine **independent** maker signs up, submits consent and documentation, is human-verified, and is activated with the required identity evidence; only then should the first governance motion be considered. No unsolicited invitations are sent.
+
+
+### Operational stop check — 19 December 2026
+
+A read-only endpoint check found that the public `anatolian-atlas-store` routes for `?locale=en`, `?locale=de` and `?action=coop_status` returned HTTP 402. The `coop_apply` route is also explicitly guarded in the deployed Edge Function source with HTTP 423 pending privacy and operator verification when the service can respond.
+
+- New maker-interest submissions are **not currently available**.
+- Cooperative account creation, applications, motions and voting are **paused in the public interface** until the service is restored and the intake flow is re-tested.
+- No new identity documents, addresses, payment information or customer records should be requested through email, GitHub Issues or other substitute channels.
+- The existing public craft index and browser-local research guide remain available. No database rows were changed as part of this stop check.
+- Before reopening intake, restore the provider/service quota, test the read-only status endpoint, test a consented test path without fabricated people, and complete the privacy/operator checks. Then remove the frontend pause only after successful verification.
+
+
+The public `phi-nexus-public?page=imprint` and `?page=privacy` endpoints also returned HTTP 402 on 19 December 2026. Until the legal pages are restored, the public interface labels those links as temporarily unavailable. The static cultural catalogue and on-device guide do not collect personal data.

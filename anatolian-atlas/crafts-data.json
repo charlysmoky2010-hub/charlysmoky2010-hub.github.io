@@ -172,8 +172,13 @@
           "title": "Traditional craftsmanship of Çini-making",
           "year": 2016,
           "list": "Representative List",
-          "url": "https://ich.unesco.org/en/RL/traditional-craftsmanship-of-cini-making-01058",
-          "scope": "The inscription concerns traditional Çini-making; it does not certify every ceramic object or maker."
+          "url": "https://ich.unesco.org/en/RL/traditional-cini-making-01058",
+          "scope": "Türkiye-specific inscription (2016) for traditional Çini-making. It does not certify every ceramic object, workshop or maker.",
+          "scopeText": {
+            "en": "Türkiye-specific inscription (2016) for traditional Çini-making. It does not certify every ceramic object, workshop or maker.",
+            "tr": "Türkiye'ye özgü kayıt (2016), geleneksel çini üretimini kapsar. Her seramik nesneyi, atölyeyi veya ustayı tek başına sertifikalandırmaz.",
+            "de": "Eintragung für Türkiye (2016) zur traditionellen Çini-Herstellung. Sie zertifiziert nicht automatisch jedes Keramikobjekt, jede Werkstatt oder jede herstellende Person."
+          }
         }
       ]
     },
@@ -658,8 +663,13 @@
           "title": "Sericulture and traditional production of silk for weaving",
           "year": 2022,
           "list": "Representative List",
-          "url": "https://ich.unesco.org/en/RL/sericulture-and-traditional-production-of-silk-for-weaving-01890?RL=01890",
-          "scope": "Multinational inscription including Türkiye; relates to sericulture and silk production for weaving."
+          "url": "https://ich.unesco.org/en/RL/sericulture-and-traditional-production-of-silk-for-weaving-01890",
+          "scope": "Multinational inscription (2022): Afghanistan, Azerbaijan, Iran, Türkiye, Tajikistan, Turkmenistan and Uzbekistan. It concerns sericulture and traditional silk production for weaving, not the origin of any particular product.",
+          "scopeText": {
+            "en": "Multinational inscription (2022): Afghanistan, Azerbaijan, Iran, Türkiye, Tajikistan, Turkmenistan and Uzbekistan. It concerns sericulture and traditional silk production for weaving, not the origin of any particular product.",
+            "tr": "Çok uluslu UNESCO kaydı (2022): Afganistan, Azerbaycan, İran, Türkiye, Tacikistan, Türkmenistan ve Özbekistan. İpekböcekçiliği ve dokumalık ipek üretim zincirini kapsar; belirli bir ürünün Türkiye'de üretildiğini kanıtlamaz.",
+            "de": "Multinationale UNESCO-Eintragung (2022): Afghanistan, Aserbaidschan, Iran, Türkiye, Tadschikistan, Turkmenistan und Usbekistan. Sie betrifft Seidenraupenzucht und traditionelle Seidenherstellung zum Weben, nicht die Herkunft eines einzelnen Produkts."
+          }
         }
       ]
     },
@@ -760,7 +770,12 @@
           "year": 2014,
           "list": "Representative List",
           "url": "https://ich.unesco.org/en/RL/traditional-turkish-art-of-ebru-00644",
-          "scope": "Specific inscription for Ebru; an archive record still needs its own artist, date, material and rights evidence."
+          "scope": "Türkiye-specific inscription (2014) for Ebru marbling. Each archive image still needs its own artist, date, material and rights evidence.",
+          "scopeText": {
+            "en": "Türkiye-specific inscription (2014) for Ebru marbling. Each archive image still needs its own artist, date, material and rights evidence.",
+            "tr": "Türkiye'ye özgü Ebru mermerleme sanatı kaydı (2014). Her arşiv görseli için sanatçı, tarih, malzeme ve kullanım hakları ayrıca doğrulanmalıdır.",
+            "de": "Eintragung für Türkiye zur Ebru-Marmorierkunst (2014). Für jedes Archivbild müssen Urheber, Datum, Material und Nutzungsrechte separat geprüft werden."
+          }
         }
       ]
     },
@@ -867,7 +882,12 @@
           "year": 2023,
           "list": "Representative List",
           "url": "https://ich.unesco.org/en/RL/craftsmanship-of-mother-of-pearl-inlay-01874",
-          "scope": "Multinational inscription including Türkiye; concerns mother-of-pearl inlay, not all wood carving."
+          "scope": "Joint inscription by Azerbaijan and Türkiye (2023); it concerns mother-of-pearl inlay, not all wood carving. The maker and origin of each object need separate documentation.",
+          "scopeText": {
+            "en": "Joint inscription by Azerbaijan and Türkiye (2023); it concerns mother-of-pearl inlay, not all wood carving. The maker and origin of each object need separate documentation.",
+            "tr": "Azerbaycan ve Türkiye'nin ortak UNESCO kaydı (2023); sedef kakma işçiliğini kapsar, bütün ahşap oyma işlerini değil. Her nesnenin ustası ve menşei ayrıca belgelenmelidir.",
+            "de": "Gemeinsame UNESCO-Eintragung von Aserbaidschan und Türkiye (2023); sie betrifft Perlmutt-Intarsien, nicht die gesamte Holzschnitzerei. Urheber und Herkunft jedes Objekts sind separat zu dokumentieren."
+          }
         }
       ]
     },
@@ -965,7 +985,12 @@
           "year": 2022,
           "list": "Urgent Safeguarding List",
           "url": "https://ich.unesco.org/en/USL/traditional-ahlat-stonework-00655",
-          "scope": "Specific to Ahlat stonework in Bitlis; placed on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding."
+          "scope": "Türkiye-specific Ahlat stonework inscription (2022) on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding. This is a safeguarding status, not a product-origin certificate.",
+          "scopeText": {
+            "en": "Türkiye-specific Ahlat stonework inscription (2022) on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding. This is a safeguarding status, not a product-origin certificate.",
+            "tr": "Türkiye'ye özgü Ahlat taş işçiliği kaydı (2022), Acil Koruma Gerektiren Somut Olmayan Kültürel Miras Listesi'ndedir. Bu bir koruma statüsüdür; ürün menşe sertifikası değildir.",
+            "de": "Türkiye-spezifische Eintragung zur Ahlat-Steinmetzkunst (2022) auf der Liste des dringend erhaltungsbedürftigen immateriellen Kulturerbes. Dies ist ein Schutzstatus, kein Herkunftszertifikat für Produkte."
+          }
         }
       ]
     },
@@ -1258,8 +1283,13 @@
           "title": "Antep İşi, drawn thread embroidery of Gaziantep",
           "year": 2025,
           "list": "Representative List",
-          "url": "https://ich.unesco.org/en/RL/antep-isi-drawn-thread-embroidery-of-gaziantep-02294",
-          "scope": "Specific to Antep İşi drawn-thread embroidery of Gaziantep; it does not represent every embroidery technique."
+          "url": "https://ich.unesco.org/en/RL/antep-i-drawn-thread-embroidery-of-gaziantep-02294",
+          "scope": "Türkiye-specific inscription (2025) for Antep İşi drawn-thread embroidery of Gaziantep; it does not represent every embroidery technique or every product.",
+          "scopeText": {
+            "en": "Türkiye-specific inscription (2025) for Antep İşi drawn-thread embroidery of Gaziantep; it does not represent every embroidery technique or every product.",
+            "tr": "Gaziantep'e özgü Antep İşi çekilmiş iplik nakışı kaydı (2025); bütün nakış tekniklerini veya her ürünü kapsamaz.",
+            "de": "Eintragung (2025) für Antep İşi, die Fadenzugstickerei aus Gaziantep; sie umfasst weder alle Sticktechniken noch jedes Produkt."
+          }
         }
       ]
     },
@@ -1365,7 +1395,12 @@
           "year": 2026,
           "list": "Representative List",
           "url": "https://ich.unesco.org/en/RL/traditional-felt-making-02255",
-          "scope": "Multinational inscription including Türkiye; specifically concerns traditional felt making, not all basketry or plant-fibre crafts."
+          "scope": "Multinational inscription (2026): Azerbaijan, Iran, Kazakhstan, Kyrgyzstan, Mongolia, Tajikistan, Türkiye and Uzbekistan. It concerns traditional felt making, not basketry or all plant-fibre crafts.",
+          "scopeText": {
+            "en": "Multinational inscription (2026): Azerbaijan, Iran, Kazakhstan, Kyrgyzstan, Mongolia, Tajikistan, Türkiye and Uzbekistan. It concerns traditional felt making, not basketry or all plant-fibre crafts.",
+            "tr": "Çok uluslu UNESCO kaydı (2026): Azerbaycan, İran, Kazakistan, Kırgızistan, Moğolistan, Tacikistan, Türkiye ve Özbekistan. Geleneksel keçe yapımını kapsar; sepetçilik ve tüm bitkisel lif tekniklerini değil.",
+            "de": "Multinationale UNESCO-Eintragung (2026): Aserbaidschan, Iran, Kasachstan, Kirgisistan, Mongolei, Tadschikistan, Türkiye und Usbekistan. Sie betrifft traditionelle Filzherstellung, nicht Korbflechterei oder alle Pflanzenfasertechniken."
+          }
         }
       ]
     },
@@ -1475,7 +1510,12 @@
           "year": 2021,
           "list": "Representative List",
           "url": "https://ich.unesco.org/en/RL/husn-i-hat-traditional-calligraphy-in-islamic-art-in-turkey-01684",
-          "scope": "Specific inscription for Hüsn-i Hat; not an accreditation for every calligraphy work."
+          "scope": "Türkiye-specific inscription (2021) for Hüsn-i Hat; it does not verify the authorship of every calligraphic work.",
+          "scopeText": {
+            "en": "Türkiye-specific inscription (2021) for Hüsn-i Hat; it does not verify the authorship of every calligraphic work.",
+            "tr": "Türkiye'ye özgü Hüsn-i Hat kaydı (2021); her hat eserinin belirli bir usta veya atölyeye ait olduğunu doğrulamaz.",
+            "de": "Eintragung für Türkiye zur Hüsn-i-Hat-Kalligraphie (2021); sie bestätigt nicht die Urheberschaft jedes einzelnen Kalligraphiewerks."
+          }
         },
         {
           "key": "unesco_miniature_2020",
@@ -1483,15 +1523,25 @@
           "year": 2020,
           "list": "Representative List",
           "url": "https://ich.unesco.org/en/RL/art-of-miniature-01598",
-          "scope": "Multinational inscription including Türkiye; relates to miniature art."
+          "scope": "Joint inscription by Azerbaijan, Iran, Türkiye and Uzbekistan (2020); it concerns miniature art, not all book arts.",
+          "scopeText": {
+            "en": "Joint inscription by Azerbaijan, Iran, Türkiye and Uzbekistan (2020); it concerns miniature art, not all book arts.",
+            "tr": "Azerbaycan, İran, Türkiye ve Özbekistan'ın ortak kaydı (2020); minyatür sanatını kapsar, bütün kitap sanatlarını değil.",
+            "de": "Gemeinsame Eintragung von Aserbaidschan, Iran, Türkiye und Usbekistan (2020); sie betrifft Miniaturkunst, nicht sämtliche Buchkünste."
+          }
         },
         {
           "key": "unesco_tezhip_2023",
           "title": "Art of illumination: Təzhib/Tazhib/Zarhalkori/Tezhip/Naqqoshlik",
           "year": 2023,
           "list": "Representative List",
-          "url": "https://ich.unesco.org/en/RL/art-of-illumination-tzhib-tazhib-zarhalkori-tezhip-naqqoshlik-01981",
-          "scope": "Multinational inscription including Türkiye; relates specifically to illumination/Tezhip."
+          "url": "https://ich.unesco.org/en/RL/art-of-illumination-t-zhib-tazhib-zarhalkori-tezhip-naqqoshlik-01981",
+          "scope": "Joint inscription by Azerbaijan, Iran, Tajikistan, Türkiye and Uzbekistan (2023); it specifically covers illumination/Tezhip, not every manuscript or gold-decorated object.",
+          "scopeText": {
+            "en": "Joint inscription by Azerbaijan, Iran, Tajikistan, Türkiye and Uzbekistan (2023); it specifically covers illumination/Tezhip, not every manuscript or gold-decorated object.",
+            "tr": "Azerbaycan, İran, Tacikistan, Türkiye ve Özbekistan'ın ortak kaydı (2023); tezhip/aydınlatma sanatını kapsar, her el yazmasını veya altın süslemeli nesneyi değil.",
+            "de": "Gemeinsame Eintragung von Aserbaidschan, Iran, Tadschikistan, Türkiye und Usbekistan (2023); sie betrifft Illumination/Tezhip, nicht jedes Manuskript oder goldverzierte Objekt."
+          }
         },
         {
           "key": "unesco_mey_2023",
@@ -1499,7 +1549,12 @@
           "year": 2023,
           "list": "Representative List",
           "url": "https://ich.unesco.org/en/RL/craftsmanship-and-performing-art-of-balaban-mey-01704",
-          "scope": "Multinational inscription including Türkiye; relates specifically to Balaban/Mey craft and performance."
+          "scope": "Joint inscription by Azerbaijan and Türkiye (2023); it concerns Balaban/Mey making and performing, not every regional wind instrument.",
+          "scopeText": {
+            "en": "Joint inscription by Azerbaijan and Türkiye (2023); it concerns Balaban/Mey making and performing, not every regional wind instrument.",
+            "tr": "Azerbaycan ve Türkiye'nin ortak kaydı (2023); Balaban/Mey sazının yapım ve icra geleneğini kapsar, her bölgesel nefesli çalgıyı değil.",
+            "de": "Gemeinsame UNESCO-Eintragung von Aserbaidschan und Türkiye (2023); sie betrifft Bau und Spieltradition des Balaban/Mey, nicht jedes regionale Blasinstrument."
+          }
         },
         {
           "key": "unesco_gayda_tulum_2024",
@@ -1507,9 +1562,20 @@
           "year": 2024,
           "list": "Representative List",
           "url": "https://ich.unesco.org/en/RL/traditional-bagpipe-gayda-tulum-making-and-performing-02114",
-          "scope": "Joint inscription of North Macedonia and Türkiye; concerns Gayda/Tulum making and performing."
+          "scope": "Joint inscription by North Macedonia and Türkiye (2024); it concerns Gayda/Tulum making and performing, not all bagpipe variants or regional music.",
+          "scopeText": {
+            "en": "Joint inscription by North Macedonia and Türkiye (2024); it concerns Gayda/Tulum making and performing, not all bagpipe variants or regional music.",
+            "tr": "Kuzey Makedonya ve Türkiye'nin ortak kaydı (2024); Gayda/Tulum yapım ve icra geleneğini kapsar, bütün tulum türlerini veya bölgesel müziği değil.",
+            "de": "Gemeinsame UNESCO-Eintragung von Nordmazedonien und Türkiye (2024); sie betrifft Bau und Spieltradition der Gayda/Tulum, nicht alle Dudelsackvarianten oder regionale Musik."
+          }
         }
       ]
     }
-  ]
+  ],
+  "sourceAuditDate": "2026-12-20",
+  "sourceAuditNote": {
+    "en": "UNESCO Intangible Cultural Heritage references reviewed on 20 December 2026. An inscription recognises a cultural element; it does not certify an individual maker, workshop, product, origin claim or commercial listing.",
+    "de": "UNESCO-Referenzen zum immateriellen Kulturerbe am 20. Dezember 2026 geprüft. Eine Eintragung würdigt ein Kulturelement; sie zertifiziert weder einzelne Hersteller noch Werkstätten, Produkte, Herkunftsangaben oder Verkaufsangebote.",
+    "tr": "UNESCO Somut Olmayan Kültürel Miras referansları 20 Aralık 2026 tarihinde kontrol edildi. Bir kayıt kültürel unsuru tanır; tek tek ustaları, atölyeleri, ürünleri, menşe iddialarını veya satış ilanlarını sertifikalandırmaz."
+  }
 }

@@ -1,0 +1,100 @@
+name: Anatolian Atlas editorial review desk checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "anatolian-atlas/review-desk.html"
+      - "anatolian-atlas/review-desk.js"
+      - "anatolian-atlas/review-desk-core.js"
+      - "anatolian-atlas/review-desk-tests.cjs"
+      - "anatolian-atlas/REVIEW-DESK.md"
+      - "anatolian-atlas/registry-integration-audit.html"
+      - "anatolian-atlas/registry-integration-audit.js"
+      - "anatolian-atlas/registry-integration-audit-core.js"
+      - "anatolian-atlas/registry-integration-audit-tests.cjs"
+      - "anatolian-atlas/REGISTRY-INTEGRATION-AUDIT.md"
+      - "anatolian-atlas/evidence-registry-data.json"
+      - "anatolian-atlas/schemas/evidence-registry.schema.json"
+      - "anatolian-atlas/evidence-register.html"
+      - "anatolian-atlas/field-capture.html"
+      - "anatolian-atlas/field-capture.js"
+      - "sitemap.xml"
+      - ".github/workflows/review-desk-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check anatolian-atlas/review-desk-core.js
+          node --check anatolian-atlas/review-desk.js
+          node --check anatolian-atlas/field-capture.js
+          node --check anatolian-atlas/registry-integration-audit-core.js
+          node --check anatolian-atlas/registry-integration-audit.js
+      - name: Run review desk tests
+        run: node anatolian-atlas/review-desk-tests.cjs
+      - name: Run registry integration audit tests
+        run: node anatolian-atlas/registry-integration-audit-tests.cjs
+      - name: Check local-only and publication guardrails
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("anatolian-atlas/review-desk.html").read_text(encoding="utf-8")
+          js = Path("anatolian-atlas/review-desk.js").read_text(encoding="utf-8")
+          core = Path("anatolian-atlas/review-desk-core.js").read_text(encoding="utf-8")
+          doc = Path("anatolian-atlas/REVIEW-DESK.md").read_text(encoding="utf-8")
+          assert "connect-src 'none'" in html
+          assert "anatolian-atlas-field-note-private-v1" in core
+          assert "draft_requires_editorial_review" in core
+          assert "editorial_review.publication_approved" in core and "!==false" in core
+          assert "registry_changed:false" in core
+          assert "buildRegistryProposal" in core
+          assert "field_record_candidate" in core and "claim_mappings" in core
+          assert "automatic_registry_ingestion:false" in core
+          assert "publication_approved:false" in core
+          assert "id_collision_check_required:true" in core
+          assert "primaryReviewerRef" in js and "independentReviewerRef" in js
+          assert "proposalBtn.disabled" in js
+          assert "URL.createObjectURL" in js
+          assert "fetch(" not in js and "XMLHttpRequest" not in js and "WebSocket" not in js
+          assert "review-desk.html" in Path("anatolian-atlas/evidence-register.html").read_text(encoding="utf-8")
+          capture_html = Path("anatolian-atlas/field-capture.html").read_text(encoding="utf-8")
+          capture_js = Path("anatolian-atlas/field-capture.js").read_text(encoding="utf-8")
+          assert "review-desk.html" in capture_html
+          assert 'id="claims"' in capture_html and "claimsHelp" in capture_js
+          assert "claimRows(f.claims,src)" in capture_js
+          assert "source_mapping_valid" in capture_js and "source_indexes" in capture_js
+          assert "review-desk.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          assert "publication approval" in doc.lower() and "no publish button" in doc.lower()
+          audit_html = Path("anatolian-atlas/registry-integration-audit.html").read_text(encoding="utf-8")
+          audit_js = Path("anatolian-atlas/registry-integration-audit.js").read_text(encoding="utf-8")
+          audit_core = Path("anatolian-atlas/registry-integration-audit-core.js").read_text(encoding="utf-8")
+          audit_doc = Path("anatolian-atlas/REGISTRY-INTEGRATION-AUDIT.md").read_text(encoding="utf-8")
+          assert "connect-src" in audit_html and "none" in audit_html
+          assert "schemaInput" in audit_js and "readJson(schemaInput.files[0])" in audit_js
+          assert "new File(" not in audit_js
+          assert "fetch(" not in audit_js and "XMLHttpRequest" not in audit_js and "WebSocket" not in audit_js
+          assert "automatic_ingestion:false" in audit_core
+          assert "FIELD_SOURCE_CLAIM_MISMATCH" in audit_core
+          assert "fieldRecordCandidate" in Path("anatolian-atlas/schemas/evidence-registry.schema.json").read_text(encoding="utf-8")
+          assert "SCHEMA_PATTERN" in audit_core and "SCHEMA_UNIQUE_ITEMS" in audit_core
+          assert "FIELD_CLAIM_UNMAPPED" in audit_core
+          assert "function buildHandoff" in audit_core
+          assert "public_registry_changes" in audit_core and "automatic_commit:false" in audit_core
+          assert "handoffBtn.disabled" in audit_js and "AtlasRegistryAudit.buildHandoff" in audit_js
+          assert "publication_approved:false" in audit_core and "registry_changed:false" in audit_core
+          assert "registry-integration-audit.html" in Path("anatolian-atlas/review-desk.html").read_text(encoding="utf-8")
+          assert "registry-integration-audit.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          assert "does not add records" in audit_doc.lower()
+          print("PASS: review and integration audit desks are local-only and non-publishing")
+          PY

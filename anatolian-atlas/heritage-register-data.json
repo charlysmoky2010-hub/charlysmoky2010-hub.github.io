@@ -1,0 +1,503 @@
+{
+  "schema": "anatolian-atlas-unesco-register-v1",
+  "audit_date": "2026-12-20",
+  "language_order": [
+    "tr",
+    "en",
+    "de"
+  ],
+  "disclaimer": {
+    "en": "This register summarises UNESCO intangible-heritage entries. UNESCO recognition concerns a cultural element and its safeguarding; it is not an authenticity certificate, maker endorsement, workshop verification, product provenance or sales approval.",
+    "tr": "Bu sicil UNESCO somut olmayan kültürel miras kayıtlarını özetler. UNESCO tanıması bir kültürel unsur ve onun korunmasıyla ilgilidir; özgünlük sertifikası, usta onayı, atölye doğrulaması, ürün menşei veya satış izni değildir.",
+    "de": "Dieses Register fasst UNESCO-Einträge zum immateriellen Kulturerbe zusammen. Die UNESCO-Anerkennung betrifft ein Kulturelement und dessen Erhaltung; sie ist weder Echtheitszertifikat noch Herstellerempfehlung, Werkstattprüfung, Produkt-Herkunftsnachweis oder Verkaufsfreigabe."
+  },
+  "records": [
+    {
+      "id": "UNESCO-00644",
+      "craftIds": [
+        "AA-C07"
+      ],
+      "year": 2014,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/traditional-turkish-art-of-ebru-00644",
+      "title": {
+        "en": "Ebru, Turkish art of marbling",
+        "tr": "Ebru — Türk kâğıt mermerleme sanatı",
+        "de": "Ebru — türkische Kunst des Marmorierens"
+      },
+      "countries": [
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        }
+      ],
+      "summary": {
+        "en": "Pigments are sprinkled or brushed onto a prepared water surface; the floating patterns are then transferred to paper. Knowledge is passed on through practical master–apprentice learning.",
+        "tr": "Hazırlanmış su yüzeyine pigmentler serpilir veya fırçayla bırakılır; su üzerinde oluşan desenler kâğıda aktarılır. Bilgi, usta-çırak ilişkisi ve uygulamalı eğitimle aktarılır.",
+        "de": "Pigmente werden auf eine vorbereitete Wasseroberfläche gestreut oder aufgetragen; die schwimmenden Muster werden anschließend auf Papier übertragen. Das Wissen wird praktisch in Meister-Lehrling-Beziehungen weitergegeben."
+      },
+      "scope": {
+        "en": "The UNESCO inscription recognises the Ebru tradition in Türkiye. It does not identify the maker, date or rights status of any individual sheet or image.",
+        "tr": "UNESCO kaydı Türkiye'deki Ebru geleneğini tanır. Tek tek bir kâğıdın veya görselin ustasını, tarihini ya da kullanım haklarını doğrulamaz.",
+        "de": "Die UNESCO-Eintragung würdigt die Ebru-Tradition in Türkiye. Sie bestätigt weder Urheber noch Datum oder Rechte an einem einzelnen Blatt oder Bild."
+      }
+    },
+    {
+      "id": "UNESCO-01058",
+      "craftIds": [
+        "AA-C01"
+      ],
+      "year": 2016,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/traditional-cini-making-01058",
+      "title": {
+        "en": "Traditional craftsmanship of Çini-making",
+        "tr": "Geleneksel çini yapım ustalığı",
+        "de": "Traditionelles Kunsthandwerk der Çini-Herstellung"
+      },
+      "countries": [
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        }
+      ],
+      "summary": {
+        "en": "The entry describes hand-made glazed tiles and ceramics, from clay preparation and shaping to transferring patterns, hand decoration, glazing and firing. Workshop roles include makers, supervisors and apprentices.",
+        "tr": "Kayıt; kil hazırlığı ve şekillendirmeden desen aktarımına, elle bezemeye, sırlama ve fırınlamaya kadar el yapımı sırlı çini ve seramik süreçlerini anlatır. Atölyelerde ustalar, gözetmenler ve çıraklar farklı roller üstlenir.",
+        "de": "Der Eintrag beschreibt handgefertigte glasierte Fliesen und Keramik: von Tonaufbereitung und Formgebung über Musterübertragung und Handmalerei bis zum Glasieren und Brennen. In Werkstätten arbeiten Handwerker, Aufsichtspersonen und Auszubildende zusammen."
+      },
+      "scope": {
+        "en": "The element is traditional Çini-making. It is not a certificate for every ceramic object, workshop or maker.",
+        "tr": "Kayıt geleneksel çini yapımını kapsar. Her seramik nesne, atölye veya usta için sertifika değildir.",
+        "de": "Der Eintrag betrifft die traditionelle Çini-Herstellung. Er ist kein Zertifikat für jedes Keramikobjekt, jede Werkstatt oder jede herstellende Person."
+      }
+    },
+    {
+      "id": "UNESCO-02294",
+      "craftIds": [
+        "AA-C12"
+      ],
+      "year": 2025,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/antep-i-drawn-thread-embroidery-of-gaziantep-02294",
+      "title": {
+        "en": "Antep İşi, drawn thread embroidery of Gaziantep",
+        "tr": "Gaziantep Antep İşi — çekilmiş iplik nakışı",
+        "de": "Antep İşi — Fadenzugstickerei aus Gaziantep"
+      },
+      "countries": [
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        }
+      ],
+      "summary": {
+        "en": "Threads are drawn and cut from fabric to create openwork patterns. The UNESCO description highlights skilled handwork, everyday uses and transmission through family practice and local training.",
+        "tr": "Kumaştaki iplikler çekilip kesilerek ajurlu desenler oluşturulur. UNESCO açıklaması el becerisine dayalı üretimi, gündelik kullanım alanlarını ve aile içi aktarım ile yerel eğitimleri vurgular.",
+        "de": "Fäden werden aus dem Gewebe gezogen und teilweise durchtrennt, um Durchbruchmuster zu bilden. Die UNESCO-Beschreibung betont die qualifizierte Handarbeit, den Alltagsgebrauch sowie die Weitergabe in Familien und lokalen Kursen."
+      },
+      "scope": {
+        "en": "The inscription is specific to Antep İşi drawn-thread embroidery of Gaziantep; it does not cover every embroidery technique.",
+        "tr": "Kayıt Gaziantep Antep İşi çekilmiş iplik nakışına özgüdür; bütün nakış tekniklerini kapsamaz.",
+        "de": "Die Eintragung bezieht sich auf die Antep-İşi-Fadenzugstickerei aus Gaziantep; sie umfasst nicht alle Sticktechniken."
+      }
+    },
+    {
+      "id": "UNESCO-01890",
+      "craftIds": [
+        "AA-C06"
+      ],
+      "year": 2022,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/sericulture-and-traditional-production-of-silk-for-weaving-01890",
+      "title": {
+        "en": "Sericulture and traditional production of silk for weaving",
+        "tr": "İpekböcekçiliği ve dokumalık geleneksel ipek üretimi",
+        "de": "Seidenraupenzucht und traditionelle Seidenherstellung zum Weben"
+      },
+      "countries": [
+        {
+          "en": "Afghanistan",
+          "tr": "Afganistan",
+          "de": "Afghanistan"
+        },
+        {
+          "en": "Azerbaijan",
+          "tr": "Azerbaycan",
+          "de": "Aserbaidschan"
+        },
+        {
+          "en": "Iran",
+          "tr": "İran",
+          "de": "Iran"
+        },
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        },
+        {
+          "en": "Tajikistan",
+          "tr": "Tacikistan",
+          "de": "Tadschikistan"
+        },
+        {
+          "en": "Turkmenistan",
+          "tr": "Türkmenistan",
+          "de": "Turkmenistan"
+        },
+        {
+          "en": "Uzbekistan",
+          "tr": "Özbekistan",
+          "de": "Usbekistan"
+        }
+      ],
+      "summary": {
+        "en": "The documented chain includes caring for silkworms and mulberry trees, reeling fibres from cocoons, spinning, cleaning and dyeing silk threads, then using them in weaving.",
+        "tr": "Belgelendirilen üretim zinciri dut ağaçları ve ipekböceklerinin bakımını; kozadan lif çekimini, iplik eğirmeyi, temizleme ve boyamayı, ardından dokumada kullanmayı içerir.",
+        "de": "Die dokumentierte Produktionskette umfasst die Pflege von Maulbeerbäumen und Seidenraupen, das Abhaspeln der Kokons, Spinnen, Reinigen und Färben der Seidenfäden sowie deren Verwendung beim Weben."
+      },
+      "scope": {
+        "en": "This is a seven-country multinational inscription. It documents a shared tradition and does not prove that a particular silk item was produced in Türkiye.",
+        "tr": "Bu, yedi ülkenin ortak UNESCO kaydıdır. Paylaşılan geleneği belgeler; belirli bir ipek ürününün Türkiye'de üretildiğini kanıtlamaz.",
+        "de": "Dies ist eine gemeinsame Eintragung von sieben Staaten. Sie dokumentiert eine geteilte Tradition und beweist nicht, dass ein bestimmtes Seidenprodukt in Türkiye hergestellt wurde."
+      }
+    },
+    {
+      "id": "UNESCO-02255",
+      "craftIds": [
+        "AA-C13"
+      ],
+      "year": 2026,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/traditional-felt-making-02255",
+      "title": {
+        "en": "Traditional felt making",
+        "tr": "Geleneksel keçe yapımı",
+        "de": "Traditionelle Filzherstellung"
+      },
+      "countries": [
+        {
+          "en": "Azerbaijan",
+          "tr": "Azerbaycan",
+          "de": "Aserbaidschan"
+        },
+        {
+          "en": "Iran",
+          "tr": "İran",
+          "de": "Iran"
+        },
+        {
+          "en": "Kazakhstan",
+          "tr": "Kazakistan",
+          "de": "Kasachstan"
+        },
+        {
+          "en": "Kyrgyzstan",
+          "tr": "Kırgızistan",
+          "de": "Kirgisistan"
+        },
+        {
+          "en": "Mongolia",
+          "tr": "Moğolistan",
+          "de": "Mongolei"
+        },
+        {
+          "en": "Tajikistan",
+          "tr": "Tacikistan",
+          "de": "Tadschikistan"
+        },
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        },
+        {
+          "en": "Uzbekistan",
+          "tr": "Özbekistan",
+          "de": "Usbekistan"
+        }
+      ],
+      "summary": {
+        "en": "The UNESCO entry describes wool being shorn, cleaned and dyed, then laid out and rolled or tightened with water to form a dense non-woven material. The work involves community participation.",
+        "tr": "UNESCO kaydı; yünün kırkılması, temizlenip boyanması, serilmesi ve su yardımıyla sarılıp sıkıştırılarak dokusuz yoğun bir malzeme hâline getirilmesini anlatır. Süreç topluluk emeğine dayanır.",
+        "de": "Der UNESCO-Eintrag beschreibt das Scheren, Reinigen und Färben von Wolle, die anschließend ausgelegt und mit Wasser gerollt bzw. verdichtet wird, bis ein dichtes Vlies entsteht. Der Prozess bezieht die Gemeinschaft ein."
+      },
+      "scope": {
+        "en": "This is an eight-country multinational inscription and concerns felt making specifically, not basketry or all plant-fibre crafts.",
+        "tr": "Bu, sekiz ülkenin ortak kaydıdır ve özellikle keçe yapımını kapsar; sepetçilik veya bütün bitkisel lif zanaatlarını değil.",
+        "de": "Dies ist eine gemeinsame Eintragung von acht Staaten. Sie betrifft ausdrücklich die Filzherstellung, nicht Korbflechterei oder alle Pflanzenfaser-Handwerke."
+      }
+    },
+    {
+      "id": "UNESCO-01874",
+      "craftIds": [
+        "AA-C08"
+      ],
+      "year": 2023,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/craftsmanship-of-mother-of-pearl-inlay-01874",
+      "title": {
+        "en": "Craftsmanship of mother of pearl inlay",
+        "tr": "Sedef kakma işçiliği",
+        "de": "Handwerk der Perlmutt-Intarsien"
+      },
+      "countries": [
+        {
+          "en": "Azerbaijan",
+          "tr": "Azerbaycan",
+          "de": "Aserbaidschan"
+        },
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        }
+      ],
+      "summary": {
+        "en": "Craftspeople cut shell into pieces, carve patterns into wooden objects, fit the shell into the prepared recesses and finish the surface by polishing and coating it.",
+        "tr": "Zanaatkârlar kabuğu parçalara keser, ahşap nesneye motifleri işler, hazırlanan yuvalara sedef parçalarını yerleştirir ve yüzeyi cilalayıp kaplayarak tamamlar.",
+        "de": "Handwerker schneiden Muschelschale in Stücke, ritzen Muster in Holzobjekte, setzen das Perlmutt in vorbereitete Vertiefungen ein und vollenden die Oberfläche durch Polieren und Beschichten."
+      },
+      "scope": {
+        "en": "This is a joint Azerbaijan–Türkiye inscription for mother-of-pearl inlay, not a general certification of wood carving or every inlaid object.",
+        "tr": "Bu, Azerbaycan ve Türkiye'nin sedef kakma işçiliğine ilişkin ortak kaydıdır; genel ahşap oyma veya her kakmalı nesne için sertifika değildir.",
+        "de": "Dies ist eine gemeinsame Eintragung Aserbaidschans und Türkiyes für Perlmutt-Intarsien; sie zertifiziert weder die gesamte Holzschnitzerei noch jedes Einlegeobjekt."
+      }
+    },
+    {
+      "id": "UNESCO-00655",
+      "craftIds": [
+        "AA-C09"
+      ],
+      "year": 2022,
+      "kind": "urgent",
+      "url": "https://ich.unesco.org/en/USL/traditional-ahlat-stonework-00655",
+      "title": {
+        "en": "Traditional Ahlat stonework",
+        "tr": "Geleneksel Ahlat taş işçiliği",
+        "de": "Traditionelle Ahlat-Steinmetzkunst"
+      },
+      "countries": [
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        }
+      ],
+      "summary": {
+        "en": "The element covers knowledge of extracting volcanic Ahlat stone, shaping it and decorating it through scraping, relief and carving for buildings and objects. UNESCO identifies continuity challenges and an urgent safeguarding need.",
+        "tr": "Bu unsur; volkanik Ahlat taşının çıkarılması, biçimlendirilmesi ve kazıma, kabartma, oyma teknikleriyle yapı ve nesnelerde kullanılması bilgisini kapsar. UNESCO, aktarım sorunlarına ve acil koruma ihtiyacına dikkat çeker.",
+        "de": "Das Element umfasst Wissen über den Abbau des vulkanischen Ahlat-Steins, seine Formung sowie Verzierung durch Schaben, Relief und Steinmetzarbeit für Gebäude und Objekte. Die UNESCO benennt Probleme bei der Weitergabe und einen dringenden Schutzbedarf."
+      },
+      "scope": {
+        "en": "Inscribed on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding in 2022. This status signals safeguarding needs, not product certification.",
+        "tr": "2022'de Acil Koruma Gerektiren Somut Olmayan Kültürel Miras Listesi'ne alındı. Bu statü koruma ihtiyacını gösterir; ürün sertifikası değildir.",
+        "de": "2022 in die Liste des dringend erhaltungsbedürftigen immateriellen Kulturerbes aufgenommen. Dieser Status weist auf Schutzbedarf hin und ist keine Produktzertifizierung."
+      }
+    },
+    {
+      "id": "UNESCO-01684",
+      "craftIds": [
+        "AA-C14"
+      ],
+      "year": 2021,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/husn-i-hat-traditional-calligraphy-in-islamic-art-in-turkey-01684",
+      "title": {
+        "en": "Hüsn-i Hat, traditional calligraphy in Islamic art in Turkey",
+        "tr": "Hüsn-i Hat — İslam sanatında geleneksel hat",
+        "de": "Hüsn-i Hat — traditionelle Kalligrafie in der islamischen Kunst"
+      },
+      "countries": [
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        }
+      ],
+      "summary": {
+        "en": "Hüsn-i Hat is the measured and proportioned writing of letters of Arabic origin. The entry describes traditional paper, reed pens and ink, and the role of calligraphers in making tools and transmitting skills.",
+        "tr": "Hüsn-i Hat, Arap kökenli harflerin ölçü ve oran gözetilerek yazılmasıdır. Kayıt geleneksel kâğıt, kamış kalem ve mürekkebi; hattatların araç yapımı ve bilgi aktarımındaki rolünü anlatır.",
+        "de": "Hüsn-i Hat ist das maß- und proportionsbewusste Schreiben von Buchstaben arabischen Ursprungs. Der Eintrag beschreibt traditionelles Papier, Schilfrohrfedern und Tinte sowie die Rolle der Kalligrafen bei Werkzeugherstellung und Wissensweitergabe."
+      },
+      "scope": {
+        "en": "The inscription concerns Hüsn-i Hat as a tradition; it does not establish the authorship or age of an individual calligraphic work.",
+        "tr": "Kayıt bir gelenek olarak Hüsn-i Hat'ı kapsar; tek bir hat eserinin sanatçısını veya yaşını kanıtlamaz.",
+        "de": "Die Eintragung betrifft Hüsn-i Hat als Tradition; sie belegt weder Urheberschaft noch Alter eines einzelnen Kalligraphiewerks."
+      }
+    },
+    {
+      "id": "UNESCO-01598",
+      "craftIds": [
+        "AA-C14"
+      ],
+      "year": 2020,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/art-of-miniature-01598",
+      "title": {
+        "en": "Art of miniature",
+        "tr": "Minyatür sanatı",
+        "de": "Miniaturkunst"
+      },
+      "countries": [
+        {
+          "en": "Azerbaijan",
+          "tr": "Azerbaycan",
+          "de": "Aserbaidschan"
+        },
+        {
+          "en": "Iran",
+          "tr": "İran",
+          "de": "Iran"
+        },
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        },
+        {
+          "en": "Uzbekistan",
+          "tr": "Özbekistan",
+          "de": "Usbekistan"
+        }
+      ],
+      "summary": {
+        "en": "Miniature is a small-scale two-dimensional painting tradition used on books and also on objects, textiles, walls and architectural settings. The entry describes both inherited principles and continuing artistic development.",
+        "tr": "Minyatür; kitapların yanı sıra nesne, tekstil, duvar ve mimari yüzeylerde de kullanılan küçük ölçekli iki boyutlu resim geleneğidir. Kayıt, aktarılan ilkelerle devam eden sanatsal gelişimi birlikte ele alır.",
+        "de": "Miniatur ist eine kleinformatige zweidimensionale Maltradition für Bücher sowie Objekte, Textilien, Wände und architektonische Räume. Der Eintrag beschreibt sowohl überlieferte Prinzipien als auch die fortlaufende künstlerische Entwicklung."
+      },
+      "scope": {
+        "en": "This is a four-country multinational inscription; it concerns miniature art, not every form of book art or every miniature object.",
+        "tr": "Bu, dört ülkenin ortak kaydıdır; minyatür sanatını kapsar, bütün kitap sanatlarını veya minyatür nesnelerin tamamını değil.",
+        "de": "Dies ist eine gemeinsame Eintragung von vier Staaten. Sie betrifft Miniaturkunst, nicht alle Buchkünste oder sämtliche Miniaturobjekte."
+      }
+    },
+    {
+      "id": "UNESCO-01981",
+      "craftIds": [
+        "AA-C14"
+      ],
+      "year": 2023,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/art-of-illumination-t-zhib-tazhib-zarhalkori-tezhip-naqqoshlik-01981",
+      "title": {
+        "en": "Art of illumination: Təzhib/Tazhib/Zarhalkori/Tezhip/Naqqoshlik",
+        "tr": "Tezhip ve ilişkili kitap bezeme gelenekleri",
+        "de": "Kunst der Illumination: Təzhib/Tazhib/Zarhalkori/Tezhip/Naqqoshlik"
+      },
+      "countries": [
+        {
+          "en": "Azerbaijan",
+          "tr": "Azerbaycan",
+          "de": "Aserbaidschan"
+        },
+        {
+          "en": "Iran",
+          "tr": "İran",
+          "de": "Iran"
+        },
+        {
+          "en": "Tajikistan",
+          "tr": "Tacikistan",
+          "de": "Tadschikistan"
+        },
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        },
+        {
+          "en": "Uzbekistan",
+          "tr": "Özbekistan",
+          "de": "Usbekistan"
+        }
+      ],
+      "summary": {
+        "en": "The entry covers illumination of manuscripts, calligraphic texts and miniatures using gold leaf or paint and pigments. Transmission takes place through apprenticeships and formal or non-formal education.",
+        "tr": "Kayıt; el yazmaları, hat metinleri ve minyatürlerin altın varak veya boya ile pigmentler kullanılarak bezemesini kapsar. Aktarım çıraklık ve örgün ya da yaygın eğitim yoluyla sürer.",
+        "de": "Der Eintrag umfasst die Verzierung von Manuskripten, Kalligraphietexten und Miniaturen mit Blattgold oder Goldfarbe und Pigmenten. Die Weitergabe erfolgt durch Lehrverhältnisse sowie formelle und informelle Bildung."
+      },
+      "scope": {
+        "en": "This is a five-country multinational inscription. It concerns manuscript illumination traditions, not every manuscript or gold-decorated object.",
+        "tr": "Bu, beş ülkenin ortak kaydıdır. El yazması bezeme geleneklerini kapsar; her el yazmasını veya altın süslemeli nesneyi değil.",
+        "de": "Dies ist eine gemeinsame Eintragung von fünf Staaten. Sie betrifft Manuskriptillumination, nicht jedes Manuskript oder goldverzierte Objekt."
+      }
+    },
+    {
+      "id": "UNESCO-01704",
+      "craftIds": [
+        "AA-C14"
+      ],
+      "year": 2023,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/craftsmanship-and-performing-art-of-balaban-mey-01704",
+      "title": {
+        "en": "Craftsmanship and performing art of balaban/mey",
+        "tr": "Balaban/Mey yapım ve icra sanatı",
+        "de": "Handwerk und Aufführungskunst von Balaban/Mey"
+      },
+      "countries": [
+        {
+          "en": "Azerbaijan",
+          "tr": "Azerbaycan",
+          "de": "Aserbaidschan"
+        },
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        }
+      ],
+      "summary": {
+        "en": "Balaban in Azerbaijan and Mey in Türkiye are related woodwind traditions. The UNESCO description notes wooden bodies, a double reed and regional material and construction variations.",
+        "tr": "Azerbaycan'da Balaban, Türkiye'de Mey olarak bilinen ilişkili nefesli çalgı gelenekleridir. UNESCO açıklaması ahşap gövdeyi, çift kamışı ve bölgesel malzeme/yapım farklılıklarını belirtir.",
+        "de": "Balaban in Aserbaidschan und Mey in Türkiye sind verwandte Holzblasinstrument-Traditionen. Die UNESCO-Beschreibung nennt Holzkorpus, Doppelrohrblatt und regionale Unterschiede bei Material und Bau."
+      },
+      "scope": {
+        "en": "This joint Azerbaijan–Türkiye inscription concerns Balaban/Mey making and performance, not every regional wind instrument.",
+        "tr": "Bu, Azerbaycan ve Türkiye'nin ortak Balaban/Mey yapım ve icra kaydıdır; her bölgesel nefesli çalgıyı kapsamaz.",
+        "de": "Diese gemeinsame Eintragung Aserbaidschans und Türkiyes betrifft Bau und Spiel von Balaban/Mey, nicht jedes regionale Blasinstrument."
+      }
+    },
+    {
+      "id": "UNESCO-02114",
+      "craftIds": [
+        "AA-C14"
+      ],
+      "year": 2024,
+      "kind": "representative",
+      "url": "https://ich.unesco.org/en/RL/traditional-bagpipe-gayda-tulum-making-and-performing-02114",
+      "title": {
+        "en": "Traditional bagpipe (Gayda/Tulum) making and performing",
+        "tr": "Geleneksel Gayda/Tulum yapımı ve icrası",
+        "de": "Traditioneller Dudelsack (Gayda/Tulum): Herstellung und Spiel"
+      },
+      "countries": [
+        {
+          "en": "North Macedonia",
+          "tr": "Kuzey Makedonya",
+          "de": "Nordmazedonien"
+        },
+        {
+          "en": "Türkiye",
+          "tr": "Türkiye",
+          "de": "Türkiye"
+        }
+      ],
+      "summary": {
+        "en": "The inscription covers instrument making and performance in North Macedonia and in Türkiye's Eastern Black Sea and Thrace regions. Construction differs by country and includes wooden pipes and a skin air reservoir/body.",
+        "tr": "Kayıt; Kuzey Makedonya'da ve Türkiye'nin Doğu Karadeniz ile Trakya bölgelerinde çalgı yapımı ve icrasını kapsar. Yapı ülkelere göre değişir; ahşap borular ve deri hava haznesi/gövde kullanılır.",
+        "de": "Die Eintragung umfasst Instrumentenbau und Spiel in Nordmazedonien sowie in den ostpontischen und thrakischen Regionen Türkiyes. Die Bauweise unterscheidet sich je Land und umfasst Holzpfeifen sowie einen Luftsack bzw. Korpus aus Tierhaut."
+      },
+      "scope": {
+        "en": "This is a joint North Macedonia–Türkiye inscription. The named geographic areas matter; it should not be used to attribute every bagpipe or regional performance to Türkiye.",
+        "tr": "Bu, Kuzey Makedonya ve Türkiye'nin ortak kaydıdır. Belirtilen coğrafyalar önemlidir; her tulum türünü veya bölgesel icrayı Türkiye'ye atfetmek için kullanılamaz.",
+        "de": "Dies ist eine gemeinsame Eintragung Nordmazedoniens und Türkiyes. Die genannten Gebiete sind entscheidend; nicht jeder Dudelsack und jede regionale Aufführung darf Türkiye zugeschrieben werden."
+      }
+    }
+  ]
+}

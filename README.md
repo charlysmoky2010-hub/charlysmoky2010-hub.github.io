@@ -2,11 +2,19 @@
 
 Anatolian Atlas is an independent, founder-led cultural and creative venture introducing Türkiye's cultural heritage, art, traditional crafts and handmade work to the world. Its purpose is both cultural and entrepreneurial: make real knowledge and makers visible, create useful publications and creative work, and build a sustainable livelihood for the founder through honest value creation.
 
-The first public version is deliberately simple: one multilingual homepage, one craft index, one project-status page and one transparent founder-support / collaboration page.
+The three language editions share a free craft index, field records and a browser-based guide. This draft connects them to the artist’s portfolio and the Ebru Kafe programme. Links to the public site may still show the previous release.
 
 ## Explore the Atlas
 
-- [Anatolian Atlas — Turkish / English / German homepage](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
+- [Anatolian Atlas — English: Turkish craft discovery](https://charlysmoky2010-hub.github.io/anatolian-atlas/)
+- [Anatolian Atlas — Deutsch: Anatolisches Handwerk](https://charlysmoky2010-hub.github.io/anatolian-atlas/de.html)
+- [Anatolian Atlas — Türkçe: Anadolu El Sanatları ve Kültürel Miras Atlası](https://charlysmoky2010-hub.github.io/anatolian-atlas/tr.html)
+- [Açık Kültür Laboratuvarı — free AI visual concepts + open heritage archive](https://charlysmoky2010-hub.github.io/anatolian-atlas/open-lab.html)
+- [Open Culture Lab — English](https://charlysmoky2010-hub.github.io/anatolian-atlas/open-lab-en.html)
+- [Offenes Kulturlabor — Deutsch](https://charlysmoky2010-hub.github.io/anatolian-atlas/open-lab-de.html)
+
+**Public service pause.** the English, German and Turkish enquiry endpoints, cooperative status endpoint, Impressum endpoint and Datenschutz endpoint returned HTTP 402 during a read-only check on 19 December 2026. Maker intake, cooperative account registration, governance interactions and legal-page delivery are unavailable until the service is restored and re-verified. Do not submit personal documents or payment information elsewhere as a workaround.
+
 - [Craft index — Turkish](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=tr)
 - [Craft index — Deutsch](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=de)
 - [Craft index — English](https://charlysmoky2010-hub.github.io/anatolian-atlas/crafts.html?lang=en)
@@ -20,6 +28,26 @@ The first public version is deliberately simple: one multilingual homepage, one 
 - [Multilingual Ko-fi listing draft (not published)](anatolian-atlas/KO_FI_LISTING_DRAFT.md)
 
 The A4 and US Letter 26-page PDF files are currently owner-review downloads, not live product files. No checkout or product delivery is active.
+
+## Public status — 19 December 2026
+
+This remains an early-stage cultural research and enquiry initiative. A read-only check of the live project database on 19 December 2026 found:
+
+- 1 maker record, still pending verification;
+- 2 product records, still in review and pending verification;
+- 0 recorded maker-interest leads, orders or commissions;
+- 0 active cooperative-pilot participants, proposals, votes or verified money events.
+
+No Atlas maker is approved for sale, no Atlas product is available for immediate checkout, and no project revenue or commission is verified. The cooperative account-application route is explicitly paused pending privacy and operator checks (423 when the edge function can respond). During a separate read-only check on 19 December 2026, the public English/German enquiry routes and cooperative status endpoint returned HTTP 402. No submissions should be attempted until the service is restored and re-verified. Do not send identity documents, payment details, private addresses or customer data through other channels.
+
+The cooperative layer is a technical pilot, not a registered German eG. It issues no statutory membership or shares and is not accepting donations or investment. These boundaries are intentional; do not treat a page visit, enquiry, redirect or unverified provider event as a sale.
+
+### Contribute or follow the work
+
+- [Read the contributor guidance](https://github.com/charlysmoky2010-hub/charlysmoky2010-hub.github.io/blob/main/CONTRIBUTING.md)
+- [Volunteer collaboration issue: craft research, translation and accessibility](https://github.com/charlysmoky2010-hub/charlysmoky2010-hub.github.io/issues/19)
+
+The repository currently has no root-level licence file. Until a licence is selected, collaboration is limited to issue-based discussion and feedback; please do not submit code patches or assume the code is open source. Contributions are voluntary; no paid work or reimbursement is promised. No unsolicited outreach is authorised.
 
 ## The connected creative ecosystem
 
@@ -35,7 +63,16 @@ Anatolian Atlas is the cultural publication and research platform. It is connect
 
 The Atlas cultural index remains free. The projects are being connected as a cultural and creative livelihood ecosystem, not reduced to a single digital product.
 
-## What is in this first version
+## Testing the connected pages
+
+Run `python3 anatolian-atlas/test_connected_pages.py` from the repository root.
+It checks the English, German and Turkish entry pages, local links, the six
+portfolio photographs and the paused checkout and application routes.
+Python 3 passes the controls from each page to Node.js to test material selection,
+the checklist and the guide’s fallback when 3D assets are unavailable.
+These checks run offline with no additional packages.
+
+## Catalogue coverage
 
 - 14 individual craft records grouped into 11 broader craft families.
 - 12 links to relevant UNESCO intangible-cultural-heritage records, where applicable.
@@ -76,3 +113,18 @@ MicroVault is a browser-based CSV structure checker for exact duplicate rows, em
 - [MicroVault – CSV online auf exakte Duplikate und leere Felder prüfen](https://microvault.floot.app/csv-datei-pruefen?src=share)
 
 Die CSV-Analyse läuft lokal im Browser. Kostenlose Grundprüfung; optionale einmalige Berichte 5 € / 29 €. Keine automatischen Datenkorrekturen oder zertifizierte Prüfung. Das ist ein gesondertes digitales Softwareangebot und kein Angebot für Kunsthandwerk.
+
+
+## Open Culture Lab — free internet tools
+
+The public [Open Culture Lab](https://charlysmoky2010-hub.github.io/anatolian-atlas/open-lab.html) adds:
+- Pollinations Classic / Sana for opt-in AI concept imagery. No key or payment for the classic image URL; rate-limited to one image per IP every 45 seconds. The prompt is sent to Pollinations.
+- Wikimedia Commons public search with creator, source-page and file-level licence metadata. Only recognised CC0, Public Domain, CC BY and CC BY-SA files are previewed automatically; all other licences remain source-page links only.
+- Wikidata multilingual public knowledge search.
+
+No server, API key, database write, login or local installation is required. AI artwork is not historical evidence, a maker endorsement or verified stock. The browser sends the relevant prompt or search term directly to the respective public provider. See [OPEN_CULTURE_LAB.md](anatolian-atlas/OPEN_CULTURE_LAB.md) for implementation boundaries.
+
+
+## Optional in-browser AI research assistant
+
+The Open Culture Lab also provides a user-triggered Qwen3-0.6B assistant in Turkish, English and German. It runs with Transformers.js and quantized ONNX weights on the visitor's WebGPU device. The first model load downloads about 370 MB from Hugging Face and may cache it in the browser. No paid inference API, Atlas server or API key is used. Questions remain in the current page session and are not stored by Atlas. The assistant can use selected Commons/Wikidata search metadata as context, but its output is experimental and must not be treated as proof of historical origin, authenticity, maker identity or legal status.

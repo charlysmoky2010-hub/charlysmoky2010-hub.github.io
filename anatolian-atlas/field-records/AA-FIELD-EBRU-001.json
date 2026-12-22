@@ -1,0 +1,525 @@
+{
+  "schema": "anatolian-atlas-field-record-v1",
+  "record_id": "AA-FIELD-EBRU-001",
+  "version": 1,
+  "record_date": "2026-12-20",
+  "updated_date": "2026-12-20",
+  "status": "public_desk_research_baseline",
+  "record_type": "tradition_level_pre_fieldwork_desk_research",
+  "craft_family_id": "AA-C07",
+  "title": {
+    "tr": "Ebru geleneği — kaynak temelli ön saha dosyası",
+    "en": "Ebru tradition — source-led pre-fieldwork dossier",
+    "de": "Ebru-Tradition — quellenbasiertes Vor-Feldforschungsdossier"
+  },
+  "scope": {
+    "tr": "Türkiye ölçeğinde gelenek düzeyinde masa başı araştırma. Belirli bir il, ilçe, atölye, usta, ürün veya güncel üretim partisi hakkında saha doğrulaması yapılmamıştır.",
+    "en": "Tradition-level desk research at the Türkiye-wide scale. No field verification has been conducted for a specific province, district, workshop, maker, object or current production batch.",
+    "de": "Quellenbasierte Recherche auf Traditionsebene mit landesweitem Bezug zu Türkiye. Für eine bestimmte Provinz, einen Landkreis, eine Werkstatt, eine herstellende Person, ein Objekt oder eine aktuelle Produktionscharge liegt keine Feldverifizierung vor."
+  },
+  "evidence_limits": {
+    "field_visit_completed": false,
+    "practitioner_interview_completed": false,
+    "workshop_verified": false,
+    "maker_verified": false,
+    "specific_object_provenance_verified": false,
+    "current_material_batch_verified": false,
+    "product_stock_or_price_verified": false,
+    "commercial_authorisation_verified": false,
+    "images_reproduced": false,
+    "statement": {
+      "tr": "Bu kayıt, açık kurumsal kaynakları özetler. Bir ustanın kişisel pratiğini veya bugün kullanılan belirli bir reçeteyi temsil ettiği iddia edilmez.",
+      "en": "This record summarises public institutional sources. It does not claim to represent an individual maker's practice or a specific recipe currently in use.",
+      "de": "Dieser Datensatz fasst öffentlich zugängliche institutionelle Quellen zusammen. Er beansprucht weder, die Praxis einer bestimmten Person noch ein heute verwendetes konkretes Rezept wiederzugeben."
+    }
+  },
+  "craft": {
+    "local_practice_name": "Ebru",
+    "language_or_variant": "Turkish",
+    "description": {
+      "tr": "Hazırlanmış bir sıvı yüzeyinde pigmentlerle desen oluşturup deseni kâğıda aktarma geleneği. Ebru, kâğıt süsleme ve kitap sanatlarıyla tarihsel bağa sahiptir; günümüzde bağımsız görsel sanat çalışmaları olarak da uygulanır.",
+      "en": "A tradition of creating patterns with pigments on a prepared liquid surface and transferring the pattern to paper. Ebru has historical links to paper decoration and book arts and is also practised today as an independent visual art.",
+      "de": "Eine Tradition, bei der mit Pigmenten Muster auf einer vorbereiteten Flüssigkeitsoberfläche erzeugt und anschließend auf Papier übertragen werden. Ebru ist historisch mit Papierverzierung und Buchkunst verbunden und wird heute auch als eigenständige bildende Kunst praktiziert."
+    },
+    "unesco_element_id": "00644",
+    "unesco_inscription_year": 2014,
+    "unesco_list": "Representative List of the Intangible Cultural Heritage of Humanity"
+  },
+  "place": {
+    "country": "Türkiye",
+    "province_or_region": null,
+    "district": null,
+    "location_status": "national_scope_only_no_local_site_verified",
+    "place_evidence_refs": [
+      "SRC-UNESCO-00644",
+      "SRC-KTB-YAKEGM-EBRU"
+    ],
+    "note": {
+      "tr": "Kaynaklar geleneği Türkiye ile ilişkilendirir; bu dosyada yerel üretim merkezi veya belirli atölye tespit edilmemiştir.",
+      "en": "The sources associate the element with Türkiye; this dossier does not identify a local production centre or a particular workshop.",
+      "de": "Die Quellen ordnen das Element Türkiye zu; dieses Dossier identifiziert weder ein lokales Produktionszentrum noch eine bestimmte Werkstatt."
+    }
+  },
+  "documented_process_overview": {
+    "tr": [
+      "Kullanılacak tekne ve kâğıt ölçüsüne uygun çalışma yüzeyi hazırlanır.",
+      "Sıvı yüzey, kitre gibi bir kıvamlaştırıcıyla hazırlanabilir; kaynaklarda farklı hazırlama biçimlerinin bulunduğu belirtilir.",
+      "Pigmentler, yüzeyde yayılabilmeleri için uygun şekilde hazırlanır; kurumsal açıklamalar geleneksel uygulamada öd kullanımını kaydeder.",
+      "Renkler fırça veya benzeri araçlarla yüzeye serpilir ya da bırakılır.",
+      "Tekniğe göre biz veya tarak gibi araçlarla yüzeyde desen düzenlenebilir.",
+      "Kâğıt yüzeye yatırılarak desenin aktarılması sağlanır; kâğıt daha sonra dikkatle kaldırılır."
+    ],
+    "en": [
+      "Prepare a working surface and tray appropriate to the paper size.",
+      "The liquid bath may be prepared with a thickener such as kitre; sources describe more than one preparation approach.",
+      "Pigments are prepared so they can spread on the surface; institutional descriptions record the use of ox-gall in traditional practice.",
+      "Colours are sprinkled or applied to the surface with brushes or related tools.",
+      "Depending on the technique, tools such as a stylus (biz) or comb may be used to shape the pattern.",
+      "Paper is laid onto the surface to take the pattern and then carefully lifted."
+    ],
+    "de": [
+      "Eine Arbeitsfläche und Wanne passend zum Papierformat vorbereiten.",
+      "Das Flüssigkeitsbad kann mit einem Verdickungsmittel wie Kitre vorbereitet werden; die Quellen beschreiben mehrere Zubereitungsweisen.",
+      "Pigmente werden so vorbereitet, dass sie sich auf der Oberfläche ausbreiten können; institutionelle Beschreibungen nennen die Verwendung von Ochsengalle in der traditionellen Praxis.",
+      "Farben werden mit Pinseln oder ähnlichen Werkzeugen auf die Oberfläche gesprenkelt oder aufgetragen.",
+      "Je nach Technik kann das Muster mit Werkzeugen wie einem Stift (Biz) oder einem Kamm gestaltet werden.",
+      "Papier wird auf die Oberfläche gelegt, um das Muster aufzunehmen, und anschließend vorsichtig abgehoben."
+    ],
+    "caveat": {
+      "tr": "Bu, kaynaklardan derlenen genel bir akış şemasıdır; her usta, dönem, bölge veya ebru çeşidi için değişmez bir reçete değildir. Sıvı hazırlığı, pigment, katkı, bekleme süresi ve kâğıt seçimi sahada ayrıca doğrulanmalıdır.",
+      "en": "This is a general sequence synthesised from sources, not a fixed recipe for every maker, period, region or ebru style. Bath preparation, pigments, additives, dwell time and paper choice must be checked in the field.",
+      "de": "Dies ist ein aus Quellen abgeleiteter allgemeiner Ablauf, kein unveränderliches Rezept für jede Person, Zeit, Region oder Ebru-Variante. Badvorbereitung, Pigmente, Zusätze, Einwirkzeit und Papierwahl müssen vor Ort gesondert geprüft werden."
+    }
+  },
+  "materials_and_tools": [
+    {
+      "id": "MAT-01",
+      "name": "Prepared liquid bath / kıvamlı sıvı / verdicktes Flüssigkeitsbad",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Kültür ve Turizm Bakanlığı sayfası kitreyi bitkisel kökenli kıvamlaştırıcı olarak açıklar; kaynaklar farklı hazırlama biçimlerini de anıyor.",
+        "en": "The Ministry of Culture and Tourism describes kitre as a plant-based thickener; sources also mention alternative preparation approaches.",
+        "de": "Das Kulturministerium beschreibt Kitre als pflanzliches Verdickungsmittel; Quellen nennen auch alternative Zubereitungsweisen."
+      },
+      "source_ids": [
+        "SRC-KTB-YAKEGM-EBRU",
+        "SRC-TICARET-ENCYCLOPEDIA-2021"
+      ]
+    },
+    {
+      "id": "MAT-02",
+      "name": "Pigments / boyalar / Pigmente",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Kaynaklar geleneksel toprak ve doğal pigmentleri anlatır; güncel uygulamaların tamamında yalnızca doğal boya kullanıldığı varsayılamaz.",
+        "en": "Sources describe traditional earth and natural pigments; it must not be assumed that every contemporary practice uses only natural colours.",
+        "de": "Die Quellen beschreiben traditionelle Erd- und Naturpigmente; es darf nicht angenommen werden, dass jede heutige Praxis ausschließlich natürliche Farben verwendet."
+      },
+      "source_ids": [
+        "SRC-UNESCO-00644",
+        "SRC-TICARET-ENCYCLOPEDIA-2021",
+        "SRC-KTB-ANTALYA-EBRU"
+      ]
+    },
+    {
+      "id": "MAT-03",
+      "name": "Ox-gall / öd / Ochsengalle",
+      "status": "source_recorded",
+      "note": {
+        "tr": "UNESCO ve Kültür Bakanlığı kaynakları geleneksel tariflerde öd kullanımını kaydeder. Bu dosya belirli bir ürünün güvenliği veya güncel kullanım oranı hakkında hüküm vermez.",
+        "en": "UNESCO and Ministry sources record ox-gall in traditional descriptions. This dossier makes no claim about the safety or current concentration of any particular product.",
+        "de": "UNESCO- und Ministeriumsquellen nennen Ochsengalle in traditionellen Beschreibungen. Dieses Dossier trifft keine Aussage zur Sicherheit oder heutigen Konzentration eines bestimmten Produkts."
+      },
+      "source_ids": [
+        "SRC-UNESCO-00644",
+        "SRC-KTB-YAKEGM-EBRU"
+      ]
+    },
+    {
+      "id": "MAT-04",
+      "name": "Paper / kâğıt / Papier",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Bakanlık envanteri emici ve asitsiz kâğıttan söz eder; seçimin teknik ve güncel uygulamaya göre değişimi sahada sorulmalıdır.",
+        "en": "A Ministry source describes absorbent, acid-free paper; variation by technique and current practice remains a field question.",
+        "de": "Eine Ministeriumsquelle beschreibt saugfähiges, säurefreies Papier; Unterschiede je nach Technik und heutiger Praxis müssen vor Ort erfragt werden."
+      },
+      "source_ids": [
+        "SRC-TICARET-ENCYCLOPEDIA-2021"
+      ]
+    },
+    {
+      "id": "TOOL-01",
+      "name": "Tray / tekne / Wanne",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Sıvı yüzeyin tutulduğu sığ kap. Malzeme ve ölçüler atölyeye ve kâğıda göre değişebilir.",
+        "en": "A shallow vessel holding the liquid surface. Material and dimensions may vary by workshop and paper format.",
+        "de": "Ein flaches Gefäß für die Flüssigkeitsoberfläche. Material und Maße können je nach Werkstatt und Papierformat variieren."
+      },
+      "source_ids": [
+        "SRC-TICARET-ENCYCLOPEDIA-2021",
+        "SRC-KTB-ANTALYA-EBRU"
+      ]
+    },
+    {
+      "id": "TOOL-02",
+      "name": "Brushes / fırçalar / Pinsel",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Ansiklopedi bölümü geleneksel fırçalar için at kılı ve gül dalı tanımlar; bütün çağdaş fırçalar için genellenemez.",
+        "en": "The encyclopedia chapter describes horsehair and rose stems for traditional brushes; this should not be generalised to every contemporary brush.",
+        "de": "Das Enzyklopädie-Kapitel beschreibt Rosenzweige und Pferdehaar für traditionelle Pinsel; dies darf nicht auf jeden heutigen Pinsel verallgemeinert werden."
+      },
+      "source_ids": [
+        "SRC-TICARET-ENCYCLOPEDIA-2021"
+      ]
+    },
+    {
+      "id": "TOOL-03",
+      "name": "Comb and stylus / tarak ve biz / Kamm und Stift",
+      "status": "source_recorded",
+      "note": {
+        "tr": "Desen verme aşamasında tekniğe göre kullanılan araçlardır; her kompozisyonda ikisinin birden kullanılması gerekmez.",
+        "en": "Tools used to shape the pattern depending on the technique; both are not necessarily used in every composition.",
+        "de": "Werkzeuge zur Musterbildung je nach Technik; nicht beide müssen in jeder Komposition verwendet werden."
+      },
+      "source_ids": [
+        "SRC-TICARET-ENCYCLOPEDIA-2021",
+        "SRC-KTB-ANTALYA-EBRU"
+      ]
+    }
+  ],
+  "technique_families_source_recorded": [
+    {
+      "name": "Battal",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Gelgit",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Taraklı",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Hatip",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Bülbül yuvası",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Çiçekli",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Hafif",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Şal",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Akkâse",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Yazılı",
+      "status": "source_recorded"
+    },
+    {
+      "name": "Kumlu",
+      "status": "source_recorded"
+    }
+  ],
+  "labour_and_transmission": {
+    "transmission": {
+      "tr": "UNESCO ve Bakanlık açıklamaları sözlü aktarımı ve usta-çırak ilişkisi içindeki uygulamalı eğitimi vurgular. UNESCO temel beceri kazanımını en az iki yıl olarak bildirir; bu süre her öğrenen için garanti veya evrensel ölçü değildir.",
+      "en": "UNESCO and Ministry descriptions emphasise oral transmission and practical learning within master-apprentice relationships. UNESCO reports at least two years to gain basic skills; this is not a guarantee or universal duration for every learner.",
+      "de": "UNESCO- und Ministeriumsquellen betonen mündliche Weitergabe und praktische Ausbildung im Meister-Lehrling-Verhältnis. UNESCO nennt mindestens zwei Jahre bis zu grundlegenden Fertigkeiten; dies ist keine Garantie und keine universelle Dauer für alle Lernenden."
+    },
+    "roles_source_recorded": [
+      "Ebru artists / practitioners",
+      "Apprentices",
+      "People practising as a leisure activity or profession"
+    ],
+    "working_time": "not_recorded",
+    "compensation_or_price": "not_recorded",
+    "labour_conditions": "not_recorded",
+    "current_market_status": "not_researched",
+    "source_ids": [
+      "SRC-UNESCO-00644",
+      "SRC-KTB-YAKEGM-EBRU"
+    ]
+  },
+  "historical_context": {
+    "tr": "Ebru kâğıdı kitap ciltlerinde yan kâğıdı, hat ve belge bezemesi gibi işlevlerle ilişkilendirilir. Erken köken ve yayılma güzergâhı konusunda kaynak anlatımları aynı değildir; bu dosya tek bir kesin başlangıç tarihi veya tek bir doğum yeri ileri sürmez.",
+    "en": "Ebru papers are associated with bookbinding endpapers, calligraphic backgrounds and document decoration. Sources do not give one consistent account of early origins and routes; this dossier does not assert a single definitive start date or birthplace.",
+    "de": "Ebru-Papiere werden mit Vorsatzpapieren in Bucheinbänden, kalligraphischen Hintergründen und Dokumentverzierungen verbunden. Die Quellen bieten keine einheitliche Darstellung der frühen Ursprünge und Wege; dieses Dossier behauptet weder ein einziges sicheres Anfangsdatum noch einen eindeutigen Ursprungsort."
+  },
+  "claims": [
+    {
+      "claim_id": "CLM-EBRU-001",
+      "statement": {
+        "tr": "Ebru, pigmentlerin hazırlanmış bir sıvı yüzeyinde serpilmesi veya fırçayla uygulanması ve desenin kâğıda aktarılmasıyla tanımlanır.",
+        "en": "Ebru is described as applying or sprinkling pigments on a prepared liquid surface and transferring the resulting pattern to paper.",
+        "de": "Ebru wird als Auftragen oder Sprenkeln von Pigmenten auf eine vorbereitete Flüssigkeitsoberfläche mit anschließender Übertragung des Musters auf Papier beschrieben."
+      },
+      "claim_status": "cross_checked",
+      "evidence_source_ids": [
+        "SRC-UNESCO-00644",
+        "SRC-KTB-YAKEGM-EBRU",
+        "SRC-KTB-ANTALYA-EBRU"
+      ]
+    },
+    {
+      "claim_id": "CLM-EBRU-002",
+      "statement": {
+        "tr": "Kitre gibi kıvamlaştırıcılar ve öd, geleneksel ebru tariflerinde yer alır; malzeme seçimi ve oranlar her uygulama için aynı kabul edilmemelidir.",
+        "en": "Thickeners such as kitre and ox-gall appear in traditional ebru descriptions; ingredients and proportions should not be assumed identical in every practice.",
+        "de": "Verdickungsmittel wie Kitre und Ochsengalle kommen in traditionellen Ebru-Beschreibungen vor; Zutaten und Mengenverhältnisse dürfen nicht für jede Praxis als identisch angenommen werden."
+      },
+      "claim_status": "cross_checked",
+      "evidence_source_ids": [
+        "SRC-KTB-YAKEGM-EBRU",
+        "SRC-TICARET-ENCYCLOPEDIA-2021"
+      ]
+    },
+    {
+      "claim_id": "CLM-EBRU-003",
+      "statement": {
+        "tr": "Ebru tarihsel olarak kitap ciltleri, hat ve kâğıt bezemesiyle ilişkilidir.",
+        "en": "Ebru is historically associated with bookbinding, calligraphy and paper decoration.",
+        "de": "Ebru ist historisch mit Buchbindung, Kalligraphie und Papierverzierung verbunden."
+      },
+      "claim_status": "cross_checked",
+      "evidence_source_ids": [
+        "SRC-UNESCO-00644",
+        "SRC-TICARET-ENCYCLOPEDIA-2021"
+      ]
+    },
+    {
+      "claim_id": "CLM-EBRU-004",
+      "statement": {
+        "tr": "Bilgi aktarımı sözlü ve uygulamalı usta-çırak ilişkileriyle sürdürülür.",
+        "en": "Knowledge is transmitted orally and through practical master-apprentice relationships.",
+        "de": "Wissen wird mündlich und durch praktische Meister-Lehrling-Beziehungen weitergegeben."
+      },
+      "claim_status": "cross_checked",
+      "evidence_source_ids": [
+        "SRC-UNESCO-00644",
+        "SRC-KTB-YAKEGM-EBRU"
+      ]
+    },
+    {
+      "claim_id": "CLM-EBRU-005",
+      "statement": {
+        "tr": "Ebrunun erken kökeni ve tarihsel güzergâhı tek bir kesin anlatımla doğrulanmış değildir.",
+        "en": "The early origins and historical route of ebru are not established by one definitive account.",
+        "de": "Die frühen Ursprünge und historischen Wege des Ebru sind nicht durch eine einzige eindeutige Darstellung belegt."
+      },
+      "claim_status": "cross_checked",
+      "reviewer_note": {
+        "tr": "Kültür Bakanlığı sayfası 13. yüzyılda Orta Asya'dan Anadolu'ya yayılma anlatısını verirken, akademik ansiklopedi bölümü doğuş zamanı ve ülkesinin kesin bilinmediğini; farklı etimoloji ve güzergâh görüşleri bulunduğunu belirtir. Bu nedenle kesin köken iddiası kullanılmadı.",
+        "en": "A Ministry page gives a 13th-century Central Asia-to-Anatolia account, while the encyclopedia chapter says the precise time and country of origin are not known and records differing etymological and route hypotheses. No definitive origin claim is therefore made.",
+        "de": "Eine Ministeriumsseite nennt eine Verbreitung aus Zentralasien nach Anatolien im 13. Jahrhundert; das Enzyklopädie-Kapitel erklärt dagegen, dass genaue Zeit und Land des Ursprungs unbekannt sind, und dokumentiert unterschiedliche etymologische und geografische Hypothesen. Daher wird keine definitive Ursprungsaussage getroffen."
+      },
+      "evidence_source_ids": [
+        "SRC-KTB-YAKEGM-EBRU",
+        "SRC-TICARET-ENCYCLOPEDIA-2021"
+      ]
+    },
+    {
+      "claim_id": "CLM-EBRU-006",
+      "statement": {
+        "tr": "Ebru, 2014 yılında UNESCO İnsanlığın Somut Olmayan Kültürel Mirası Temsilî Listesi'ne kaydedilmiştir.",
+        "en": "Ebru was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2014.",
+        "de": "Ebru wurde 2014 in die Repräsentative Liste des immateriellen Kulturerbes der Menschheit der UNESCO aufgenommen."
+      },
+      "claim_status": "source_recorded",
+      "evidence_source_ids": [
+        "SRC-UNESCO-00644"
+      ]
+    },
+    {
+      "claim_id": "CLM-EBRU-007",
+      "statement": {
+        "tr": "UNESCO kaydı tek tek ustaları, atölyeleri, eserleri, ürün menşeini veya satış yetkisini doğrulamaz.",
+        "en": "The UNESCO inscription does not verify individual makers, workshops, objects, product provenance or permission to sell.",
+        "de": "Die UNESCO-Eintragung bestätigt weder einzelne Hersteller noch Werkstätten, Objekte, Produktherkunft oder Verkaufsberechtigungen."
+      },
+      "claim_status": "source_recorded",
+      "reviewer_note": {
+        "tr": "Bu, UNESCO kaydının kapsamından çıkarılan sınırlılık notudur; üretici/ürün doğrulaması ayrı bir kanıt süreci gerektirir.",
+        "en": "This is a scope limitation derived from what the UNESCO entry recognises; maker and product verification require a separate evidence process.",
+        "de": "Dies ist eine Begrenzung des Geltungsbereichs der UNESCO-Eintragung; die Prüfung von Herstellern und Produkten erfordert ein gesondertes Nachweisverfahren."
+      },
+      "evidence_source_ids": [
+        "SRC-UNESCO-00644"
+      ]
+    },
+    {
+      "claim_id": "CLM-EBRU-008",
+      "statement": {
+        "tr": "Bugün belirli bir şehirde kullanılan malzeme reçeteleri, atölye iş bölümü, üretim süresi, ücret ve satış fiyatı bu dosyada doğrulanmış değildir.",
+        "en": "Current material recipes, workshop role allocation, production time, wages and sale prices in any particular city have not been verified in this dossier.",
+        "de": "Aktuelle Materialrezepturen, Aufgabenverteilung in Werkstätten, Produktionszeiten, Löhne und Verkaufspreise in einer bestimmten Stadt wurden in diesem Dossier nicht verifiziert."
+      },
+      "claim_status": "unverified",
+      "evidence_source_ids": []
+    }
+  ],
+  "fieldwork_questions": [
+    {
+      "id": "FWQ-01",
+      "tr": "Bu uygulayıcı hangi ebru türlerini üretiyor; yerel adlar ve teknik ayrımlar neler?",
+      "en": "Which ebru forms does this practitioner make, and what local names or technical distinctions are used?",
+      "de": "Welche Ebru-Varianten stellt diese praktizierende Person her, und welche lokalen Bezeichnungen oder technischen Unterscheidungen werden verwendet?"
+    },
+    {
+      "id": "FWQ-02",
+      "tr": "Tekne sıvısı hangi malzemelerle, hangi gerekçeyle hazırlanıyor; reçete kişiye veya bölgeye göre değişiyor mu?",
+      "en": "Which materials are used to prepare the bath, why are they chosen, and does the recipe vary by practitioner or region?",
+      "de": "Mit welchen Materialien und aus welchen Gründen wird das Bad vorbereitet, und variiert das Rezept je nach Person oder Region?"
+    },
+    {
+      "id": "FWQ-03",
+      "tr": "Pigmentlerin kaynağı, hazırlanması ve güvenli kullanımına ilişkin hangi bilgiler belgelenebilir?",
+      "en": "What can be documented about pigment sourcing, preparation and safe handling?",
+      "de": "Welche Informationen zu Pigmentherkunft, Vorbereitung und sicherem Umgang lassen sich dokumentieren?"
+    },
+    {
+      "id": "FWQ-04",
+      "tr": "Kâğıt türü, emicilik, yüzey hazırlığı ve kurutma uygulamada nasıl seçiliyor?",
+      "en": "How are paper type, absorbency, surface preparation and drying selected in practice?",
+      "de": "Wie werden Papiersorte, Saugfähigkeit, Oberflächenvorbereitung und Trocknung in der Praxis ausgewählt?"
+    },
+    {
+      "id": "FWQ-05",
+      "tr": "Bir çalışmanın hazırlık, desen, aktarım ve kurutma aşamaları ne kadar sürüyor; tekrar deneme ve fire nasıl kaydediliyor?",
+      "en": "How long do preparation, patterning, transfer and drying take, and how are retries or failed sheets recorded?",
+      "de": "Wie lange dauern Vorbereitung, Musterbildung, Übertragung und Trocknung, und wie werden Wiederholungen oder Fehlversuche dokumentiert?"
+    },
+    {
+      "id": "FWQ-06",
+      "tr": "Usta-çırak aktarımında hangi görevler veriliyor; hangi bilgi yalnızca gözlemle öğreniliyor?",
+      "en": "Which tasks are assigned in master-apprentice learning, and which knowledge is learned mainly through observation?",
+      "de": "Welche Aufgaben werden in der Meister-Lehrling-Ausbildung übertragen, und welches Wissen wird hauptsächlich durch Beobachtung gelernt?"
+    },
+    {
+      "id": "FWQ-07",
+      "tr": "Hazırlık, araç yapımı ve kâğıt üretimi emeği toplam çalışma süresinin ne kadarını oluşturuyor?",
+      "en": "How much of total working time is spent on preparation, tool-making and paper selection or preparation?",
+      "de": "Welchen Anteil der gesamten Arbeitszeit beanspruchen Vorbereitung, Werkzeugherstellung und Auswahl oder Vorbereitung des Papiers?"
+    },
+    {
+      "id": "FWQ-08",
+      "tr": "Fotoğraf, ses, röportaj ve atölye adı için ayrı ayrı hangi yayın izni veriliyor?",
+      "en": "What separate permissions are granted for photographs, audio, interviews and the workshop name?",
+      "de": "Welche gesonderten Zustimmungen werden für Fotos, Audio, Interviews und den Werkstattnamen erteilt?"
+    }
+  ],
+  "labour_and_economy": {
+    "status": "not_collected",
+    "note": {
+      "tr": "Bu ilk dosyada usta ücreti, ürün fiyatı, üretim kapasitesi, sipariş hacmi veya gelir iddiası yer almaz. Bunlar yalnızca açık rıza ve kaynakla sonraki saha çalışmasında belgelenebilir.",
+      "en": "This first dossier contains no claims about maker wages, product prices, production capacity, order volume or income. These can only be documented in later fieldwork with consent and evidence.",
+      "de": "Dieses erste Dossier enthält keine Angaben zu Löhnen, Produktpreisen, Produktionskapazität, Auftragsvolumen oder Einkommen. Solche Angaben können nur in einer späteren Feldforschung mit Zustimmung und Belegen dokumentiert werden."
+    }
+  },
+  "media": [],
+  "consent": {
+    "identifiable_person_or_workshop_included": false,
+    "interview_consent": "not_applicable_no_interview",
+    "name_publication_consent": "not_applicable_no_person_named",
+    "image_or_audio_publication_consent": "not_applicable_no_media_reproduced",
+    "scope_and_withdrawal_explained": false,
+    "evidence_reference": null
+  },
+  "review": {
+    "review_status": "desk_research_sources_cross_checked",
+    "independent_field_verification": false,
+    "reviewer": "Anatolian Atlas editorial workflow",
+    "review_date": "2026-12-20",
+    "publication_approved": true,
+    "approval_scope": "Anonymous tradition-level summary of public sources only; no personal, workshop or product claims.",
+    "open_questions": [
+      "Complete a consent-led field observation with a practitioner before adding local or person-specific information."
+    ]
+  },
+  "source_register": [
+    {
+      "source_id": "SRC-UNESCO-00644",
+      "source_type": "unesco_intangible_heritage_entry",
+      "title": "Ebru, Turkish art of marbling (No. 00644)",
+      "author_or_publisher": "UNESCO Intangible Cultural Heritage",
+      "publication_or_inscription_date": "2014",
+      "url": "https://ich.unesco.org/en/RL/ebru-turkish-art-of-marbling-00644",
+      "access_date": "2026-12-20",
+      "rights_status": "UNESCO entry; no images copied into this record",
+      "supports_claim_ids": [
+        "CLM-EBRU-001",
+        "CLM-EBRU-003",
+        "CLM-EBRU-004",
+        "CLM-EBRU-006",
+        "CLM-EBRU-007"
+      ]
+    },
+    {
+      "source_id": "SRC-KTB-YAKEGM-EBRU",
+      "source_type": "government_cultural_heritage_inventory",
+      "title": "Ebru: Turkish Art of Marbling",
+      "author_or_publisher": "Republic of Türkiye Ministry of Culture and Tourism, General Directorate of Living Heritage and Cultural Activities",
+      "publication_or_capture_date": null,
+      "url": "https://yakegm.ktb.gov.tr/TR-345124/ebru-turkish-art-of-marbling.html",
+      "access_date": "2026-12-20",
+      "rights_status": "Official explanatory web page; paraphrased, no page images copied",
+      "supports_claim_ids": [
+        "CLM-EBRU-001",
+        "CLM-EBRU-002",
+        "CLM-EBRU-004",
+        "CLM-EBRU-005"
+      ]
+    },
+    {
+      "source_id": "SRC-KTB-ANTALYA-EBRU",
+      "source_type": "provincial_government_craft_description",
+      "title": "Ebru",
+      "author_or_publisher": "Republic of Türkiye Ministry of Culture and Tourism, Antalya Provincial Directorate",
+      "publication_or_capture_date": null,
+      "url": "https://antalya.ktb.gov.tr/TR-67394/ebru.html",
+      "access_date": "2026-12-20",
+      "rights_status": "Official explanatory web page; paraphrased, no page images copied",
+      "supports_claim_ids": [
+        "CLM-EBRU-001",
+        "CLM-EBRU-002"
+      ]
+    },
+    {
+      "source_id": "SRC-TICARET-ENCYCLOPEDIA-2021",
+      "source_type": "government_published_academic_encyclopedia_chapter",
+      "title": "Ebru Sanatkârlığı / Marbling Craftsmanship",
+      "authors": "Pınar Toktaş and Aslı Seda Akbaş",
+      "publisher": "Republic of Türkiye Ministry of Trade, General Directorate of Tradesmen, Artisans and Cooperatives",
+      "publication_date": "2021",
+      "page_reference": "Geleneksel Meslekler Ansiklopedisi, Vol. 1, printed pages 351–354 and following chapter sections",
+      "url": "https://esnafkoop.ticaret.gov.tr/data/62307e0c13b8760724b36669/d14084deff1ab0b78b18b3ae96fd9cdc.pdf",
+      "access_date": "2026-12-20",
+      "rights_status": "Government publication; text is paraphrased, no PDF images or long text reproduced",
+      "supports_claim_ids": [
+        "CLM-EBRU-002",
+        "CLM-EBRU-003",
+        "CLM-EBRU-005"
+      ]
+    }
+  ],
+  "publication_note": {
+    "tr": "Bu dosya gerçek bir usta veya atölye portresi değildir. Kurumsal kaynaklardan oluşturulmuş, saha çalışmasına hazırlık niteliğinde anonim bir gelenek kaydıdır.",
+    "en": "This is not a profile of a real maker or workshop. It is an anonymous tradition-level baseline compiled from institutional sources before fieldwork.",
+    "de": "Dies ist kein Porträt einer realen herstellenden Person oder Werkstatt. Es handelt sich um eine anonyme, aus institutionellen Quellen zusammengestellte Grundlagenakte vor der Feldforschung."
+  }
+}

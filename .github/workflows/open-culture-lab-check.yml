@@ -1,0 +1,371 @@
+name: Anatolian Atlas content validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "anatolian-atlas/crafts.html"
+      - "anatolian-atlas/crafts-data.json"
+      - "anatolian-atlas/heritage-register.html"
+      - "anatolian-atlas/heritage-register-en.html"
+      - "anatolian-atlas/heritage-register-de.html"
+      - "anatolian-atlas/heritage-register.js"
+      - "anatolian-atlas/fieldwork-protocol.html"
+      - "anatolian-atlas/fieldwork-protocol-en.html"
+      - "anatolian-atlas/fieldwork-protocol-de.html"
+      - "anatolian-atlas/field-record-template.json"
+      - "anatolian-atlas/field-capture.html"
+      - "anatolian-atlas/field-capture.js"
+      - "anatolian-atlas/evidence-register.html"
+      - "anatolian-atlas/evidence-registry.js"
+      - "anatolian-atlas/evidence-registry-data.json"
+      - "anatolian-atlas/schemas/evidence-registry.schema.json"
+      - "anatolian-atlas/EVIDENCE-MODEL.md"
+      - "anatolian-atlas/field-records/AA-FIELD-EBRU-001.json"
+      - "anatolian-atlas/field-record-ebru.html"
+      - "anatolian-atlas/field-record-ebru-en.html"
+      - "anatolian-atlas/field-record-ebru-de.html"
+      - "anatolian-atlas/field-records/AA-FIELD-CINI-001.json"
+      - "anatolian-atlas/field-record-cini.html"
+      - "anatolian-atlas/field-record-cini-en.html"
+      - "anatolian-atlas/field-record-cini-de.html"
+      - "sitemap.xml"
+      - "anatolian-atlas/heritage-register-data.json"
+      - "anatolian-atlas/index.html"
+      - "anatolian-atlas/de.html"
+      - "anatolian-atlas/tr.html"
+      - "anatolian-atlas/open-lab.html"
+      - "anatolian-atlas/open-lab-en.html"
+      - "anatolian-atlas/open-lab-de.html"
+      - "anatolian-atlas/open-lab.js"
+      - "anatolian-atlas/open-lab-assistant.js"
+      - "anatolian-atlas/OPEN_CULTURE_LAB.md"
+      - ".github/workflows/open-culture-lab-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: |
+          node --check anatolian-atlas/open-lab.js
+          node --check anatolian-atlas/open-lab-assistant.js
+          node --check anatolian-atlas/heritage-register.js
+          node --check anatolian-atlas/field-capture.js
+          node --check anatolian-atlas/evidence-registry.js
+
+      - name: Validate craft data and UNESCO scope
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("anatolian-atlas/crafts-data.json").read_text(encoding="utf-8"))
+          assert data["schema"] == "anatolian-atlas-multicraft-catalog-v1"
+          assert len(data["crafts"]) == 14, "Expected 14 craft families"
+          assert data["sourceAuditDate"] == "2026-12-20"
+          assert set(data["sourceAuditNote"]) == {"en", "de", "tr"}
+          page = Path("anatolian-atlas/crafts.html").read_text(encoding="utf-8")
+          assert 'id="source-audit-note"' in page
+          assert 'data?.sourceAuditNote?.[lang]' in page
+          records = [item for craft in data["crafts"] for item in craft.get("unesco", [])]
+          assert len(records) == 12, "Expected 12 UNESCO references"
+          for craft in data["crafts"]:
+              for language in ("en", "de", "tr"):
+                  assert craft["name"].get(language)
+                  assert craft["intro"].get(language)
+                  assert craft["note"].get(language)
+                  assert craft["proof"].get(language)
+              for item in craft.get("unesco", []):
+                  assert item["url"].startswith("https://ich.unesco.org/en/")
+                  assert set(item["scopeText"]) == {"en", "de", "tr"}
+                  assert all(item["scopeText"].get(language) for language in ("en", "de", "tr"))
+          by_key = {item["key"]: item for item in records}
+          assert by_key["unesco_ebru_2014"]["url"].endswith("/traditional-turkish-art-of-ebru-00644")
+          assert by_key["unesco_tezhip_2023"]["url"].endswith("/art-of-illumination-t-zhib-tazhib-zarhalkori-tezhip-naqqoshlik-01981")
+          assert "/USL/" in by_key["unesco_ahlat_stone_2022"]["url"]
+          assert by_key["unesco_felt_2026"]["year"] == 2026
+          for country in ("Azerbaijan", "Iran", "Kazakhstan", "Kyrgyzstan", "Mongolia", "Tajikistan", "Türkiye", "Uzbekistan"):
+              assert country in by_key["unesco_felt_2026"]["scope"]
+          assert by_key["unesco_antep_isi_2025"]["url"].endswith("/antep-i-drawn-thread-embroidery-of-gaziantep-02294")
+          assert "not certify" in by_key["unesco_cini_2016"]["scope"]
+          print("PASS: 14 craft families")
+          print("PASS: 12 UNESCO references with EN/DE/TR scope notes")
+          print("PASS: 2026 felt record correctly represented as an eight-country inscription")
+          print("PASS: Ebru, Antep İşi and Ahlat source paths")
+          PY
+
+
+      - name: Validate published UNESCO register
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("anatolian-atlas/heritage-register-data.json").read_text(encoding="utf-8"))
+          assert data["schema"] == "anatolian-atlas-unesco-register-v1"
+          assert data["audit_date"] == "2026-12-20"
+          assert len(data["records"]) == 12
+          ids = set()
+          for record in data["records"]:
+              assert record["id"] not in ids
+              ids.add(record["id"])
+              assert record["url"].startswith("https://ich.unesco.org/")
+              assert record["kind"] in ("representative", "urgent")
+              assert len(record["countries"]) >= 1
+              for language in ("tr", "en", "de"):
+                  assert record["title"].get(language)
+                  assert record["summary"].get(language)
+                  assert record["scope"].get(language)
+          assert sum(1 for r in data["records"] if r["kind"] == "urgent") == 1
+          page = Path("anatolian-atlas/heritage-register.html").read_text(encoding="utf-8")
+          assert "reg-grid" in page and "heritage-register.js" in page
+          for language, filename in (("en", "heritage-register-en.html"), ("de", "heritage-register-de.html"), ("tr", "heritage-register.html")):
+              html = Path("anatolian-atlas/" + filename).read_text(encoding="utf-8")
+              assert f'<html lang="{language}">' in html
+              assert html.count('class="reg-card"') == 12
+              assert "heritage-register.js" in html
+          assert "heritage-register.js" in Path("anatolian-atlas/heritage-register.html").read_text(encoding="utf-8")
+          for record in data["records"]:
+              assert record["id"] in page
+              assert record["url"] in page
+          assert all(x in page for x in ('href="heritage-register.html"', 'href="heritage-register-en.html"', 'href="heritage-register-de.html"'))
+          for language in ("en", "de", "tr"):
+              home = Path(f"anatolian-atlas/{'index.html' if language == 'en' else 'de.html' if language == 'de' else 'tr.html'}").read_text(encoding="utf-8")
+              assert f'href="{("heritage-register-en.html" if language == "en" else "heritage-register-de.html" if language == "de" else "heritage-register.html")}"' in home
+          print("PASS: 12 unique UNESCO heritage entries")
+          print("PASS: TR/EN/DE titles, summaries and scope statements")
+          assert "heritage-register-en.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          assert "heritage-register-de.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          template = json.loads(Path("anatolian-atlas/field-record-template.json").read_text(encoding="utf-8"))
+          assert template["schema"] == "anatolian-atlas-field-record-template-v1"
+          assert template["status"] == "draft"
+          assert template["review"]["publication_approved"] is False
+          assert "government_id" in template["data_minimisation"]["forbidden_by_default"]
+          for language, filename in (("tr", "fieldwork-protocol.html"), ("en", "fieldwork-protocol-en.html"), ("de", "fieldwork-protocol-de.html")):
+              protocol = Path("anatolian-atlas/" + filename).read_text(encoding="utf-8")
+              assert f'<html lang="{language}">' in protocol
+              assert "field-record-template.json" in protocol
+              if language == "tr":
+                  assert "Bu, kontrollü araştırma sürecinde" in protocol
+              if language == "en":
+                  assert "A blank JSON record to copy and adapt" in protocol
+              if language == "de":
+                  assert "Eine leere JSON-Vorlage" in protocol
+              assert "JSON format, ready to copy" not in protocol
+              consent_marker = {"tr": "izin", "en": "consent", "de": "zustimmung"}[language]
+              assert consent_marker in protocol.lower()
+              assert "not_requested" not in protocol
+              assert filename in Path("sitemap.xml").read_text(encoding="utf-8")
+          record = json.loads(Path("anatolian-atlas/field-records/AA-FIELD-EBRU-001.json").read_text(encoding="utf-8"))
+          assert record["schema"] == "anatolian-atlas-field-record-v1"
+          assert record["record_id"] == "AA-FIELD-EBRU-001"
+          assert record["craft_family_id"] == "AA-C07"
+          assert len(record["claims"]) == 8
+          assert len(record["source_register"]) == 4
+          assert len(record["fieldwork_questions"]) == 8
+          assert record["evidence_limits"]["field_visit_completed"] is False
+          assert record["evidence_limits"]["maker_verified"] is False
+          assert record["evidence_limits"]["workshop_verified"] is False
+          assert record["evidence_limits"]["product_stock_or_price_verified"] is False
+          source_ids = {source["source_id"] for source in record["source_register"]}
+          for claim in record["claims"]:
+              assert set(claim["evidence_source_ids"]).issubset(source_ids)
+              for language in ("tr", "en", "de"):
+                  assert claim["statement"].get(language)
+          for language, filename, badge in (
+              ("tr", "field-record-ebru.html", "SAHA DOĞRULAMASI YOK"),
+              ("en", "field-record-ebru-en.html", "NO FIELD VERIFICATION"),
+              ("de", "field-record-ebru-de.html", "KEINE FELDVERIFIZIERUNG")
+          ):
+              case_page = Path("anatolian-atlas/" + filename).read_text(encoding="utf-8")
+              assert f'<html lang="{language}">' in case_page
+              assert "AA-FIELD-EBRU-001" in case_page
+              assert badge in case_page
+              assert "field-records/AA-FIELD-EBRU-001.json" in case_page
+              assert filename in Path("sitemap.xml").read_text(encoding="utf-8")
+          print("PASS: Ebru pre-fieldwork record has 8 claims, 4 source records and 8 field questions")
+          print("PASS: no field visit, maker or workshop verification is falsely claimed")
+          print("PASS: TR/EN/DE record pages and sitemap")
+          cini = json.loads(Path("anatolian-atlas/field-records/AA-FIELD-CINI-001.json").read_text(encoding="utf-8"))
+          assert cini["schema"] == "anatolian-atlas-field-record-v1"
+          assert cini["record_id"] == "AA-FIELD-CINI-001"
+          assert cini["craft_family_id"] == "AA-C01"
+          assert len(cini["claims"]) == 8
+          assert len(cini["source_register"]) == 6
+          assert len(cini["fieldwork_questions"]) == 8
+          assert cini["evidence_limits"]["field_visit_completed"] is False
+          assert cini["evidence_limits"]["practitioner_interview_completed"] is False
+          assert cini["evidence_limits"]["workshop_verified"] is False
+          assert cini["evidence_limits"]["maker_verified"] is False
+          assert cini["evidence_limits"]["commercial_authorisation_verified"] is False
+          assert cini["review"]["independent_field_verification"] is False
+          for language, filename, badge in (
+              ("tr", "field-record-cini.html", "SAHA DOĞRULAMASI YOK"),
+              ("en", "field-record-cini-en.html", "NO FIELD VERIFICATION"),
+              ("de", "field-record-cini-de.html", "KEINE FELDVERIFIZIERUNG")
+          ):
+              cini_page = Path("anatolian-atlas/" + filename).read_text(encoding="utf-8")
+              assert f'<html lang="{language}">' in cini_page
+              assert "AA-FIELD-CINI-001" in cini_page
+              assert badge in cini_page
+              assert "field-records/AA-FIELD-CINI-001.json" in cini_page
+              assert filename in Path("sitemap.xml").read_text(encoding="utf-8")
+          catalogue = Path("anatolian-atlas/crafts.html").read_text(encoding="utf-8")
+          assert 'id="cini-record-link"' in catalogue
+          assert 'cini-record-link").textContent' in catalogue
+          print("PASS: Çini pre-fieldwork record has 8 claims, 6 sources and 8 field questions")
+          print("PASS: no field visit, maker or workshop verification is falsely claimed")
+          print("PASS: TR/EN/DE Çini pages, catalogue link and sitemap")
+          assert "heritage-register.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          print("PASS: 12 UNESCO entries are statically rendered in TR/EN/DE")
+          print("PASS: filter script, home navigation and sitemap")
+          print("PASS: three-language fieldwork protocol and consent-first blank record template")
+          PY
+
+      - name: Validate privacy-first field capture tool
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("anatolian-atlas/field-capture.html").read_text(encoding="utf-8")
+          js = Path("anatolian-atlas/field-capture.js").read_text(encoding="utf-8")
+          assert "connect-src 'none'" in html and "form-action 'none'" in html
+          assert 'src="./field-capture.js"' in html
+          assert "localStorage" not in js and "sessionStorage" not in js
+          assert "XMLHttpRequest" not in js and "sendBeacon" not in js
+          assert "fetch(" not in js
+          assert "anatolian-atlas-field-note-private-v1" in js
+          assert "freeTextWarning" in html and "not automatically screened" in js and "nicht automatisch auf personenbezogene Daten geprüft" in js
+          assert "anatolian-atlas-public-field-draft-v1" in js
+          assert all(code in js for code in ("craftLabels={", "AA-C07 · Ebru (paper marbling)", "AA-C07 · Ebru (Papiermarmorierung)"))
+          assert "publication_approved:false" in js
+          for flag in ("scope","withdrawal","notesConsent","interviewConsent","nameConsent","workshopConsent","placeConsent","quoteConsent","imageConsent","audioConsent","labourConsent","provenanceConsent","commerceConsent"):
+              tag = re.search(r'<input type="checkbox" id="' + flag + r'"[^>]*>', html)
+              assert tag and "checked" not in tag.group(0), f"{flag} must default to false"
+          for forbidden in ("government_id","private_home_address","personal_phone","bank_details"):
+              assert forbidden not in html
+          for filename,link in (("fieldwork-protocol.html","field-capture.html?lang=tr"),("fieldwork-protocol-en.html","field-capture.html?lang=en"),("fieldwork-protocol-de.html","field-capture.html?lang=de")):
+              assert link in Path("anatolian-atlas/"+filename).read_text(encoding="utf-8")
+          for filename in ("index.html","tr.html","de.html"):
+              assert "field-capture.html?lang=" in Path("anatolian-atlas/"+filename).read_text(encoding="utf-8")
+          assert "field-capture.html" in Path("sitemap.xml").read_text(encoding="utf-8")
+          print("PASS: capture tool uses a restrictive no-network CSP")
+          print("PASS: no local/session storage or network submission APIs")
+          print("PASS: all publication permissions default to false")
+          print("PASS: private note and permission-filtered public draft are separate")
+          print("PASS: public draft never receives automatic publication approval")
+          print("PASS: TR/EN/DE protocol, homepage navigation and sitemap")
+          PY
+
+      - name: Validate Atlas evidence graph and provenance model
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("anatolian-atlas")
+          registry = json.loads((root / "evidence-registry-data.json").read_text(encoding="utf-8"))
+          schema = json.loads((root / "schemas/evidence-registry.schema.json").read_text(encoding="utf-8"))
+          assert registry["schema"] == "anatolian-atlas-evidence-registry-v1"
+          assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+          assert schema["properties"]["schema"]["const"] == registry["schema"]
+          assert len(registry["craft_families"]) == 2
+          assert len(registry["field_records"]) == 2
+          assert len(registry["sources"]) == 10
+          assert registry["maker_records"] == [], "Do not invent maker records"
+          assert registry["object_passports"] == [], "Do not invent object passports"
+          records = {
+              "AA-FIELD-EBRU-001": json.loads((root / "field-records/AA-FIELD-EBRU-001.json").read_text(encoding="utf-8")),
+              "AA-FIELD-CINI-001": json.loads((root / "field-records/AA-FIELD-CINI-001.json").read_text(encoding="utf-8"))
+          }
+          for summary in registry["field_records"]:
+              source = records[summary["id"]]
+              assert summary["craft_family_id"] == source["craft_family_id"]
+              assert summary["claim_count"] == len(source["claims"])
+              assert summary["source_count"] == len(source["source_register"])
+              assert summary["fieldwork_question_count"] == len(source["fieldwork_questions"])
+              statuses = {}
+              for claim in source["claims"]:
+                  statuses[claim["claim_status"]] = statuses.get(claim["claim_status"], 0) + 1
+              assert summary["claim_status_counts"] == statuses
+              assert summary["source_ids"] == [x["source_id"] for x in source["source_register"]]
+              for key in ("field_visit_completed", "practitioner_interview_completed", "workshop_verified", "maker_verified", "specific_object_provenance_verified", "product_stock_or_price_verified", "commercial_authorisation_verified"):
+                  assert source["evidence_limits"][key] is False
+          nodes = {
+              "craft_family": {x["id"] for x in registry["craft_families"]},
+              "field_record": {x["id"] for x in registry["field_records"]},
+              "source": {x["id"] for x in registry["sources"]},
+              "maker": {x["maker_id"] for x in registry["maker_records"]},
+              "object_passport": {x["object_id"] for x in registry["object_passports"]}
+          }
+          for edge in registry["relationships"]:
+              assert edge["from_id"] in nodes[edge["from_type"]], f"Missing graph source node: {edge}"
+              assert edge["to_id"] in nodes[edge["to_type"]], f"Missing graph target node: {edge}"
+              assert edge["evidence_status"] != "unverified"
+          for craft in registry["craft_families"]:
+              assert craft["field_record_id"] in nodes["field_record"]
+              assert not craft["maker_record_ids"] and not craft["object_passport_ids"]
+          page = (root / "evidence-register.html").read_text(encoding="utf-8")
+          script = (root / "evidence-registry.js").read_text(encoding="utf-8")
+          assert '<html lang="tr">' in page and "evidence-registry.js" in page
+          assert "evidence-registry-data.json" in script
+          assert 'id="evidence-register-link"' in (root / "crafts.html").read_text(encoding="utf-8")
+          assert "evidenceRegistry:" in (root / "crafts.html").read_text(encoding="utf-8")
+          for filename in ("index.html","tr.html","de.html"):
+              assert "evidence-register.html?lang=" in (root / filename).read_text(encoding="utf-8")
+          assert "evidence-register.html?lang=tr" in Path("sitemap.xml").read_text(encoding="utf-8")
+          doc = (root / "EVIDENCE-MODEL.md").read_text(encoding="utf-8")
+          assert "Private notes" in doc or "Private field notes" in doc
+          assert "not automatically" in doc
+          print("PASS: Ebru and Çini graph summaries match source JSON")
+          print("PASS: all 12 graph relationships resolve to real nodes")
+          print("PASS: maker and object collections remain empty, not fabricated")
+          print("PASS: fieldwork, provenance and sales limits remain explicit")
+          print("PASS: evidence graph, catalogue and three homepages are linked")
+          print("PASS: maker/object model and safe publication process documented")
+          PY
+
+      - name: Validate public integrations and licence guardrails
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          html = Path("anatolian-atlas/open-lab.html").read_text(encoding="utf-8")
+          en_html = Path("anatolian-atlas/open-lab-en.html").read_text(encoding="utf-8")
+          de_html = Path("anatolian-atlas/open-lab-de.html").read_text(encoding="utf-8")
+          js = Path("anatolian-atlas/open-lab.js").read_text(encoding="utf-8")
+          assistant = Path("anatolian-atlas/open-lab-assistant.js").read_text(encoding="utf-8")
+          required = {
+              "Turkish static page": '<html lang="tr">' in html,
+              "English static page": '<html lang="en">' in en_html and "Open Culture Lab" in en_html,
+              "German static page": '<html lang="de">' in de_html and "Offenes Kulturlabor" in de_html,
+              "browser-loaded scripts in all languages": all("./open-lab.js" in page and "./open-lab-assistant.js" in page for page in (html, en_html, de_html)),
+              "research assistant panel in all languages": all("assistant-load" in page and "assistant-form" in page for page in (html, en_html, de_html)),
+              "Qwen3 model ID": "onnx-community/Qwen3-0.6B-DQ-ONNX" in assistant,
+              "pinned Transformers.js CDN": "@huggingface/transformers@3.8.1" in assistant,
+              "WebGPU and q4f16": 'device:"webgpu"' in assistant and 'dtype:"q4f16"' in assistant,
+              "model is user opt-in": 'loadButton.addEventListener("click",loadModel)' in assistant,
+              "open-record context bridge": "AtlasOpenCultureContext" in assistant and "AtlasOpenCultureContext" in js,
+              "free classic AI image endpoint": "https://image.pollinations.ai/prompt/" in js,
+              "Wikimedia Commons API": "https://commons.wikimedia.org/w/api.php" in js,
+              "Wikidata API": "https://www.wikidata.org/w/api.php" in js,
+              "45-second image cooldown": "Date.now()+45000" in js,
+              "licence metadata": "LicenseShortName" in js and "LicenseUrl" in js,
+              "attribution guard": "AttributionRequired" in js,
+              "no API token hard-coded": "POLLINATIONS_API_KEY" not in js and "hf_" not in js,
+          }
+          for label, ok in required.items():
+              print(("PASS" if ok else "FAIL") + ": " + label)
+          if not all(required.values()):
+              raise SystemExit(1)
+          PY
